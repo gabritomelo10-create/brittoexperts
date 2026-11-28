@@ -1,7 +1,7 @@
-/* O símbolo BRITTO* em 3D (three.js): três barras extrudadas com bisel, luzes coloridas,
+/* Resultados: o asterisco BRITTO* em 3D (three.js): três barras extrudadas com bisel, luzes coloridas,
    uma luz que segue o mouse, arrastar para girar com inércia e duplo toque para dar uma volta. */
 (function () {
-  var sec = document.getElementById("simbolo");
+  var sec = document.getElementById("resultados");
   var cv = document.getElementById("sim-canvas");
   if (!sec || !cv) return;
   if (!window.THREE) { sec.classList.add("no3d"); return; }
@@ -70,12 +70,12 @@
 
   /* layout: no desktop o símbolo fica à direita do texto */
   function size() {
-    var w = sec.clientWidth, h = sec.clientHeight;
+    var w = cv.clientWidth, h = cv.clientHeight;
     renderer.setSize(w, h, false);
     cam.aspect = w / h; cam.updateProjectionMatrix();
     var wide = w >= 900;
-    pivot.position.set(wide ? 2.9 : 0, wide ? 0 : 1.5, 0);
-    pivot.scale.setScalar(wide ? 0.82 : 0.5);
+    pivot.position.set(wide ? 3.1 : 0, 0, 0);
+    pivot.scale.setScalar(wide ? 0.78 : 0.62);
   }
   size();
   window.addEventListener("resize", size);
