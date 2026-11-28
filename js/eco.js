@@ -14,9 +14,39 @@
   new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       visible = e.isIntersecting;
-      if (visible && !sec.classList.contains("in")) { sec.classList.add("in"); setTimeout(draw, 1500); }
+      if (visible && !sec.classList.contains("in")) { origins(); requestAnimationFrame(function () { sec.classList.add("in"); }); setTimeout(draw, 2700); }
     });
   }, { threshold: 0.12 }).observe(sec);
+
+  /* ---------- os serviços partem de trás do Gabriel: deslocamento até o centro dele ---------- */
+  function origins() {
+    if (innerWidth <= 900) { arms.forEach(function (a) { a.style.removeProperty("--ox"); a.style.removeProperty("--oy"); }); return; }
+    var cx = stage.clientWidth / 2, cy = stage.clientHeight * 0.4;
+    arms.forEach(function (a) {
+      var w = a.offsetWidth, h = a.offsetHeight, x = a.offsetLeft + w / 2, y = a.offsetTop + h / 2;
+      if (a.classList.contains("eco-b")) x = stage.clientWidth / 2;
+      a.style.setProperty("--ox", (cx - x).toFixed(0) + "px");
+      a.style.setProperty("--oy", (cy - y).toFixed(0) + "px");
+    });
+  }
+  origins();
+
+  /* ---------- hover no Gabriel: ele inclina para o mouse e o brilho cresce ---------- */
+  var man = document.getElementById("eco-man");
+  if (core && man && !reduce) {
+    core.addEventListener("pointermove", function (e) {
+      var r = man.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (x < 0 || x > 1 || y < 0 || y > 1) return;
+      core.classList.add("hover");
+      core.style.setProperty("--ty", ((x - 0.5) * 16).toFixed(2) + "deg");
+      core.style.setProperty("--tx", ((0.5 - y) * 8).toFixed(2) + "deg");
+      core.style.setProperty("--gl", "1");
+    });
+    core.addEventListener("pointerleave", function () {
+      core.classList.remove("hover");
+      core.style.setProperty("--ty", "0deg"); core.style.setProperty("--tx", "0deg"); core.style.setProperty("--gl", "0");
+    });
+  }
 
   /* ---------- linhas do centro até cada braço ---------- */
   var paths = [];
@@ -31,7 +61,8 @@
     paths = [];
     if (getComputedStyle(svg).display === "none") return;
     var s = stage.getBoundingClientRect(), c = core.getBoundingClientRect();
-    var cx = c.left + c.width / 2 - s.left, cy = c.top + c.height * 0.46 - s.top;
+    var wide = innerWidth > 900;
+    var cx = c.left + c.width / 2 - s.left, cy = c.top + c.height * (wide ? 0.4 : 0.46) - s.top;
     arms.forEach(function (el) {
       var a = anchor(el, s);
       var mx = (a[0] + cx) / 2;
@@ -50,6 +81,9 @@
   function hl(i) {
     paths.forEach(function (o, j) { o.p.classList.toggle("on", i === j); });
     arms.forEach(function (a, j) { a.classList.toggle("on", i === j); });
+    var a = arms[i];
+    core.dataset.side = !a ? "" : (a.classList.contains("eco-l1") || a.classList.contains("eco-l2")) ? "l" : (a.classList.contains("eco-r1") || a.classList.contains("eco-r2")) ? "r" : "";
+    if (!core.classList.contains("hover")) core.style.setProperty("--gl", a ? "0.6" : "0");
   }
   arms.forEach(function (a, i) {
     a.addEventListener("mouseenter", function () { hl(i); });
@@ -80,6 +114,7 @@
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     seed();
+    origins();
     draw();
   }
   sec.addEventListener("pointermove", function (e) {
