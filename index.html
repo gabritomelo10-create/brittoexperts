@@ -31,6 +31,8 @@
 
 <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="fx-bokeh" id="fx-bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="fx-grain" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap">
@@ -38,13 +40,13 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Abrir menu</span><i></i><i></i><i></i></button>
     <div class="navscroll" id="menu">
       <nav class="menu" aria-label="Seções">
+        <a href="#gabriel">Gabriel Brito</a>
+        <a href="#ecossistema">Serviços</a>
         <a href="#palestrantes">Palestrantes</a>
         <a href="#apresentacoes">Apresentações</a>
-        <a href="#gabriel">Gabriel Brito</a>
         <a href="#mentorias">Método C.N.V.</a>
-        <a href="#palcos">Palcos</a>
-        <a href="#cases">Cases</a>
-        <a href="#matriz">Matriz</a>
+        <a href="#clientes">Clientes</a>
+        <a href="#resultados">Resultados</a>
         <a class="cta magnet" data-wa="Olá! Vim pelo site da BRITTO* Experts e quero a minha palestra." href="#">Quero minha palestra</a>
       </nav>
     </div>
@@ -96,6 +98,83 @@
     </div>
 
     <div class="scroll-hint" aria-hidden="true"><span>Role para entrar em cena</span><i></i></div>
+  </div>
+</section>
+
+<!-- QUEM É GABRIEL BRITO — retrato que acende com o scroll e nome gigante correndo atrás -->
+<section class="founder" id="gabriel" aria-label="Quem é Gabriel Brito">
+  <div class="founder-name" aria-hidden="true"><span id="founder-name">GABRIEL BRITO * GABRIEL BRITO * GABRIEL BRITO * GABRIEL BRITO *</span></div>
+  <div class="wrap founder-grid">
+    <figure class="founder-photo no-photo" id="founder-photo">
+      <i class="founder-beam" aria-hidden="true"></i>
+      <img alt="Gabriel Brito" loading="lazy" decoding="async" data-src="img/gabriel-brito.jpg">
+      <svg class="founder-sil" viewBox="0 0 90 150" aria-hidden="true"><path d="M30.6 23.2 L29.8 27.6 L19.0 30.4 L14.6 35.6 L13.2 46.0 L11.8 62.0 L11.4 71.6 L12.2 86.0 L13.2 93.2 L16.2 92.8 L16.4 84.4 L16.0 70.0 L18.6 54.0 L19.8 70.0 L21.2 76.4 L20.2 82.8 L21.2 110.0 L22.8 142.8 L21.6 150.0 L31.8 150.0 L31.2 118.0 L34.0 86.8 L36.0 86.8 L38.8 118.0 L38.2 150.0 L48.4 150.0 L47.2 142.8 L48.8 110.0 L49.8 82.8 L48.8 76.4 L50.2 70.0 L51.4 53.2 L59.8 55.6 L68.6 49.2 L77.4 40.4 L81.0 35.6 L81.8 32.0 L78.8 32.4 L73.0 35.6 L63.8 41.6 L55.4 35.6 L51.0 30.4 L40.2 27.6 L39.4 23.2 Z"/><circle cx="35" cy="13.6" r="8"/></svg>
+      <figcaption><span>Fundador</span><b><img src="img/brand/principal-clara.svg" alt="BRITTO* GROUP"></b></figcaption>
+    </figure>
+    <div class="founder-copy">
+      <p class="eyebrow" data-reveal>Quem é</p>
+      <h2 data-reveal data-split>Gabriel Brito.</h2>
+      <p class="lede" data-reveal>Fundador da BRITTO* GROUP. Gabriel criou a BRITTO* com uma ideia simples: quem tem conhecimento de verdade merece brilhar no palco. O trabalho começa tirando a grande ideia da cabeça do expert e termina em uma apresentação que o público não esquece.</p>
+      <ul class="founder-facts" data-reveal>
+        <li><b>+50</b>palestrantes levados ao palco</li>
+        <li><b>5</b>cidades e países: Manaus, São Paulo, Salvador, Japão e China</li>
+        <li><b>3</b>mentorias no Método C.N.V.</li>
+      </ul>
+      <div class="btns" data-reveal>
+        <a class="btn magnet" data-wa="Olá, Gabriel! Vim pelo site da BRITTO* Experts e quero conversar sobre a minha próxima apresentação." href="#">Falar com o Gabriel <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="founder-reel" aria-label="Gabriel Brito em cena">
+    <div class="reel-track" id="reel-track">
+      <figure class="reel-item"><img src="img/gabriel/cena-7.jpg" alt="Gabriel Brito palestrando no palco" loading="lazy" decoding="async"><figcaption>No palco</figcaption></figure>
+      <figure class="reel-item"><img src="img/gabriel/cena-2.jpg" alt="Gabriel Brito em entrevista na rádio Rios FM" loading="lazy" decoding="async"><figcaption>Rádio · Rios FM</figcaption></figure>
+      <figure class="reel-item"><img src="img/gabriel/cena-8.jpg" alt="Gabriel Brito apresentando para uma plateia" loading="lazy" decoding="async"><figcaption>Evento</figcaption></figure>
+      <figure class="reel-item"><img src="img/gabriel/cena-3.jpg" alt="Gabriel Brito gravando um podcast" loading="lazy" decoding="async"><figcaption>Podcast</figcaption></figure>
+      <figure class="reel-item"><img src="img/gabriel/cena-4.jpg" alt="Gabriel Brito com microfone em meio à plateia" loading="lazy" decoding="async"><figcaption>Na plateia</figcaption></figure>
+      <figure class="reel-item"><img src="img/gabriel/cena-5.jpg" alt="Gabriel Brito falando ao microfone em um evento" loading="lazy" decoding="async"><figcaption>Imersão</figcaption></figure>
+      <figure class="reel-item"><img src="img/gabriel/cena-1.jpg" alt="Gabriel Brito nos bastidores" loading="lazy" decoding="async"><figcaption>Bastidores</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- A BRITTO* — Gabriel no centro do ecossistema, com partículas e os cinco braços -->
+<section class="eco" id="ecossistema" aria-label="A BRITTO* GROUP">
+  <canvas class="eco-fx" id="eco-fx" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="head eco-head">
+      <p class="eyebrow" data-reveal>Serviços</p>
+      <h2 data-reveal data-split>Tudo o que o expert precisa para brilhar.</h2>
+      <p class="lede" data-reveal>Da marca ao palco, do site ao livro: a BRITTO* cuida de cada ponto em que o expert aparece. No centro, a direção de Gabriel Brito.</p>
+    </div>
+    <div class="eco-stage" id="eco-stage">
+      <svg class="eco-lines" id="eco-lines" aria-hidden="true"></svg>
+      <div class="eco-core" id="eco-core">
+        <i class="eco-ring r1"></i><i class="eco-ring r2"></i><i class="eco-ring r3"></i>
+        <i class="eco-rays"></i>
+        <i class="eco-glow"></i>
+        <div class="eco-man" id="eco-man">
+          <img src="img/gabriel-cutout.webp" alt="Gabriel Brito, fundador da BRITTO* GROUP" width="725" height="1400" loading="lazy" decoding="async">
+          <img class="eco-holo" aria-hidden="true" src="img/gabriel-cutout.webp" alt="" width="725" height="1400" loading="lazy" decoding="async">
+        </div>
+        <span class="eco-tag"><b>Gabriel Brito</b>Fundador · BRITTO* GROUP</span>
+      </div>
+      <article class="eco-arm eco-l1" data-arm="0" style="--i:0">
+        <span class="eco-n">01</span><h3>Branding & Rebranding</h3><p>Marcas com posicionamento, identidade e sistema visual.</p>
+      </article>
+      <article class="eco-arm eco-l2" data-arm="1" style="--i:1">
+        <span class="eco-n">02</span><h3>Palestras</h3><p>Conteúdo, narrativa e visual com o Método C.N.V.</p>
+      </article>
+      <article class="eco-arm eco-r1" data-arm="2" style="--i:2">
+        <span class="eco-n">03</span><h3>Apresentações</h3><p>Pitches, convenções e apresentações comerciais.</p>
+      </article>
+      <article class="eco-arm eco-r2" data-arm="3" style="--i:3">
+        <span class="eco-n">04</span><h3>Sites</h3><p>Sites que levam o visitante até o contato.</p>
+      </article>
+      <article class="eco-arm eco-b" data-arm="4" style="--i:4">
+        <span class="eco-n">05</span><h3>Books</h3><p>Books de marca e de autoridade, impressos e digitais.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -184,38 +263,6 @@
       <div class="chips" data-reveal>
         <span class="chip">Palestrantes</span><span class="chip">Mentores</span><span class="chip">Empresários</span><span class="chip">Comunicadores</span><span class="chip">Especialistas técnicos</span>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- QUEM É GABRIEL BRITO — retrato que acende com o scroll e nome gigante correndo atrás -->
-<section class="founder" id="gabriel" aria-label="Quem é Gabriel Brito">
-  <div class="founder-name" aria-hidden="true"><span id="founder-name">GABRIEL BRITO * GABRIEL BRITO * GABRIEL BRITO * GABRIEL BRITO *</span></div>
-  <div class="wrap founder-grid">
-    <figure class="founder-photo no-photo" id="founder-photo">
-      <i class="founder-beam" aria-hidden="true"></i>
-      <img alt="Gabriel Brito" loading="lazy" decoding="async" data-src="img/gabriel-brito.jpg">
-      <svg class="founder-sil" viewBox="0 0 90 150" aria-hidden="true"><path d="M30.6 23.2 L29.8 27.6 L19.0 30.4 L14.6 35.6 L13.2 46.0 L11.8 62.0 L11.4 71.6 L12.2 86.0 L13.2 93.2 L16.2 92.8 L16.4 84.4 L16.0 70.0 L18.6 54.0 L19.8 70.0 L21.2 76.4 L20.2 82.8 L21.2 110.0 L22.8 142.8 L21.6 150.0 L31.8 150.0 L31.2 118.0 L34.0 86.8 L36.0 86.8 L38.8 118.0 L38.2 150.0 L48.4 150.0 L47.2 142.8 L48.8 110.0 L49.8 82.8 L48.8 76.4 L50.2 70.0 L51.4 53.2 L59.8 55.6 L68.6 49.2 L77.4 40.4 L81.0 35.6 L81.8 32.0 L78.8 32.4 L73.0 35.6 L63.8 41.6 L55.4 35.6 L51.0 30.4 L40.2 27.6 L39.4 23.2 Z"/><circle cx="35" cy="13.6" r="8"/></svg>
-      <figcaption><span>Fundador</span><b><img src="img/brand/principal-clara.svg" alt="BRITTO* GROUP"></b></figcaption>
-    </figure>
-    <div class="founder-copy">
-      <p class="eyebrow" data-reveal>Quem é</p>
-      <h2 data-reveal data-split>Gabriel Brito.</h2>
-      <p class="lede" data-reveal>Fundador da BRITTO* GROUP. Gabriel criou a BRITTO* com uma ideia simples: quem tem conhecimento de verdade merece brilhar no palco. O trabalho começa tirando a grande ideia da cabeça do expert e termina em uma apresentação que o público não esquece.</p>
-      <div class="btns" data-reveal>
-        <a class="btn magnet" data-wa="Olá, Gabriel! Vim pelo site da BRITTO* Experts e quero conversar sobre a minha próxima apresentação." href="#">Falar com o Gabriel <span class="arr">→</span></a>
-      </div>
-    </div>
-  </div>
-  <div class="founder-reel" aria-label="Gabriel Brito em cena">
-    <div class="reel-track" id="reel-track">
-      <figure class="reel-item"><img src="img/gabriel/cena-7.jpg" alt="Gabriel Brito palestrando no palco" loading="lazy" decoding="async"><figcaption>No palco</figcaption></figure>
-      <figure class="reel-item"><img src="img/gabriel/cena-2.jpg" alt="Gabriel Brito em entrevista na rádio Rios FM" loading="lazy" decoding="async"><figcaption>Rádio · Rios FM</figcaption></figure>
-      <figure class="reel-item"><img src="img/gabriel/cena-8.jpg" alt="Gabriel Brito apresentando para uma plateia" loading="lazy" decoding="async"><figcaption>Evento</figcaption></figure>
-      <figure class="reel-item"><img src="img/gabriel/cena-3.jpg" alt="Gabriel Brito gravando um podcast" loading="lazy" decoding="async"><figcaption>Podcast</figcaption></figure>
-      <figure class="reel-item"><img src="img/gabriel/cena-4.jpg" alt="Gabriel Brito com microfone em meio à plateia" loading="lazy" decoding="async"><figcaption>Na plateia</figcaption></figure>
-      <figure class="reel-item"><img src="img/gabriel/cena-5.jpg" alt="Gabriel Brito falando ao microfone em um evento" loading="lazy" decoding="async"><figcaption>Imersão</figcaption></figure>
-      <figure class="reel-item"><img src="img/gabriel/cena-1.jpg" alt="Gabriel Brito nos bastidores" loading="lazy" decoding="async"><figcaption>Bastidores</figcaption></figure>
     </div>
   </div>
 </section>
@@ -336,8 +383,8 @@
 <section class="band" id="clientes" aria-label="Clientes BRITTO*">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow" data-reveal>Clientes BRITTO*</p>
-      <h2 data-reveal data-split>Marcas que confiam na BRITTO*.</h2>
+      <p class="eyebrow" data-reveal>Quem já atendemos</p>
+      <h2 data-reveal data-split>Marcas e palestrantes que já passaram pela BRITTO*.</h2>
     </div>
     <ul class="clientes">
       <li data-reveal>Artesã Farmácia de Manipulação</li>
@@ -348,6 +395,10 @@
       <li data-reveal>All In Club</li>
       <li data-reveal>Barbearia Mr. Feitoza</li>
     </ul>
+    <div class="atendidos" aria-label="Palestrantes atendidos">
+      <div class="at-row" id="at-row-1"></div>
+      <div class="at-row rev" id="at-row-2"></div>
+    </div>
   </div>
 </section>
 
@@ -355,13 +406,27 @@
   <div class="cidades-track" id="cidades"></div>
 </div>
 
-<section class="band numbers">
-  <div class="wrap nums">
-    <div data-reveal><b data-count="50" data-prefix="+">0</b><span>palestrantes BRITTO*</span></div>
-    <div data-reveal><b data-count="5">0</b><span>cidades e países com palco BRITTO*</span></div>
-    <div data-reveal><b data-count="3">0</b><span>mentorias no Método C.N.V.</span></div>
+<!-- RESULTADOS — o que muda com a BRITTO*, com o asterisco 3D interativo ao lado -->
+<section class="simbolo resultados" id="resultados" aria-label="Resultados">
+  <canvas class="sim-canvas" id="sim-canvas" aria-hidden="true"></canvas>
+  <div class="sim-floor" aria-hidden="true"></div>
+  <div class="wrap sim-copy">
+    <p class="eyebrow" data-reveal>Resultados</p>
+    <h2 data-reveal data-split>O que muda quando a BRITTO* entra no projeto.</h2>
+    <ol class="res-list">
+      <li data-reveal><span class="res-n">01</span><div><b>Um começo que prende</b><p>A plateia larga o celular nos primeiros segundos.</p></div></li>
+      <li data-reveal><span class="res-n">02</span><div><b>Um visual à altura de quem fala</b><p>Slides que reforçam a mensagem, em vez de competir com ela.</p></div></li>
+      <li data-reveal><span class="res-n">03</span><div><b>Um final que vira assunto</b><p>O público sai lembrando da ideia e de quem a apresentou.</p></div></li>
+    </ol>
+    <div class="res-nums" data-reveal>
+      <div><b data-count="50" data-prefix="+">0</b><span>palestrantes no palco</span></div>
+      <div><b data-count="5">0</b><span>cidades e países</span></div>
+      <div><b data-count="7">0</b><span>marcas atendidas</span></div>
+    </div>
+    <div class="sim-hint" data-reveal><i></i>Arraste o asterisco</div>
   </div>
 </section>
+
 
 <section class="band green" id="matriz">
   <div class="wrap matriz">
@@ -429,5 +494,9 @@
 <script src="js/main.js"></script>
 <script src="js/showcase.js"></script>
 <script src="js/flow.js"></script>
+<script src="js/eco.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/vendor/three.min.js" defer></script>
+<script src="js/simbolo3d.js" defer></script>
 </body>
 </html>
