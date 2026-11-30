@@ -55,62 +55,29 @@
 
 <main id="topo">
 
-<!-- ABERTURA — Gabriel em destaque; o mouse abre um fluido que revela a foto real -->
-<section class="hero" id="inicio" aria-label="BRITTO* GROUP">
-  <div class="hero-bg" aria-hidden="true"><span class="hero-word">BRITTO*</span><i class="hero-glow"></i><i class="hero-rays"></i></div>
-  <div class="hero-fig" id="hero-fig">
-    <canvas id="hero-fluid" aria-hidden="true"></canvas>
-    <img class="hero-fallback" src="img/gabriel-cutout.webp" alt="Gabriel Brito, fundador da BRITTO* GROUP" width="725" height="1400">
-    <span class="hero-hint" aria-hidden="true"><i></i>Passe o mouse no meu rosto</span>
-  </div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow hero-in" style="--d:.1s">BRITTO* GROUP · Gabriel Brito</p>
-      <h1 class="hero-in" style="--d:.2s">Marcas, marketing, sites e palcos para quem quer ser <em>referência.</em></h1>
-      <p class="lede hero-in" style="--d:.35s">Um grupo, quatro braços e a mesma obsessão: fazer o seu conhecimento e o seu negócio aparecerem à altura do que são.</p>
-      <div class="btns hero-in" style="--d:.5s">
-        <a class="btn magnet" data-wa="Olá! Vim pelo site da BRITTO* GROUP e quero conversar sobre um projeto." href="#">Falar com a BRITTO* <span class="arr">→</span></a>
-        <a class="btn ghost magnet" href="#branding">Ver o que fazemos</a>
-      </div>
+<!-- ABERTURA — sequência de scroll: Gabriel sozinho; a frase se constrói; os braços saem de trás dele -->
+<section class="intro" id="inicio" aria-label="BRITTO* GROUP">
+  <div class="intro-pin" id="intro-pin">
+    <i class="intro-glow" aria-hidden="true"></i>
+    <svg class="intro-lines" id="intro-lines" aria-hidden="true"></svg>
+    <div class="intro-cards" id="intro-cards">
+      <a class="icard ic-a" href="#branding" style="--i:0"><span class="icard-in"><span class="icard-n">01</span><b>Branding & Rebranding</b><span>Marcas que nascem com conceito.</span><i class="icard-shine"></i></span></a>
+      <a class="icard ic-b" href="#marketing" style="--i:1"><span class="icard-in"><span class="icard-n">02</span><b>Marketing</b><span>Estratégia, conteúdo e design todo dia.</span><i class="icard-shine"></i></span></a>
+      <a class="icard ic-c" href="#sites" style="--i:2"><span class="icard-in"><span class="icard-n">03</span><b>Sites e sistemas</b><span>Sites que agendam, vendem e ensinam.</span><i class="icard-shine"></i></span></a>
+      <a class="icard ic-d" href="#palestras" style="--i:3"><span class="icard-in"><span class="icard-n">04</span><b>Apresentações e palestras</b><span>Palcos que viram assunto.</span><i class="icard-shine"></i></span></a>
     </div>
-    <ol class="hero-arms">
-      <li class="hero-in" style="--d:.55s"><a href="#branding"><span>01</span>Branding &amp; Rebranding</a></li>
-      <li class="hero-in" style="--d:.65s"><a href="#marketing"><span>02</span>Marketing</a></li>
-      <li class="hero-in" style="--d:.75s"><a href="#sites"><span>03</span>Sites, plataformas e sistemas</a></li>
-      <li class="hero-in" style="--d:.85s"><a href="#palestras"><span>04</span>Apresentações e palestras</a></li>
-    </ol>
-  </div>
-</section>
-
-<!-- OS BRAÇOS — o BRITTO* no centro e cada serviço como um card 3D flutuante ligado a ele -->
-<section class="orbit" id="ecossistema" aria-label="Os braços da BRITTO* GROUP">
-  <canvas class="orbit-fx" id="orbit-fx" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="head orbit-head">
-      <p class="eyebrow" data-reveal>Os braços da BRITTO* GROUP</p>
-      <h2 data-reveal data-split>Um grupo. Quatro frentes. Uma direção.</h2>
-      <p class="lede" data-reveal>Cada braço trabalha ligado ao centro. Passe o mouse para mexer os cards.</p>
+    <div class="intro-fig" id="intro-fig">
+      <canvas id="intro-brush" aria-hidden="true"></canvas>
+      <img class="intro-fallback" src="img/gabriel-hero.webp" alt="Gabriel Brito, fundador da BRITTO* GROUP" width="1000" height="1067">
     </div>
-    <div class="orbit-stage" id="orbit-stage">
-      <svg class="orbit-lines" id="orbit-lines" aria-hidden="true"></svg>
-      <div class="orbit-core" id="orbit-core" aria-hidden="true">
-        <i class="oc-rays"></i><i class="oc-glow"></i>
-        <i class="oc-ring a"></i><i class="oc-ring b"></i><i class="oc-ring c"></i>
-        <div class="oc-mark"><img class="oc-ast" src="img/brand/simbolo-limao.svg" alt="" width="108" height="110"><img class="oc-word" src="img/brand/compacta-limao.svg" alt="" width="330" height="106"><span>GROUP</span></div>
-      </div>
-      <a class="ocard o-l1" href="#branding" style="--i:0">
-        <span class="ocard-in"><span class="ocard-n">01</span><b>Branding & Rebranding</b><span class="ocard-p">Nome, conceito, identidade e guia de marca.</span><span class="ocard-go">Ver o braço →</span><i class="ocard-shine"></i></span>
-      </a>
-      <a class="ocard o-l2" href="#marketing" style="--i:1">
-        <span class="ocard-in"><span class="ocard-n">02</span><b>Marketing</b><span class="ocard-p">Estratégia, conteúdo, design de alto nível e animações.</span><span class="ocard-go">Ver o braço →</span><i class="ocard-shine"></i></span>
-      </a>
-      <a class="ocard o-r1" href="#sites" style="--i:2">
-        <span class="ocard-in"><span class="ocard-n">03</span><b>Sites, plataformas e sistemas</b><span class="ocard-p">Sites funcionais, plataformas de ensino e integrações.</span><span class="ocard-go">Ver o braço →</span><i class="ocard-shine"></i></span>
-      </a>
-      <a class="ocard o-r2" href="#palestras" style="--i:3">
-        <span class="ocard-in"><span class="ocard-n">04</span><b>Apresentações e palestras</b><span class="ocard-p">Palestras, pitches e convenções com o Método C.N.V.</span><span class="ocard-go">Ver o braço →</span><i class="ocard-shine"></i></span>
-      </a>
+    <p class="intro-brand" id="intro-brand"><b>BRITTO*</b> GROUP <span>· Gabriel Brito</span></p>
+    <h1 class="intro-title" id="intro-title">Marcas, marketing, sites e palcos para quem quer ser <em>referência.</em></h1>
+    <div class="intro-end" id="intro-end">
+      <a class="btn magnet" data-wa="Olá! Vim pelo site da BRITTO* GROUP e quero conversar sobre um projeto." href="#">Falar com a BRITTO* <span class="arr">→</span></a>
+      <a class="intro-more" href="#branding">Conheça cada braço ↓</a>
     </div>
+    <p class="intro-hint" id="intro-hint" aria-hidden="true"><i></i><span>Passe o mouse em mim</span></p>
+    <p class="intro-scroll" id="intro-scroll" aria-hidden="true">Role<i></i></p>
   </div>
 </section>
 
@@ -636,8 +603,7 @@
 <script src="js/main.js"></script>
 <script src="js/showcase.js"></script>
 <script src="js/flow.js"></script>
-<script src="js/hero.js"></script>
-<script src="js/orbit.js"></script>
+<script src="js/intro.js"></script>
 <script src="js/arms.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/vendor/three.min.js" defer></script>
