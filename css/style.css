@@ -758,3 +758,18 @@ main,header.top,footer{position:relative;z-index:1}
 .js .eco.in .eco-lines{opacity:1}
 @media (max-width:900px){.js .eco-arm{--ox:0px;--oy:-40px}.eco-core{min-height:460px}}
 @media (min-width:901px){.eco-tag{top:74%;bottom:auto;left:96%;right:auto;translate:0;align-items:flex-start}}
+/* camadas: anéis e brilho atrás dos cartões; Gabriel na frente dos cartões; sem estouro sobre o texto */
+@media (min-width:901px){
+  .eco-head{margin-bottom:clamp(56px,7vw,96px)}
+  .eco-stage{isolation:isolate}
+  .eco-core{z-index:auto;translate:none;left:calc(50% - clamp(640px,58vw,780px) * .28)}
+  .eco-ring,.eco-rays,.eco-glow{z-index:0}
+  .eco-ring.r1{width:128%}.eco-ring.r2{width:108%}.eco-ring.r3{width:146%;opacity:.7}
+  .eco-man{position:relative;z-index:2}
+  .eco-tag{z-index:3}
+  .eco-arm{z-index:1}
+  .eco-b{z-index:3}
+  .eco-lines{z-index:0}
+  .js .eco-core{transform:none;transition:opacity .5s var(--ease)}
+}
+.eco-arm{background:linear-gradient(160deg,rgba(38,57,43,.92),rgba(17,19,15,.9))}
