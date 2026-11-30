@@ -1,0 +1,132 @@
+/* Decolagem com o scroll.
+   0 → .18  contagem T-3, T-2, T-1 e fumaça crescendo na base
+   .18 → .55 ignição: o foguete sobe acelerando, a tela treme e as estrelas viram riscos
+   .45 → 1  no rastro, os experts sobem e se espalham em órbita */
+(function () {
+  var sec = document.getElementById("decolagem");
+  if (!sec) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pin = document.getElementById("launch-pin");
+  var cv = document.getElementById("launch-fx"), ctx = cv.getContext("2d");
+  var rocket = document.getElementById("rocket"), flame = document.getElementById("flame");
+  var kEl = document.getElementById("launch-k"), nEl = document.getElementById("launch-n");
+  var head = document.getElementById("launch-head"), crewEl = document.getElementById("crew"), pad = sec.querySelector(".launch-pad");
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function map(v, a, b) { return clamp((v - a) / (b - a), 0, 1); }
+  function ease(t) { return 1 - Math.pow(1 - t, 3); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  /* tripulação */
+  var spk = (window.BRITTO && window.BRITTO.palestrantes) || [];
+  var crew = spk.map(function (p, i) {
+    var el = document.createElement("div");
+    el.className = "astro" + (p.foto ? "" : " no-photo");
+    var ini = p.nome.split(" ").slice(0, 2).map(function (w) { return w[0]; }).join("");
+    el.innerHTML = '<span class="astro-av">' + (p.foto ? '<img src="img/palestrantes/' + esc(p.foto) + '" alt="" loading="lazy" decoding="async">' : "<b>" + esc(ini) + "</b>") +
+      '</span><span class="astro-t"><b>' + esc(p.nome) + "</b><small>" + esc(p.papel.split(" · ")[0]) + "</small></span>";
+    crewEl.appendChild(el);
+    return { el: el, i: i, r: Math.random() };
+  });
+
+  /* estrelas e fumaça */
+  var W = 0, H = 0, dpr = 1, stars = [], smoke = [];
+  function size() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = pin.clientWidth; H = pin.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = [];
+    for (var i = 0; i < Math.round(W * H / 5000); i++) stars.push({ x: Math.random() * W, y: Math.random() * H, z: 0.2 + Math.random() * 0.8 });
+    layoutCrew();
+  }
+  /* posições finais da tripulação: constelação em grade com leve desordem */
+  function layoutCrew() {
+    var n = crew.length, mob = W <= 700, cols = mob ? 3 : Math.min(7, Math.ceil(n / 2)), rows = Math.ceil(n / cols);
+    var top = H * (mob ? 0.34 : 0.42), bottom = H * (mob ? 0.95 : 0.86), cw = W / (cols + (mob ? 0.2 : 1));
+    crew.forEach(function (c, k) {
+      var row = Math.floor(k / cols), inRow = Math.min(cols, n - row * cols), col = k % cols;
+      var x = W / 2 + (col - (inRow - 1) / 2) * cw + (mob ? 0 : (c.r - 0.5) * 24);
+      var y = top + (rows === 1 ? 0.5 : row / (rows - 1)) * (bottom - top - (mob ? 90 : 120)) + (row % 2 ? 0 : (c.r - 0.5) * 30);
+      c.fx = x; c.fy = y;
+    });
+  }
+  window.addEventListener("resize", size);
+
+  var prog = 0, last = performance.now(), visible = false, prevRy = 0;
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(sec);
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!visible) { last = now; return; }
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var r = sec.getBoundingClientRect(), target = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1);
+    prog += (target - prog) * (reduce ? 1 : 0.15);
+    var p = reduce ? 1 : prog, t = now / 1000;
+
+    // contagem
+    var cd = map(p, 0, 0.18), n = cd < 0.34 ? 3 : cd < 0.67 ? 2 : 1;
+    if (nEl.textContent !== String(n)) { nEl.textContent = n; kEl.classList.remove("tick"); void kEl.offsetWidth; kEl.classList.add("tick"); }
+    kEl.style.opacity = (map(p, 0, 0.03) * (1 - map(p, 0.17, 0.22))).toFixed(3);
+
+    // subida: aceleração
+    var lift = map(p, 0.2, 0.58), ry = Math.pow(lift, 2.2) * (H + 420);
+    var vel = Math.max(0, ry - prevRy); prevRy = ry;
+    var thrust = clamp(map(p, 0.08, 0.2) + lift, 0, 1.4);
+    var shake = (map(p, 0.12, 0.22) * (1 - map(p, 0.28, 0.42))) * (reduce ? 0 : 3);
+    var sx = Math.sin(t * 61) * shake, sy = Math.cos(t * 47) * shake;
+    rocket.style.transform = "translate(-50%,0) translate(" + sx.toFixed(1) + "px," + (-ry + sy).toFixed(1) + "px)";
+    flame.style.setProperty("--th", thrust.toFixed(3));
+    pad.style.opacity = (1 - map(p, 0.4, 0.55)).toFixed(3);
+    pin.style.setProperty("--shake", shake.toFixed(2) + "px");
+    pin.style.transform = shake ? "translate(" + (sx * 0.4).toFixed(1) + "px," + (sy * 0.4).toFixed(1) + "px)" : "";
+
+    // céu: estrelas viram riscos com a velocidade
+    ctx.clearRect(0, 0, W, H);
+    var speed = (vel / Math.max(dt, 0.001)) * 0.02 + (p > 0.5 ? 6 : 0) * map(p, 0.5, 0.7) * (1 - map(p, 0.85, 1));
+    ctx.lineCap = "round";
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      s.y += (0.15 + speed) * s.z * (reduce ? 0 : 1);
+      if (s.y > H + 20) { s.y = -20; s.x = Math.random() * W; }
+      var len = Math.min(120, speed * s.z * 2.2);
+      ctx.globalAlpha = 0.35 + s.z * 0.6;
+      ctx.strokeStyle = i % 5 ? "#F4F6F0" : "#D7E44B";
+      ctx.lineWidth = s.z * 1.6;
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x, s.y - len - 0.5); ctx.stroke();
+    }
+    // fumaça: na base durante a ignição e no rastro enquanto sobe
+    var rr = rocket.getBoundingClientRect(), pr = pin.getBoundingClientRect();
+    var nx = rr.left + rr.width / 2 - pr.left, ny = rr.bottom - pr.top;
+    if (!reduce && thrust > 0.05 && ny < H + 200) {
+      var k = Math.round(2 + thrust * 4);
+      for (var j = 0; j < k; j++) {
+        var ground = ny > H - 30;
+        smoke.push({ x: nx + (Math.random() - 0.5) * 20, y: Math.min(ny, H - 20), vx: (Math.random() - 0.5) * (ground ? 7 : 1.2), vy: ground ? -Math.random() * 0.6 : 1 + Math.random() * 1.5, r: 10 + Math.random() * 16, a: 0.5 });
+      }
+    }
+    if (smoke.length > 420) smoke.splice(0, smoke.length - 420);
+    for (var q = smoke.length - 1; q >= 0; q--) {
+      var o = smoke[q];
+      o.x += o.vx; o.y += o.vy; o.vx *= 0.985; o.r += 0.9; o.a *= 0.975;
+      if (o.a < 0.02) { smoke.splice(q, 1); continue; }
+      var g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+      g.addColorStop(0, "rgba(230,234,222," + o.a.toFixed(3) + ")"); g.addColorStop(1, "rgba(230,234,222,0)");
+      ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // tripulação sobe do rastro e se espalha
+    var hp = ease(map(p, 0.5, 0.62));
+    head.style.opacity = hp.toFixed(3);
+    head.style.transform = "translate(-50%," + ((1 - hp) * 30).toFixed(1) + "px)";
+    crew.forEach(function (c, i2) {
+      var a = ease(map(p, 0.46 + i2 * 0.022, 0.66 + i2 * 0.022));
+      var bx = W / 2, by = H + 80;
+      var x = bx + (c.fx - bx) * a, y = by + (c.fy - by) * a - Math.sin(a * Math.PI) * 60;
+      var fl = reduce ? 0 : Math.sin(t * 1.2 + i2) * 4 * a;
+      c.el.style.transform = "translate(" + x.toFixed(1) + "px," + (y + fl).toFixed(1) + "px) translate(-50%,-50%) scale(" + (0.4 + 0.6 * a).toFixed(3) + ")";
+      c.el.style.opacity = Math.min(1, a * 1.6).toFixed(3);
+    });
+  }
+  size();
+  requestAnimationFrame(frame);
+})();

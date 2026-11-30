@@ -92,6 +92,38 @@
   </div>
 </div>
 
+<!-- DECOLAGEM — contagem, ignição e o foguete BRITTO* subindo; no rastro, os experts que já decolaram -->
+<section class="launch" id="decolagem" aria-label="Experts que decolaram com a BRITTO*">
+  <div class="launch-pin" id="launch-pin">
+    <canvas class="launch-fx" id="launch-fx" aria-hidden="true"></canvas>
+    <p class="launch-k" id="launch-k" aria-hidden="true">T-<span id="launch-n">3</span></p>
+    <div class="rocket" id="rocket" aria-hidden="true">
+      <svg viewBox="0 0 120 300">
+        <defs>
+          <linearGradient id="rk-body" x1="0" x2="1"><stop offset="0" stop-color="#cfd3c6"/><stop offset=".45" stop-color="#F4F6F0"/><stop offset="1" stop-color="#9aa08f"/></linearGradient>
+          <linearGradient id="rk-lime" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8EB85A"/><stop offset="1" stop-color="#D7E44B"/></linearGradient>
+          <radialGradient id="rk-glass" cx=".35" cy=".35"><stop offset="0" stop-color="#3b5a3f"/><stop offset="1" stop-color="#0d120e"/></radialGradient>
+        </defs>
+        <path d="M24 205 2 262 30 250Z" fill="url(#rk-lime)"/><path d="M96 205 118 262 90 250Z" fill="url(#rk-lime)"/>
+        <path d="M60 4C88 34 98 86 98 150V250H22V150C22 86 32 34 60 4Z" fill="url(#rk-body)"/>
+        <path d="M60 4C74 19 84 40 90 64H30C36 40 46 19 60 4Z" fill="#11130F"/>
+        <rect x="22" y="196" width="76" height="10" fill="url(#rk-lime)"/>
+        <circle cx="60" cy="112" r="21" fill="#11130F"/><circle cx="60" cy="112" r="16" fill="url(#rk-glass)"/>
+        <g transform="translate(60 112)" fill="#D7E44B"><rect x="-1.8" y="-9" width="3.6" height="18" rx=".6"/><rect x="-1.8" y="-9" width="3.6" height="18" rx=".6" transform="rotate(60)"/><rect x="-1.8" y="-9" width="3.6" height="18" rx=".6" transform="rotate(-60)"/></g>
+        <text x="60" y="168" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="17" letter-spacing="1" fill="#11130F">BRITTO*</text>
+        <path d="M34 250H86L80 266H40Z" fill="#2b302a"/><path d="M60 150V250" stroke="#11130F" stroke-opacity=".08" stroke-width="2"/>
+      </svg>
+      <i class="flame" id="flame"><b></b></i>
+    </div>
+    <div class="launch-pad" aria-hidden="true"><i></i></div>
+    <div class="launch-head" id="launch-head">
+      <p class="eyebrow">Em órbita</p>
+      <h2>Experts que já decolaram com a BRITTO*</h2>
+    </div>
+    <div class="crew" id="crew"></div>
+  </div>
+</section>
+
 <!-- 01 · BRANDING & REBRANDING -->
 <section class="arm arm-brand" id="branding" aria-label="Branding e Rebranding">
   <div class="arm-light" aria-hidden="true"></div>
@@ -460,6 +492,53 @@
   </div>
 </section>
 
+<!-- 05 · APRESENTAÇÕES DE VENDA E PITCHES -->
+<section class="arm arm-pitch" id="pitches" aria-label="Apresentações de venda e pitches">
+  <div class="arm-light" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="arm-head">
+      <span class="arm-n" aria-hidden="true">05</span>
+      <div>
+        <p class="eyebrow" data-reveal>Apresentações de venda e pitches</p>
+        <h2 data-reveal data-split>Poucos minutos para convencer. Nenhum slide desperdiçado.</h2>
+        <p class="lede" data-reveal>Pitches para investidores, apresentações comerciais e convenções com roteiro de venda, design de alto nível e ensaio. Do primeiro slide ao “sim”.</p>
+      </div>
+    </div>
+    <div class="pd" id="pd">
+      <div class="pd-stage" id="pd-stage">
+        <div class="pd-deck" id="pd-deck">
+        <article class="pd-slide pd-prob" style="--i:0"><span class="pd-n">01</span><h4>O problema</h4><p>A dor que o cliente sente hoje, em uma frase.</p><i class="pd-vis"></i></article>
+        <article class="pd-slide pd-turn" style="--i:1"><span class="pd-n">02</span><h4>A virada</h4><p>Como a sua solução muda o jogo.</p><i class="pd-vis"></i></article>
+        <article class="pd-slide pd-mkt" style="--i:2"><span class="pd-n">03</span><h4>O mercado</h4><p>O tamanho da oportunidade, sem exagero.</p><i class="pd-vis"></i></article>
+        <article class="pd-slide pd-proof" style="--i:3"><span class="pd-n">04</span><h4>A prova</h4><p>Números, clientes e resultados que sustentam.</p><i class="pd-vis"></i></article>
+        <article class="pd-slide pd-plan" style="--i:4"><span class="pd-n">05</span><h4>O plano</h4><p>Para onde vai, com quem e quando.</p><i class="pd-vis"></i></article>
+        <article class="pd-slide pd-ask" style="--i:5"><span class="pd-n">06</span><h4>O pedido</h4><p>O que você precisa de quem está ouvindo.</p><i class="pd-vis"></i></article>
+        </div>
+        <div class="pd-ui">
+          <button class="pd-prev" type="button" aria-label="Slide anterior">←</button>
+          <div class="pd-timer" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="pd-ring" id="pd-ring" cx="22" cy="22" r="19" pathLength="1"/></svg><span id="pd-clock">10:00</span></div>
+          <button class="pd-next" type="button" aria-label="Próximo slide">→</button>
+        </div>
+      </div>
+      <div class="pd-side">
+        <p class="pd-k">A estrutura de um pitch que vende</p>
+        <ol class="pd-list" id="pd-list"><li><button type="button" data-i="0"><b>01</b>O problema</button></li><li><button type="button" data-i="1"><b>02</b>A virada</button></li><li><button type="button" data-i="2"><b>03</b>O mercado</button></li><li><button type="button" data-i="3"><b>04</b>A prova</button></li><li><button type="button" data-i="4"><b>05</b>O plano</button></li><li><button type="button" data-i="5"><b>06</b>O pedido</button></li></ol>
+        <p class="pd-k">Formatos</p>
+        <ul class="pd-chips"><li>Pitch para investidores</li><li>Apresentação comercial</li><li>Convenção e evento</li><li>Lançamento de produto</li><li>Expansão e franquias</li></ul>
+      </div>
+    </div>
+    <div class="pt-steps" data-reveal>
+      <p class="pd-k">O que entregamos</p>
+      <ol><li><b>01</b>Objetivo e público</li><li><b>02</b>Roteiro de venda</li><li><b>03</b>Design dos slides</li><li><b>04</b>Ensaio</li><li><b>05</b>Apresentação</li></ol>
+    </div>
+    <div class="pt-cases">
+      <article class="pt-case" data-reveal><span class="pt-tag">Pitch</span><h3>Medprev Manaus</h3><p>Pitch para o franqueado Juan Campos, estruturado com as três mentorias do Método C.N.V.: os números certos, uma narrativa com virada e um visual à altura da marca.</p></article>
+      <article class="pt-case" data-reveal style="--d:.1s"><span class="pt-tag">Convenção</span><h3>Grupo Gerber · 25 anos</h3><p>Abertura com o tema De Volta para o Futuro: o carro do fundador vira um DeLorean, a viagem no tempo conta a história do grupo e ele entra ao vivo tocando guitarra.</p></article>
+      <a class="pt-case pt-cta magnet" data-wa="Olá! Quero uma apresentação de venda ou pitch com a BRITTO*." href="#" data-reveal style="--d:.2s"><span class="pt-tag">Próximo pitch</span><h3>A sua apresentação</h3><p>Conte o objetivo e a data. A gente monta o roteiro, desenha os slides e ensaia com você.</p><span class="pt-go">Falar com a BRITTO* →</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- QUEM É GABRIEL BRITO — retrato que acende com o scroll e nome gigante correndo atrás -->
 <section class="founder" id="gabriel" aria-label="Quem é Gabriel Brito">
   <div class="founder-name" aria-hidden="true"><span id="founder-name">GABRIEL BRITO * GABRIEL BRITO * GABRIEL BRITO * GABRIEL BRITO *</span></div>
@@ -621,6 +700,8 @@
 <script src="js/flow.js"></script>
 <script src="js/icon3d.js"></script>
 <script src="js/hub.js"></script>
+<script src="js/launch.js"></script>
+<script src="js/pitch.js"></script>
 <script src="js/arms.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/vendor/three.min.js" defer></script>
