@@ -55,41 +55,41 @@
 
 <main id="topo">
 
-<!-- ABERTURA — o astronauta BRITTO* em foco; o pincel revela o Gabriel; o título surge por trás e vira os cards -->
-<section class="intro" id="inicio" aria-label="BRITTO* GROUP">
+<!-- ABERTURA — palco único: frase por trás do astronauta → boxes 3D → entrar em cada braço com os cases ao redor -->
+<section class="intro" id="inicio" aria-label="BRITTO* GROUP" data-state="0">
   <div class="intro-pin" id="intro-pin">
     <i class="intro-glow" aria-hidden="true"></i>
     <div class="intro-ast" id="intro-ast" aria-hidden="true"><img src="img/brand/simbolo-limao.svg" alt=""><img class="ia-blur" src="img/brand/simbolo-limao.svg" alt=""></div>
-    <h1 class="intro-words" id="intro-words"><span class="sr-only">BRITTO* GROUP: marcas, marketing, sites e palcos.</span>
-      <span class="bw bw-l bw-row1" style="--i:0">MARCAS</span>
-      <span class="bw bw-r bw-row1" style="--i:1">MARKETING</span>
-      <span class="bw bw-l bw-row2" style="--i:2">SITES</span>
-      <span class="bw bw-r bw-row2" style="--i:3">PALCOS</span>
-    </h1>
+    <h1 class="intro-phrase" id="intro-phrase"><span class="ip-top">Marcas, marketing, sites e palcos para quem quer ser</span><span class="ip-big" aria-hidden="true"><span>REFERÊNCIA<i>*</i>REFERÊNCIA<i>*</i></span><span>REFERÊNCIA<i>*</i>REFERÊNCIA<i>*</i></span></span><span class="sr-only">referência.</span></h1>
     <svg class="intro-lines" id="intro-lines" aria-hidden="true"></svg>
     <div class="intro-fig" id="intro-fig">
       <canvas id="intro-brush" aria-hidden="true"></canvas>
       <img class="intro-fallback" src="img/astronauta.webp" alt="Astronauta BRITTO* GROUP; passe o mouse para revelar Gabriel Brito" width="1000" height="1067">
     </div>
+    <div class="sats" id="sats" aria-live="polite"></div>
     <div class="intro-cards" id="intro-cards">
-      <a class="icard" href="#branding" data-go="branding" style="--i:0"><span class="icard-in"><span class="i3d" data-icon="nib"></span><span class="icard-n">01</span><b>Branding &amp; Rebranding</b><span class="icard-d">Marcas que nascem com conceito.</span><span class="icard-go">Entrar →</span><i class="icard-shine"></i></span></a>
-      <a class="icard" href="#marketing" data-go="marketing" style="--i:1"><span class="icard-in"><span class="i3d" data-icon="mega"></span><span class="icard-n">02</span><b>Marketing</b><span class="icard-d">Estratégia, conteúdo e design todo dia.</span><span class="icard-go">Entrar →</span><i class="icard-shine"></i></span></a>
-      <a class="icard" href="#sites" data-go="sites" style="--i:2"><span class="icard-in"><span class="i3d" data-icon="web"></span><span class="icard-n">03</span><b>Sites e sistemas</b><span class="icard-d">Sites que agendam, vendem e ensinam.</span><span class="icard-go">Entrar →</span><i class="icard-shine"></i></span></a>
-      <a class="icard" href="#palestras" data-go="palestras" style="--i:3"><span class="icard-in"><span class="i3d" data-icon="mic"></span><span class="icard-n">04</span><b>Apresentações e palestras</b><span class="icard-d">Palcos que viram assunto.</span><span class="icard-go">Entrar →</span><i class="icard-shine"></i></span></a>
+      <button class="icard" type="button" data-arm="branding" style="--i:0"><span class="icard-in"><span class="i3d" data-icon="nib"></span><span class="icard-n">01</span><b>Branding &amp; Rebranding</b><span class="icard-d">Marcas que nascem com conceito.</span><span class="icard-go">Entrar →</span><i class="icard-shine"></i></span></button>
+      <button class="icard" type="button" data-arm="marketing" style="--i:1"><span class="icard-in"><span class="i3d" data-icon="mega"></span><span class="icard-n">02</span><b>Marketing</b><span class="icard-d">Estratégia, conteúdo e design todo dia.</span><span class="icard-go">Entrar →</span><i class="icard-shine"></i></span></button>
+      <button class="icard" type="button" data-arm="sites" style="--i:2"><span class="icard-in"><span class="i3d" data-icon="web"></span><span class="icard-n">03</span><b>Sites e sistemas</b><span class="icard-d">Sites que agendam, vendem e ensinam.</span><span class="icard-go">Entrar →</span><i class="icard-shine"></i></span></button>
+      <button class="icard" type="button" data-arm="palestras" style="--i:3"><span class="icard-in"><span class="i3d" data-icon="mic"></span><span class="icard-n">04</span><b>Apresentações e palestras</b><span class="icard-d">Palcos que viram assunto.</span><span class="icard-go">Entrar →</span><i class="icard-shine"></i></span></button>
+    </div>
+    <div class="focus-bar" id="focus-bar">
+      <button class="fb-back" type="button">← Todos os braços</button>
+      <a class="fb-more" href="#branding">Ver tudo deste braço ↓</a>
     </div>
     <a class="intro-sign" href="#inicio" aria-label="BRITTO* GROUP"><img src="img/brand/compacta-limao.svg" alt="BRITTO*" width="99" height="32"><span>GROUP<br><small>por Gabriel Brito</small></span></a>
     <p class="intro-hint" id="intro-hint" aria-hidden="true"><i></i><span>Passe o mouse no capacete</span></p>
     <p class="intro-scroll" id="intro-scroll" aria-hidden="true">Role<i></i></p>
-    <div class="intro-end" id="intro-end">
-      <p>Escolha um braço ou continue rolando</p>
-      <a class="btn magnet" data-wa="Olá! Vim pelo site da BRITTO* GROUP e quero conversar sobre um projeto." href="#">Falar com a BRITTO* <span class="arr">→</span></a>
-    </div>
   </div>
 </section>
 
-<!-- PORTAL · entrar no card 01 -->
-<div class="portal" id="p-branding" data-arm="branding" aria-hidden="true">
-  <div class="portal-pin"><div class="portal-card"><span class="i3d big" data-icon="nib"></span><span class="icard-n">01</span><b>Branding &amp; Rebranding</b><span class="icard-d">Marcas que nascem com conceito.</span></div><i class="portal-flash"></i></div>
+<div class="gal" id="gal" role="dialog" aria-modal="true" aria-labelledby="gal-t" hidden>
+  <div class="gal-bg" data-close></div>
+  <div class="gal-box">
+    <button class="gal-x" type="button" data-close aria-label="Fechar">×</button>
+    <div class="gal-media" id="gal-media"></div>
+    <div class="gal-copy"><p class="gal-k" id="gal-k"></p><h3 id="gal-t"></h3><p id="gal-d"></p><ul id="gal-list"></ul><div class="gal-links" id="gal-links"></div></div>
+  </div>
 </div>
 
 <!-- 01 · BRANDING & REBRANDING -->
@@ -142,11 +142,6 @@
   </div>
 </section>
 
-<!-- PORTAL · entrar no card 02 -->
-<div class="portal" id="p-marketing" data-arm="marketing" aria-hidden="true">
-  <div class="portal-pin"><div class="portal-card"><span class="i3d big" data-icon="mega"></span><span class="icard-n">02</span><b>Marketing</b><span class="icard-d">Estratégia, conteúdo e design todo dia.</span></div><i class="portal-flash"></i></div>
-</div>
-
 <!-- 02 · MARKETING -->
 <section class="arm arm-mkt" id="marketing" aria-label="Marketing">
   <div class="arm-light" aria-hidden="true"></div>
@@ -173,11 +168,6 @@
     </ul>
   </div>
 </section>
-
-<!-- PORTAL · entrar no card 03 -->
-<div class="portal" id="p-sites" data-arm="sites" aria-hidden="true">
-  <div class="portal-pin"><div class="portal-card"><span class="i3d big" data-icon="web"></span><span class="icard-n">03</span><b>Sites e sistemas</b><span class="icard-d">Sites que agendam, vendem e ensinam.</span></div><i class="portal-flash"></i></div>
-</div>
 
 <!-- 03 · SITES, PLATAFORMAS E SISTEMAS -->
 <section class="arm arm-sites" id="sites" aria-label="Sites, plataformas e sistemas">
@@ -215,11 +205,6 @@
     </div>
   </div>
 </section>
-
-<!-- PORTAL · entrar no card 04 -->
-<div class="portal" id="p-palestras" data-arm="palestras" aria-hidden="true">
-  <div class="portal-pin"><div class="portal-card"><span class="i3d big" data-icon="mic"></span><span class="icard-n">04</span><b>Apresentações e palestras</b><span class="icard-d">Palcos que viram assunto.</span></div><i class="portal-flash"></i></div>
-</div>
 
 <!-- 04 · APRESENTAÇÕES E PALESTRAS -->
 <div class="arm-divider" id="palestras" aria-label="Apresentações e palestras">
@@ -621,11 +606,10 @@
 </footer>
 
 <nav class="armnav" id="armnav" aria-label="Braços da BRITTO*">
-  <button class="an-prev" type="button" aria-label="Braço anterior">←</button>
-  <div class="an-dots"><button type="button" data-go="branding" aria-label="Branding &amp; Rebranding"><i></i><span>Branding &amp; Rebranding</span></button><button type="button" data-go="marketing" aria-label="Marketing"><i></i><span>Marketing</span></button><button type="button" data-go="sites" aria-label="Sites e sistemas"><i></i><span>Sites e sistemas</span></button><button type="button" data-go="palestras" aria-label="Apresentações e palestras"><i></i><span>Apresentações e palestras</span></button></div>
-  <button class="an-next" type="button" aria-label="Próximo braço">→</button>
+  <button class="an-prev" type="button" aria-label="Anterior">←</button>
+  <div class="an-dots"><button type="button" data-arm="branding" aria-label="Branding &amp; Rebranding"><i></i><span>Branding &amp; Rebranding</span></button><button type="button" data-arm="marketing" aria-label="Marketing"><i></i><span>Marketing</span></button><button type="button" data-arm="sites" aria-label="Sites e sistemas"><i></i><span>Sites e sistemas</span></button><button type="button" data-arm="palestras" aria-label="Apresentações e palestras"><i></i><span>Apresentações e palestras</span></button></div>
+  <button class="an-next" type="button" aria-label="Próximo">→</button>
 </nav>
-<div class="zoomer" id="zoomer" aria-hidden="true"></div>
 <a class="wa" id="wa" data-wa="Olá! Vim pelo site da BRITTO* GROUP." href="#" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 4.9c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.7-.3z"/></svg>
 </a>
@@ -636,8 +620,7 @@
 <script src="js/showcase.js"></script>
 <script src="js/flow.js"></script>
 <script src="js/icon3d.js"></script>
-<script src="js/intro.js"></script>
-<script src="js/journey.js"></script>
+<script src="js/hub.js"></script>
 <script src="js/arms.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/vendor/three.min.js" defer></script>
