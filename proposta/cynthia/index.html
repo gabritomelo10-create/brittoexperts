@@ -185,7 +185,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .prod{display:grid;gap:16px;align-items:center}
 @media (min-width:900px){.prod{grid-template-columns:1fr 1fr;gap:28px}}
 .cal{padding:18px}
-.grid16{display:grid;grid-template-columns:44px repeat(4,1fr);gap:6px;align-items:center}
+.grid16{display:grid;grid-template-columns:44px repeat(3,1fr);gap:6px;align-items:center}
 .grid16 span{font-size:.7rem;font-weight:700;letter-spacing:.06em;color:var(--profundo)}
 .grid16 i{height:30px;border-radius:7px;animation:pop .45s var(--ease) both;animation-delay:calc(var(--i) * 35ms)}
 .grid16 i.v{background:var(--carvao)}
@@ -239,11 +239,35 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .clients li.more{background:transparent;border:1.5px dashed rgba(17,19,15,.45);color:var(--carvao);font-family:var(--f-text);font-weight:600;font-size:.92rem;-webkit-backdrop-filter:none;backdrop-filter:none}
 .clients li.more b{font-family:var(--f-title);font-size:1.05rem}
 
+
+/* ---------- vídeos intercalados ---------- */
+.vids{display:grid;gap:12px;margin-top:22px}
+@media (min-width:760px){.vids{grid-template-columns:1fr 1fr}}
+.vid{padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.vid svg{flex:none;width:30px;height:30px;color:var(--limao)}
+.vid b{display:block;font-family:var(--f-title);font-size:1.05rem}
+.vid span{display:block;margin-top:4px;font-size:.92rem;color:var(--mute-d);line-height:1.45}
+.vid.solid-lime svg{color:var(--carvao)}
+.vid.solid-lime span{color:var(--profundo)}
+.prod-note{margin-top:12px;font-size:.9rem;color:var(--mute-d)}
+
+/* ---------- investimento, não custo ---------- */
+.roi{display:grid;gap:14px;align-items:stretch}
+@media (min-width:960px){.roi{grid-template-columns:1.4fr 1fr;gap:18px}}
+.roi-g{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:600px){.roi-g{grid-template-columns:1fr 1fr}}
+.roi-g div{padding:18px 18px 18px 20px;border-left:3px solid var(--limao-2)}
+.roi-g b{display:block;font-family:var(--f-title);font-size:1.02rem}
+.roi-g span{display:block;margin-top:4px;font-size:.9rem;color:var(--mute-l);line-height:1.45}
+.day{padding:clamp(24px,4vw,36px);display:flex;flex-direction:column;justify-content:center}
+.day small{font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--profundo)}
+.day p.lt{margin-top:14px;font-family:var(--f-title);font-weight:600;font-size:1.1rem}
+.day strong{font-family:var(--f-title);font-size:clamp(3rem,10vw,4.6rem);font-weight:700;letter-spacing:-.05em;line-height:.95}
+.day em{font-style:normal;font-family:var(--f-title);font-weight:600;font-size:1.2rem}
+.day p.rs{margin-top:14px;font-size:.95rem;color:var(--profundo)}
+.roi-close{margin-top:22px;font-family:var(--f-title);font-weight:600;font-size:clamp(1.05rem,2vw,1.35rem);max-width:48ch}
+
 /* ---------- 04. investimento ---------- */
-.plan-sw{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:16px;background:rgba(244,246,240,.06);border:1px solid rgba(215,228,75,.18);max-width:560px;margin-bottom:18px}
-.plan-sw button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:12px 8px;border-radius:12px;font-family:var(--f-title);font-weight:600;font-size:.9rem;line-height:1.25;transition:background .35s,color .35s}
-.plan-sw button small{display:block;font-family:var(--f-text);font-weight:500;font-size:.76rem;opacity:.75}
-.plan-sw button[aria-pressed="true"]{background:var(--grad);color:var(--carvao)}
 .inv{display:grid;gap:14px}
 @media (min-width:960px){.inv{grid-template-columns:1.1fr 1fr;gap:18px}}
 .price{position:relative;overflow:hidden;padding:clamp(24px,4vw,40px);border-radius:20px}
@@ -253,6 +277,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .price .k{color:var(--profundo)}
 .price .now{margin-top:10px;font-family:var(--f-title);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
 .price .now strong{font-size:clamp(3rem,11vw,6rem);font-weight:700;letter-spacing:-.05em;line-height:.9}
+.price .now .cents{font-size:.45em;letter-spacing:0}
 .price .now small{font-size:1.2rem;font-weight:600}
 .price .sub{margin-top:10px;font-family:var(--f-title);font-weight:600;font-size:1rem}
 .minis{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -265,13 +290,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .incl{padding:clamp(22px,3.5vw,32px)}
 .incl .k{color:var(--limao);margin-bottom:16px}
 .incl .ck{background:var(--grad);color:var(--carvao)}
-.incl .t-only{display:none}
-.incl.with-t .t-only{display:block;animation:paneIn .5s var(--ease)}
-@keyframes paneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.incl.with-t .base-only{display:none}
-.up-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;width:100%;margin-top:20px;padding:14px 16px;border-radius:12px;border:1px dashed rgba(215,228,75,.5);font-size:.92rem;transition:background .3s}
-.up-btn:hover{background:rgba(215,228,75,.08)}
-.up-btn em{font-style:normal;font-family:var(--f-title);font-weight:700;color:var(--limao)}
+
 .incl .note{font-size:.85rem}
 
 /* ---------- bônus: site ---------- */
@@ -383,7 +402,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 
 <div class="mbar" id="mbar">
   <i class="mbar-bar"></i>
-  <div><small id="mbarK">Investimento mensal</small><b id="mbarP">R$ 6.700<em>/mês</em></b></div>
+  <div><small id="mbarK">Investimento mensal</small><b id="mbarP">R$ 5.722,23<em>/mês</em></b></div>
   <a class="btn" id="mbarBtn" href="#" target="_blank" rel="noopener">Quero começar</a>
 </div>
 
@@ -490,20 +509,25 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
   <div class="wrap">
     <div class="head">
       <p class="kicker" data-reveal>O plano · 3 de 4</p>
-      <h2 class="title" data-reveal style="--d:1">Toda semana, 2 vídeos e 2 estáticos no ar.</h2>
+      <h2 class="title" data-reveal style="--d:1">Toda semana, 2 vídeos e 1 estático no ar.</h2>
+      <p class="lede" data-reveal style="--d:2">12 publicações por mês. Estáticos ou carrosséis de até 5 páginas.</p>
     </div>
     <div class="prod" data-reveal>
       <div class="cal glass-l">
         <div class="grid16" id="grid16"></div>
-        <div class="legend"><span><i style="background:var(--carvao)"></i>2 vídeos/semana</span><span><i style="background:var(--grad)"></i>2 estáticos/semana</span></div>
+        <div class="legend"><span><i style="background:var(--carvao)"></i>2 vídeos/semana</span><span><i style="background:var(--grad)"></i>1 estático/semana</span></div>
       </div>
       <ul class="checks small">
-        <li><span class="ck"><svg><use href="#i-check"/></svg></span>Até 2 captações por mês, com roteiro, direção e edição</li>
-        <li><span class="ck"><svg><use href="#i-check"/></svg></span>Edição dos vídeos que você gravar no dia a dia</li>
+        <li><span class="ck"><svg><use href="#i-check"/></svg></span>1 captação por mês, com vídeos roteirizados</li>
+        <li><span class="ck"><svg><use href="#i-check"/></svg></span>Direção e edição do vídeo que você gravar</li>
         <li><span class="ck"><svg><use href="#i-check"/></svg></span>Até 8 adaptações para Stories</li>
         <li><span class="ck"><svg><use href="#i-check"/></svg></span>Roteiros, legendas e programação em 1 perfil</li>
         <li><span class="ck"><svg><use href="#i-check"/></svg></span>Você aprova o lote de uma vez, com 1 rodada de ajustes</li>
       </ul>
+    </div>
+    <div class="vids" data-reveal>
+      <div class="vid solid-lime"><svg><use href="#i-video"/></svg><div><b>1 vídeo nosso por semana</b><span>Gravado na captação mensal de até 2 horas, com roteiro e direção. O vídeo de autoridade.</span></div></div>
+      <div class="vid glass"><svg><use href="#i-phone"/></svg><div><b>1 vídeo seu por semana</b><span>Você grava no consultório ou no dia a dia, com roteiro e direção da BRITTO*. A edição é nossa, para mesclar os dois formatos.</span></div></div>
     </div>
   </div>
 </section>
@@ -553,6 +577,32 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
   </div>
 </section>
 
+<!-- 03c · INVESTIMENTO, NÃO CUSTO -->
+<section class="light plain" id="retorno" data-theme="light">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker" data-reveal>Investimento, não custo</p>
+      <h2 class="title" data-reveal style="--d:1">O que cada mês com a BRITTO* devolve para você.</h2>
+    </div>
+    <div class="roi">
+      <div class="roi-g" data-reveal>
+        <div class="glass-l"><b>Seu tempo de volta</b><span>As horas que hoje vão para pensar, produzir e postar voltam para o consultório.</span></div>
+        <div class="glass-l"><b>Autoridade que acumula</b><span>Cada vídeo continua trabalhando por você meses depois de publicado.</span></div>
+        <div class="glass-l"><b>Pacientes que já chegam confiando</b><span>Quem agenda já conhece sua forma de trabalhar antes da avaliação.</span></div>
+        <div class="glass-l"><b>Uma equipe inteira</b><span>Estratégia, roteiro, captação, edição e design em uma única mensalidade.</span></div>
+      </div>
+      <div class="day solid-lime" data-reveal style="--d:1">
+        <small>Na prática, são</small>
+        <p class="lt">menos de</p>
+        <strong>R$ 195</strong>
+        <em>por dia</em>
+        <p class="rs">para ter estratégia, conteúdo e uma equipe cuidando da sua imagem todos os dias.</p>
+      </div>
+    </div>
+    <p class="roi-close" data-reveal>Um custo some no fim do mês. Um investimento continua rendendo: em tempo, em autoridade e em pacientes que escolhem você.</p>
+  </div>
+</section>
+
 <!-- 04 · INVESTIMENTO -->
 <section class="dark" id="investimento" data-theme="dark" style="background:radial-gradient(60% 50% at 20% 0%,rgba(140,192,90,.18),transparent 70%),var(--carvao)">
   <div class="wrap">
@@ -560,17 +610,13 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
       <p class="kicker" data-reveal>Investimento</p>
       <h2 class="title" data-reveal style="--d:1">Estratégia e produção completas, <span class="lime">com o site de bônus.</span></h2>
     </div>
-    <div class="plan-sw" id="planSw" data-reveal>
-      <button type="button" data-plan="base" aria-pressed="true">Estratégia + produção<small>R$ 6.700/mês</small></button>
-      <button type="button" data-plan="trafego" aria-pressed="false">Com tráfego<small>R$ 8.200/mês · indicado</small></button>
-    </div>
     <div class="inv">
       <div class="price solid-lime" id="price" data-reveal>
         <svg class="ast-bg" fill="currentColor"><use href="#ast"/></svg>
         <p class="k">Investimento mensal</p>
-        <p class="now"><strong>R$ <span id="pVal">6.700</span></strong><small>/mês</small></p>
-        <p class="sub">Estratégia + 2 vídeos e 2 estáticos por semana</p>
-        <div class="minis"><span><b id="tDay">≈ R$ 223</b> por dia</span><span><b id="tPub">R$ 419</b> por publicação</span></div>
+        <p class="now"><strong>R$ 5.722<span class="cents">,23</span></strong><small>/mês</small></p>
+        <p class="sub">Estratégia + 2 vídeos e 1 estático por semana</p>
+        <div class="minis"><span>Menos de <b>R$ 195</b> por dia na sua agenda</span></div>
         <div class="bonus">
           <p><b>Bônus ao fechar:</b></p>
           <span><svg><use href="#i-monitor"/></svg>Site personalizado</span>
@@ -585,23 +631,12 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
           <ul class="checks small">
             <li><span class="ck"><svg><use href="#i-check"/></svg></span>Estratégia e posicionamento</li>
             <li><span class="ck"><svg><use href="#i-check"/></svg></span>4 reuniões no 1º mês, depois mensais</li>
-            <li><span class="ck"><svg><use href="#i-check"/></svg></span>2 vídeos + 2 estáticos por semana</li>
-            <li><span class="ck"><svg><use href="#i-check"/></svg></span>Até 2 captações + edição</li>
+            <li><span class="ck"><svg><use href="#i-check"/></svg></span>2 vídeos + 1 estático por semana</li>
+            <li><span class="ck"><svg><use href="#i-check"/></svg></span>1 captação + edição dos seus vídeos</li>
             <li><span class="ck"><svg><use href="#i-check"/></svg></span>Até 8 Stories e programação</li>
             <li><span class="ck"><svg><use href="#i-check"/></svg></span>Relatório mensal</li>
+            <li><span class="ck"><svg><use href="#i-check"/></svg></span>Bônus: site + domínio e hospedagem</li>
           </ul>
-          <button class="up-btn" type="button" id="addT"><span><b>Indicado para acelerar:</b> tráfego pago com parceiro</span><em>+ R$ 1.500/mês →</em></button>
-        </div>
-        <div class="t-only">
-          <p class="k">Tudo do plano + tráfego pago</p>
-          <ul class="checks small">
-            <li><span class="ck"><svg><use href="#i-check"/></svg></span>Meta Ads ou Google Ads: 1 plataforma, 1 conta</li>
-            <li><span class="ck"><svg><use href="#i-check"/></svg></span>Até 2 campanhas ativas, com orçamento aprovado</li>
-            <li><span class="ck"><svg><use href="#i-check"/></svg></span>Otimização semanal da verba</li>
-            <li><span class="ck"><svg><use href="#i-check"/></svg></span>Até 4 criativos adaptados dos conteúdos</li>
-            <li><span class="ck"><svg><use href="#i-check"/></svg></span>Resultados no relatório mensal</li>
-          </ul>
-          <p class="note">Feito por um parceiro, não pela BRITTO*: o nosso ou um da sua escolha, trocável a qualquer momento. A estratégia continua com a gente. A verba dos anúncios é paga direto às plataformas, nas contas da clínica.</p>
         </div>
       </div>
     </div>
@@ -689,41 +724,13 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
   var g = "", k = 0;
   for (var w = 1; w <= 4; w++) {
     g += "<span>SEM " + w + "</span>";
-    ["v", "v", "e", "e"].forEach(function (t) { g += '<i class="' + t + '" style="--i:' + (k++) + '"></i>'; });
+    ["v", "v", "e"].forEach(function (t) { g += '<i class="' + t + '" style="--i:' + (k++) + '"></i>'; });
   }
   $("#grid16").innerHTML = g;
 
-  /* ---------- planos ---------- */
-  var PLANS = {
-    base: { v: 6700, sub: "Estratégia + 2 vídeos e 2 estáticos por semana", day: "≈ R$ 223", pub: "R$ 419", msg: "Olá, Gabriel! Vi a proposta da Dra. Cynthia Cardoso e quero começar com o plano de estratégia + produção (R$ 6.700/mês)." },
-    trafego: { v: 8200, sub: "Estratégia + produção + tráfego pago com parceiro", day: "≈ R$ 273", pub: "R$ 513", msg: "Olá, Gabriel! Vi a proposta da Dra. Cynthia Cardoso e quero começar com o plano com tráfego (R$ 8.200/mês)." }
-  };
-  var pVal = $("#pVal"), cur = 6700, raf = 0;
-  function animTo(to) {
-    cancelAnimationFrame(raf);
-    if (reduce) { cur = to; pVal.textContent = brl(to); return; }
-    var from = cur, t0 = null;
-    (function step(t) {
-      if (!t0) t0 = t;
-      var p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3);
-      cur = from + (to - from) * e; pVal.textContent = brl(cur);
-      if (p < 1) raf = requestAnimationFrame(step);
-    })(performance.now());
-  }
-  function setPlan(key) {
-    var P = PLANS[key];
-    $$("#planSw button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.plan === key ? "true" : "false"); });
-    animTo(P.v);
-    $("#price .sub").textContent = P.sub;
-    $("#incl").classList.toggle("with-t", key === "trafego");
-    $("#tDay").textContent = P.day; $("#tPub").textContent = P.pub;
-    $("#mbarP").innerHTML = "R$ " + brl(P.v) + "<em>/mês</em>";
-    $("#mbarK").textContent = key === "trafego" ? "Com tráfego" : "Investimento mensal";
-    $("#approve").href = wa(P.msg); $("#mbarBtn").href = wa(P.msg);
-  }
-  $$("#planSw button").forEach(function (b) { b.addEventListener("click", function () { setPlan(b.dataset.plan); }); });
-  $("#addT").addEventListener("click", function () { setPlan("trafego"); go($("#planSw")); });
-  setPlan("base");
+  /* ---------- WhatsApp ---------- */
+  var msg = wa("Olá, Gabriel! Vi a proposta da Dra. Cynthia Cardoso e quero começar (R$ 5.722,23/mês).");
+  $("#approve").href = msg; $("#mbarBtn").href = msg;
 
   /* ---------- scroll: topo, rodapé, barra do celular, parallax ---------- */
   var top = $("#top"), foot = $("#foot"), footN = $("#footN"), mbar = $("#mbar");
