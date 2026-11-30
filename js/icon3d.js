@@ -40,7 +40,7 @@
   var mx = innerWidth / 2, my = innerHeight / 2;
   window.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
   icons.forEach(function (el) {
-    var host = el.closest("a, .portal-card") || el;
+    var host = el.closest("button, a") || el;
     host.addEventListener("mouseenter", function () { el.classList.remove("spin"); void el.offsetWidth; el.classList.add("spin"); });
   });
   var t0 = performance.now();
