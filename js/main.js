@@ -262,6 +262,7 @@
     var heroH = heroEl ? heroEl.offsetHeight : innerHeight;
     var pastStage = y > heroH * 0.5;
     header.classList.toggle("solid", y > 40);
+    header.classList.toggle("at-top", y < heroH * 0.6 && !header.classList.contains("open"));
     if (performance.now() > navLock && !header.classList.contains("open")) {
       header.classList.toggle("hide", pastStage && y > lastY + 4 && y > heroH);
       if (y < lastY - 4) header.classList.remove("hide");

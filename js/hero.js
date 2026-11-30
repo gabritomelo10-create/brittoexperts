@@ -1,5 +1,5 @@
-/* Abertura: Gabriel em destaque. Por baixo, a versão em duotone; o mouse abre um fluido
-   (metaballs com borda limão) que revela a foto real. Sem mouse, uma "gota" passeia sozinha. */
+/* Abertura: Gabriel em destaque. O mouse abre um fluido (metaballs com borda limão)
+   que revela, por cima, a foto dele no palco, alinhada pelo rosto. Sem mouse, uma "gota" passeia sozinha. */
 (function () {
   var fig = document.getElementById("hero-fig");
   var cv = document.getElementById("hero-fluid");
@@ -8,13 +8,13 @@
   var ctx = cv.getContext("2d");
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) { var hint = fig.querySelector(".hero-hint"); if (hint) hint.lastChild.textContent = "Arraste o dedo no meu rosto"; }
   var imgDuo = new Image(), imgReal = new Image(), loaded = 0;
-  imgDuo.src = "img/gabriel-duo.webp";
-  imgReal.src = "img/gabriel-cutout.webp";
+  imgDuo.src = "img/gabriel-cutout.webp";
+  imgReal.src = "img/gabriel-palco.webp";
   [imgDuo, imgReal].forEach(function (im) { im.onload = function () { if (++loaded === 2) { fig.classList.add("ready"); size(); } }; });
 
   var W = 0, H = 0, dpr = 1, box = { x: 0, y: 0, w: 0, h: 0 };
   // campo do fluido em baixa resolução
-  var S = 5, fw = 0, fh = 0, field = null, mask = document.createElement("canvas"), mctx = mask.getContext("2d"), mdata = null;
+  var S = 3, fw = 0, fh = 0, field = null, mask = document.createElement("canvas"), mctx = mask.getContext("2d"), mdata = null;
   var layer = document.createElement("canvas"), lctx = layer.getContext("2d");
   var blobs = [];
 
@@ -42,7 +42,7 @@
     var n = Math.max(1, Math.floor(v / 14));
     for (var i = 1; i <= n; i++) {
       var t = i / n;
-      drop(px === null ? x : px + (x - px) * t, py === null ? y : py + (y - py) * t, Math.min(W, H) * (0.07 + Math.min(0.06, v / 900)));
+      drop(px === null ? x : px + (x - px) * t, py === null ? y : py + (y - py) * t, Math.min(W, H) * (0.05 + Math.min(0.04, v / 1200)));
     }
     px = x; py = y; last = performance.now(); idle = false;
     fig.classList.add("touched");
@@ -61,7 +61,7 @@
     if (now - last > 2600) idle = true;
     if (idle && !reduce) {
       var cx = box.x + box.w * (0.5 + 0.22 * Math.sin(t * 0.9)), cy = box.y + box.h * (0.2 + 0.1 * Math.sin(t * 1.4 + 1));
-      drop(cx, cy, Math.min(W, H) * 0.075);
+      drop(cx, cy, Math.min(W, H) * 0.055);
     }
     // campo: soma de metaballs
     field.fill(0);
@@ -101,7 +101,9 @@
     lctx.globalCompositeOperation = "source-over";
     lctx.clearRect(0, 0, W, H);
     lctx.imageSmoothingEnabled = true;
+    lctx.filter = "blur(" + (S * 0.8) + "px)";
     lctx.drawImage(mask, 0, 0, fw * S, fh * S);
+    lctx.filter = "none";
     lctx.globalCompositeOperation = "source-in";
     lctx.drawImage(imgReal, box.x, box.y, box.w, box.h);
     ctx.drawImage(layer, 0, 0, W, H);
@@ -111,8 +113,6 @@
     lctx.globalCompositeOperation = "source-over";
     lctx.clearRect(0, 0, W, H);
     lctx.drawImage(mask, 0, 0, fw * S, fh * S);
-    lctx.globalCompositeOperation = "destination-in";
-    lctx.drawImage(imgReal, box.x, box.y, box.w, box.h);
     ctx.globalCompositeOperation = "lighter";
     ctx.globalAlpha = 0.55;
     ctx.drawImage(layer, 0, 0, W, H);

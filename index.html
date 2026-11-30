@@ -34,7 +34,7 @@
 <div class="fx-bokeh" id="fx-bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="fx-grain" aria-hidden="true"></div>
 
-<header class="top">
+<header class="top at-top">
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="BRITTO* Experts, início"><img src="img/brand/compacta-limao.svg" alt="BRITTO*" width="99" height="32"></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Abrir menu</span><i></i><i></i><i></i></button>
@@ -82,39 +82,34 @@
   </div>
 </section>
 
-<!-- A BRITTO* — Gabriel no centro do ecossistema, com partículas e os cinco braços -->
-<section class="eco" id="ecossistema" aria-label="A BRITTO* GROUP">
-  <canvas class="eco-fx" id="eco-fx" aria-hidden="true"></canvas>
+<!-- OS BRAÇOS — o BRITTO* no centro e cada serviço como um card 3D flutuante ligado a ele -->
+<section class="orbit" id="ecossistema" aria-label="Os braços da BRITTO* GROUP">
+  <canvas class="orbit-fx" id="orbit-fx" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="head eco-head">
+    <div class="head orbit-head">
       <p class="eyebrow" data-reveal>Os braços da BRITTO* GROUP</p>
       <h2 data-reveal data-split>Um grupo. Quatro frentes. Uma direção.</h2>
-      <p class="lede" data-reveal>Da marca ao palco, cada braço trabalha junto com os outros. No centro, a direção de Gabriel Brito.</p>
+      <p class="lede" data-reveal>Cada braço trabalha ligado ao centro. Passe o mouse para mexer os cards.</p>
     </div>
-    <div class="eco-stage" id="eco-stage">
-      <svg class="eco-lines" id="eco-lines" aria-hidden="true"></svg>
-      <div class="eco-core" id="eco-core">
-        <i class="eco-ring r1"></i><i class="eco-ring r2"></i><i class="eco-ring r3"></i>
-        <i class="eco-rays"></i>
-        <i class="eco-glow"></i>
-        <div class="eco-man" id="eco-man">
-          <img src="img/gabriel-cutout.webp" alt="Gabriel Brito, fundador da BRITTO* GROUP" width="725" height="1400" loading="lazy" decoding="async">
-          <img class="eco-holo" aria-hidden="true" src="img/gabriel-cutout.webp" alt="" width="725" height="1400" loading="lazy" decoding="async">
-        </div>
-        <span class="eco-tag"><b>Gabriel Brito</b>Fundador · BRITTO* GROUP</span>
+    <div class="orbit-stage" id="orbit-stage">
+      <svg class="orbit-lines" id="orbit-lines" aria-hidden="true"></svg>
+      <div class="orbit-core" id="orbit-core" aria-hidden="true">
+        <i class="oc-rays"></i><i class="oc-glow"></i>
+        <i class="oc-ring a"></i><i class="oc-ring b"></i><i class="oc-ring c"></i>
+        <div class="oc-mark"><img class="oc-ast" src="img/brand/simbolo-limao.svg" alt="" width="108" height="110"><img class="oc-word" src="img/brand/compacta-limao.svg" alt="" width="330" height="106"><span>GROUP</span></div>
       </div>
-      <article class="eco-arm eco-l1" data-arm="0" style="--i:0">
-        <span class="eco-n">01</span><h3><a href="#branding">Branding & Rebranding</a></h3><p>Nome, conceito, identidade e guia de marca.</p>
-      </article>
-      <article class="eco-arm eco-l2" data-arm="1" style="--i:1">
-        <span class="eco-n">02</span><h3><a href="#marketing">Marketing</a></h3><p>Estratégia, conteúdo, design de alto nível e animações.</p>
-      </article>
-      <article class="eco-arm eco-r1" data-arm="2" style="--i:2">
-        <span class="eco-n">03</span><h3><a href="#sites">Sites e sistemas</a></h3><p>Sites, plataformas de ensino e sistemas integrados.</p>
-      </article>
-      <article class="eco-arm eco-r2" data-arm="3" style="--i:3">
-        <span class="eco-n">04</span><h3><a href="#palestras">Apresentações e palestras</a></h3><p>Palestras, pitches e convenções com o Método C.N.V.</p>
-      </article>
+      <a class="ocard o-l1" href="#branding" style="--i:0">
+        <span class="ocard-in"><span class="ocard-n">01</span><b>Branding & Rebranding</b><span class="ocard-p">Nome, conceito, identidade e guia de marca.</span><span class="ocard-go">Ver o braço →</span><i class="ocard-shine"></i></span>
+      </a>
+      <a class="ocard o-l2" href="#marketing" style="--i:1">
+        <span class="ocard-in"><span class="ocard-n">02</span><b>Marketing</b><span class="ocard-p">Estratégia, conteúdo, design de alto nível e animações.</span><span class="ocard-go">Ver o braço →</span><i class="ocard-shine"></i></span>
+      </a>
+      <a class="ocard o-r1" href="#sites" style="--i:2">
+        <span class="ocard-in"><span class="ocard-n">03</span><b>Sites, plataformas e sistemas</b><span class="ocard-p">Sites funcionais, plataformas de ensino e integrações.</span><span class="ocard-go">Ver o braço →</span><i class="ocard-shine"></i></span>
+      </a>
+      <a class="ocard o-r2" href="#palestras" style="--i:3">
+        <span class="ocard-in"><span class="ocard-n">04</span><b>Apresentações e palestras</b><span class="ocard-p">Palestras, pitches e convenções com o Método C.N.V.</span><span class="ocard-go">Ver o braço →</span><i class="ocard-shine"></i></span>
+      </a>
     </div>
   </div>
 </section>
@@ -642,7 +637,7 @@
 <script src="js/showcase.js"></script>
 <script src="js/flow.js"></script>
 <script src="js/hero.js"></script>
-<script src="js/eco.js"></script>
+<script src="js/orbit.js"></script>
 <script src="js/arms.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/vendor/three.min.js" defer></script>
