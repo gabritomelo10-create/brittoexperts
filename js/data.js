@@ -6,18 +6,18 @@
    (ex.: 1920×1080) em img/slides/ e preencha "img" no item correspondente. */
 window.BRITTO = {
   palestrantes: [
-    { nome: "Ícaro Gaspar", papel: "CEO All In Consultoria · Mentor All In Club", palestra: "All In Faixa Preta", foto: "" /* icaro-gaspar.jpg */ },
+    { nome: "Ícaro Gaspar", papel: "CEO All In Consultoria · Mentor All In Club", palestra: "All In Faixa Preta", foto: "icaro-gaspar.jpg" },
     { nome: "Djalma Neto", papel: "Founder Sushi Ponta Negra, Joya Sushi e Mori Izakaya", palestra: "História e bastidores do Sushi Ponta Negra", foto: "" /* djalma-neto.jpg */ },
     { nome: "Luiz Eduardo Leal", papel: "Co-founder RUMO MKT", palestra: "IA gera vendas e eu posso provar", foto: "" /* luiz-eduardo-leal.jpg */ },
     { nome: "Jacqueline Guedes", papel: "Founder ENPOWER Palestras de Sucesso e Clube das CEOs", foto: "" /* jacqueline-guedes.jpg */ },
     { nome: "Rafael Amorim", papel: "CSO Pará Cabos · Host Wow Cast", foto: "" /* rafael-amorim.jpg */ },
     { nome: "Ricardo Feitoza", papel: "Founder Mr. Feitoza Barbearia · Mentor GDV", foto: "" /* ricardo-feitoza.jpg */ },
     { nome: "Marcus Evangelista", papel: "CEO Exithus Consultoria", palestra: "Domine as redes sociais e venda mais", foto: "" /* marcus-evangelista.jpg */ },
-    { nome: "Luis Cunha", papel: "CSO All In Consultoria · Mentor All In Club", foto: "" /* luis-cunha.jpg */ },
-    { nome: "Roberta Gaspar", papel: "Mentora All In Club", foto: "" /* roberta-gaspar.jpg */ },
+    { nome: "Luis Cunha", papel: "CSO All In Consultoria · Mentor All In Club", foto: "luis-cunha.jpg" },
+    { nome: "Roberta Gaspar", papel: "Mentora All In Club", foto: "roberta-gaspar.jpg" },
     { nome: "Marcelo Marcene", papel: "Multiempresário · Kopenhagen, Hinode, MaisÓtica", foto: "" /* marcelo-marcene.jpg */ },
     { nome: "Rodrigo Omena", papel: "Advogado · Redes sociais e tráfego para advogados", palestra: "O advogado que não vende está desaparecido", foto: "" /* rodrigo-omena.jpg */ },
-    { nome: "Angel", papel: "Barbeiro · Método PDV, Performance de Verdade", foto: "" /* angel.jpg */ },
+    { nome: "Angel", papel: "Barbeiro · Método PDV, Performance de Verdade", foto: "angel.jpg" },
     { nome: "Juan Campos", papel: "Franqueado Medprev Manaus", palestra: "Pitch Medprev Manaus", foto: "" /* juan-campos.jpg */ }
   ],
 

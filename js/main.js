@@ -34,13 +34,13 @@
     if (!a) return;
     var id = a.getAttribute("href").slice(1);
     if (!id) return;
-    if (id === "topo") id = "stage";
+    if (id === "topo") id = "inicio";
     if (!document.getElementById(id)) return;
     e.preventDefault();
     fecharMenu();
-    if (irPara(id, true)) history.pushState(null, "", "#" + (id === "stage" ? "topo" : id));
+    if (irPara(id, true)) history.pushState(null, "", "#" + (id === "inicio" ? "topo" : id));
   });
-  window.addEventListener("popstate", function () { var id = location.hash.slice(1) || "stage"; irPara(id === "topo" ? "stage" : id, false); });
+  window.addEventListener("popstate", function () { var id = location.hash.slice(1) || "inicio"; irPara(id === "topo" ? "inicio" : id, false); });
   window.addEventListener("load", function () {
     var id = location.hash.slice(1);
     if (id && id !== "topo") setTimeout(function () { irPara(id, false); }, 60);
@@ -244,6 +244,8 @@
     var fr = document.getElementById("mentorias").getBoundingClientRect();
     var noMetodo = fr.top < innerHeight && fr.bottom > 0;
     var esconder = apo.getBoundingClientRect().top < innerHeight - 40 || (noMetodo && flowFinal.classList.contains("on"));
+    var hr = document.getElementById("inicio");
+    if (hr && hr.getBoundingClientRect().bottom > innerHeight * 0.45) esconder = true;
     var sr = stage.getBoundingClientRect();
     if (sr.bottom > innerHeight * 0.5) heroBtns.forEach(function (b) { if (b.classList.contains("on") && +b.style.opacity > 0.3) esconder = true; });
     wa.classList.toggle("off", esconder);
@@ -256,10 +258,13 @@
     castScroll();
     var y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = "scaleX(" + (max > 0 ? y / max : 0).toFixed(4) + ")";
-    var pastStage = y > stage.offsetHeight - innerHeight;
-    header.classList.toggle("solid", pastStage);
+    var heroEl = document.getElementById("inicio");
+    var heroH = heroEl ? heroEl.offsetHeight : innerHeight;
+    var pastStage = y > heroH * 0.5;
+    header.classList.toggle("solid", y > 40);
+    header.classList.toggle("at-top", y < heroH * 0.6 && !header.classList.contains("open"));
     if (performance.now() > navLock && !header.classList.contains("open")) {
-      header.classList.toggle("hide", pastStage && y > lastY + 4 && y > stage.offsetHeight);
+      header.classList.toggle("hide", pastStage && y > lastY + 4 && y > heroH);
       if (y < lastY - 4) header.classList.remove("hide");
     }
     atualizaWa();
