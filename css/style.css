@@ -919,10 +919,6 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
 .intro-phrase{position:absolute;inset:0;z-index:1;margin:0;pointer-events:none;transition:opacity .8s var(--ease),transform 1s var(--ease),filter .8s}
 .ip-top{position:absolute;left:50%;top:9vh;translate:-50% 0;z-index:6;width:min(92vw,760px);text-align:center;font-family:var(--f-display);font-weight:600;font-size:clamp(1.05rem,1.7vw,1.5rem);line-height:1.25;letter-spacing:-.01em;color:var(--paper);text-shadow:0 4px 30px rgba(0,0,0,.8)}
 .ip-big{position:absolute;left:0;right:0;top:30vh;display:grid;gap:1vh;overflow:hidden}
-.ip-big > span{display:block;white-space:nowrap;font-family:var(--f-display);font-weight:700;font-size:clamp(5rem,16vw,15rem);line-height:.85;letter-spacing:-.06em;animation:ipRoll 38s linear infinite}
-.ip-big > span:first-child{background:linear-gradient(90deg,#8EB85A,#E4EE7A,#8EB85A);background-size:50% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.ip-big > span:last-child{color:transparent;-webkit-text-stroke:1.5px rgba(215,228,75,.6);animation-direction:reverse}
-.ip-big i{font-style:normal;color:inherit;margin:0 .15em}
 @keyframes ipRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .intro[data-state]:not([data-state="0"]) .intro-phrase{opacity:0;transform:scale(1.08);filter:blur(8px)}
 /* figura */
@@ -1048,7 +1044,6 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
   .intro-ast{width:min(80vw,440px);top:46%}
   .ip-top{top:9svh;font-size:1.05rem}
   .ip-big{top:24svh}
-  .ip-big > span{font-size:clamp(4rem,26vw,8rem)}
   .intro-hint{left:50%;top:auto;bottom:calc(min(72svh,640px) * .6);translate:-50% 0}
   .intro-scroll{display:none}
   .intro-sign{bottom:2svh}
@@ -1080,6 +1075,10 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
 }
 @media (max-width:900px){.sat-p .sat-img{aspect-ratio:16/7;background-position:center 18%}.sat-case .sat-in{min-height:0}.icard.focus .icard-d{display:none}}
 .sat-p .sat-img{background-position:center 25%}
-/* REFERÊNCIA estática por trás, sem contorno */
-.ip-big{top:24vh;display:block;text-align:center;overflow:visible;font-family:var(--f-display);font-weight:700;font-size:clamp(4rem,14vw,14rem);line-height:.9;letter-spacing:-.05em;white-space:nowrap;background:linear-gradient(180deg,rgba(215,228,75,.95),rgba(142,184,90,.55));-webkit-background-clip:text;background-clip:text;color:transparent;animation:none}
-@media (max-width:900px){.ip-big{top:22svh;font-size:clamp(2.6rem,15vw,6rem)}}
+/* palavra de impacto: condensada, parada, por trás */
+.ip-big{position:absolute;left:0;right:0;top:12vh;display:grid;justify-items:center;gap:0;overflow:visible;font-family:"Anton",Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:clamp(5rem,15vw,15.5rem);letter-spacing:.005em;white-space:nowrap;text-transform:uppercase;animation:none}
+.ip-big > span{display:block;padding-top:.16em;line-height:.8;background:linear-gradient(180deg,rgba(228,238,122,.98),rgba(142,184,90,.6));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0}
+.ip-big > span + span{margin-top:-.1em}
+.ip-top{left:50%!important;translate:-50% 0!important;top:5.5vh!important;width:min(92vw,760px)!important;text-align:center!important;font-size:clamp(.95rem,1.25vw,1.15rem)!important;color:var(--mute)}
+@media (max-width:900px){.ip-big{top:14svh;font-size:clamp(3.4rem,19vw,7rem)}.ip-top{top:6svh!important;font-size:.92rem!important}}
+@media (min-width:901px){.ip-top{left:var(--gutter)!important;translate:none!important;top:5vh!important;width:min(24vw,340px)!important;text-align:left!important}}

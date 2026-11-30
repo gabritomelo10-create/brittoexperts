@@ -266,31 +266,25 @@
   var base = new Image(), face = new Image(), ready = 0;
   base.src = "img/astronauta.webp"; face.src = "img/gabriel-hero.webp";
   [base, face].forEach(function (im) { im.onload = function () { if (++ready === 2) { fig.classList.add("ready"); sizeBrush(); } }; });
-  var FW = 0, FH = 0, dpr = 1, R = 18, dirty = true, alive = 0, drops = [];
+  var FW = 0, FH = 0, dpr = 1, R = 18, dirty = true, alive = 0;
   function sizeBrush() {
     dpr = Math.min(1.6, window.devicePixelRatio || 1);
     FW = fig.clientWidth; FH = fig.clientHeight;
     [cv, mask, layer].forEach(function (c) { c.width = Math.round(FW * dpr); c.height = Math.round(FH * dpr); });
     mctx.fillStyle = "#fff"; R = Math.max(18, FW * 0.036); dirty = true;
   }
-  function dab(x, y, ang, r, bristles) {
-    mctx.save(); mctx.translate(x * dpr, y * dpr); mctx.rotate(ang);
-    mctx.globalAlpha = 1; mctx.beginPath(); mctx.ellipse(0, 0, r * 0.75, r * 0.58, 0, 0, 6.283); mctx.fill();
-    for (var i = 0; i < bristles; i++) {
-      var g = (Math.random() + Math.random() + Math.random()) / 3 - 0.5;
-      mctx.globalAlpha = 0.75 + Math.random() * 0.25;
-      mctx.beginPath(); mctx.ellipse((Math.random() - 0.5) * r * 1.1, g * r * 2.6, (1.4 + Math.random() * 3.6) * dpr * 2, (0.4 + Math.random() * 1.2) * dpr, 0, 0, 6.283); mctx.fill();
-    }
-    mctx.restore(); dirty = true; alive = 1;
-  }
-  function splash(x, y, vx, vy, speed) {
-    // gotas lançadas para frente e para os lados do traço
-    var n = Math.min(12, 2 + Math.floor(speed / 5));
-    for (var i = 0; i < n; i++) {
-      var a = Math.atan2(vy, vx) + (Math.random() - 0.5) * 3.2, v = speed * (0.3 + Math.random() * 0.8) + 2.5;
-      drops.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: (0.6 + Math.random() * 1.6) * (R / 18), life: 1 });
-    }
-    if (drops.length > 420) drops.splice(0, drops.length - 420);
+  // traço único e limpo: um carimbo redondo de borda macia, repetido ao longo do caminho
+  var tip = document.createElement("canvas"), TIP = 128;
+  (function () {
+    tip.width = tip.height = TIP; var c = tip.getContext("2d"), g = c.createRadialGradient(TIP / 2, TIP / 2, 0, TIP / 2, TIP / 2, TIP / 2);
+    g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.82, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = g; c.fillRect(0, 0, TIP, TIP);
+  })();
+  function dab(x, y, ang, r) {
+    var d = r * 2;
+    mctx.globalAlpha = 1;
+    mctx.drawImage(tip, x * dpr - r, y * dpr - r, d, d);
+    dirty = true; alive = 1;
   }
   var tx = null, ty = null, bx = null, by = null, last = 0, inside = false, pvx = 0, pvy = 0;
   fig.addEventListener("pointermove", function (e) {
@@ -306,24 +300,11 @@
       pvx = (pvx + (tx - bx) * 0.22) * 0.62; pvy = (pvy + (ty - by) * 0.22) * 0.62;
       var nx = bx + pvx, ny = by + pvy, dx = nx - bx, dy = ny - by, d = Math.hypot(dx, dy);
       if (d > 0.3) {
-        var n = Math.max(1, Math.ceil(d / (R * 0.14))), ang = Math.atan2(dy, dx), k = clamp(1.15 - d / 120, 0.45, 1.15);
-        for (var i = 1; i <= n; i++) dab(bx + dx * i / n, by + dy * i / n, ang, R * dpr * k, 14);
-        if (Math.random() < 0.85) splash(nx, ny, dx, dy, d);
+        var n = Math.max(1, Math.ceil(d / (R * 0.14))), ang = Math.atan2(dy, dx), k = clamp(1.1 - d / 260, 0.8, 1.1);
+        for (var i = 1; i <= n; i++) dab(bx + dx * i / n, by + dy * i / n, ang, R * dpr * k);
       }
       bx = nx; by = ny;
       if (!inside && d < 0.3) tx = ty = bx = by = null;
-    }
-    // as gotas voam, perdem força e deixam pingos e riscos
-    for (var j = drops.length - 1; j >= 0; j--) {
-      var o = drops[j];
-      o.x += o.vx; o.y += o.vy; o.vx *= 0.82; o.vy = o.vy * 0.82 + 0.18; o.life -= 0.09;
-      mctx.globalAlpha = 1;
-      mctx.beginPath(); mctx.arc(o.x * dpr, o.y * dpr, o.r * dpr * (0.4 + o.life * 0.6), 0, 6.283); mctx.fill();
-      if (o.life <= 0 || Math.hypot(o.vx, o.vy) < 0.3) {
-        mctx.beginPath(); mctx.arc(o.x * dpr, o.y * dpr, o.r * dpr * 1.3, 0, 6.283); mctx.fill();
-        drops.splice(j, 1);
-      }
-      dirty = true; alive = 1;
     }
   }
   function render() {
@@ -345,11 +326,7 @@
       lctx.globalCompositeOperation = "source-over";
       lctx.clearRect(0, 0, layer.width, layer.height);
       lctx.drawImage(mask, 0, 0); lctx.drawImage(mask, 0, 0);
-      lctx.globalCompositeOperation = "destination-in";
-      lctx.drawImage(face, 0, 0, layer.width, layer.height);
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.drawImage(layer, 0, 0); ctx.drawImage(layer, 0, 0);
-      ctx.globalCompositeOperation = "source-over";
+
       lctx.globalCompositeOperation = "source-in";
       lctx.drawImage(face, 0, 0, layer.width, layer.height);
       ctx.drawImage(layer, 0, 0);
