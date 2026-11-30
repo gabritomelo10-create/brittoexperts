@@ -17,7 +17,7 @@
   var bar = document.getElementById("focus-bar"), more = bar.querySelector(".fb-more");
   var svg = document.getElementById("intro-lines"), NS = "http://www.w3.org/2000/svg";
   var nav = document.getElementById("armnav"), dots = Array.prototype.slice.call(nav.querySelectorAll(".an-dots button"));
-  var ARMS = ["branding", "marketing", "sites", "palestras"], N = 6;
+  var ARMS = ["branding", "marketing", "sites", "palestras", "pitches"], N = 7;
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var WA = "5592991218255";
@@ -26,12 +26,13 @@
 
   /* ================= conteúdo de cada braço ================= */
   var A = "https://claude.ai/artifact/";
+  /* Para editar: "video" aceita um link do YouTube/Vimeo (embed) ou um .mp4; "onde" é o evento ou cidade. */
   var DATA = {
     branding: [
-      { t: "Suysei", k: "Restaurante japonês", img: "img/marcas/suysei-1.webp", gal: ["suysei-1", "suysei-2", "suysei-3", "suysei-4"], caps: ["Fachada", "Sacola take away", "Cardápio", "Dólmã"], d: "Do manifesto à lenda da carpa: uma travessia do Japão ao Brasil virou marca, com selo, paleta, pattern e todas as aplicações.", list: ["Conceito e manifesto", "Logotipo em 4 versões", "Paleta, tipografia e pattern", "Aplicações em 3D"], url: A + "Be13QYdzxBhyNq77YZWPmJ" },
-      { t: "AVRA", k: "Incorporadora · Boa Vista", img: "img/marcas/avra-1.webp", gal: ["avra-1", "avra-2", "avra-3", "avra-4"], caps: ["Pavilhão de vendas", "Recepção", "Portfólio", "Placa de obra"], d: "Nome, conceito e assinatura de uma incorporadora de alto padrão, com o pattern BR20 e um guia de identidade interativo.", list: ["Nome e conceito", "Assinatura revisada", "Pattern BR20", "Aplicações físicas e digitais"], url: A + "8chGvoZNMAMJ2tT4Hkow6w" },
-      { t: "AnMar Lovers", k: "Love store", img: "img/marcas/anmar-1.webp", gal: ["anmar-1", "anmar-2", "anmar-3", "anmar-4"], caps: ["Letreiro", "Presente", "Loja", "Cartão"], d: "Do primeiro traço do coração à cereja que vira o “O” de LOVERS: brandbook, estúdio 3D e kit com 80 peças.", list: ["Construção do logo", "Símbolo em 3D", "Pattern e ícones", "Kit com 80 peças"], url: A + "VaAQndQ4W439EeGCAFvQdd" },
-      { t: "A sua marca", k: "Próximo case", cta: true, d: "Nome, conceito, identidade e um guia de marca interativo, como os cases ao lado.", wa: "Olá! Quero criar (ou renovar) a minha marca com a BRITTO*." }
+      { t: "Suysei", k: "Restaurante japonês", logo: "img/logos/suysei.svg", bg: "#BC1621", fg: "#F2E9E4", gal: ["suysei-1", "suysei-2", "suysei-3", "suysei-4"], caps: ["Fachada", "Sacola take away", "Cardápio", "Dólmã"], d: "Do manifesto à lenda da carpa: uma travessia do Japão ao Brasil virou marca, com selo, paleta, pattern e todas as aplicações.", list: ["Conceito e manifesto", "Logotipo em 4 versões", "Paleta, tipografia e pattern", "Aplicações em 3D"], url: A + "Be13QYdzxBhyNq77YZWPmJ" },
+      { t: "AVRA", k: "Incorporadora · Boa Vista", logo: "img/logos/avra.svg", bg: "#263B32", fg: "#F2EBDD", gal: ["avra-1", "avra-2", "avra-3", "avra-4"], caps: ["Pavilhão de vendas", "Recepção", "Portfólio", "Placa de obra"], d: "Nome, conceito e assinatura de uma incorporadora de alto padrão, com o pattern BR20 e um guia de identidade interativo.", list: ["Nome e conceito", "Assinatura revisada", "Pattern BR20", "Aplicações físicas e digitais"], url: A + "8chGvoZNMAMJ2tT4Hkow6w" },
+      { t: "AnMar Lovers", k: "Love store", logo: "img/logos/anmar.svg", bg: "#880D1B", fg: "#EAD7CF", gal: ["anmar-1", "anmar-2", "anmar-3", "anmar-4"], caps: ["Letreiro", "Presente", "Loja", "Cartão"], d: "Do primeiro traço do coração à cereja que vira o “O” de LOVERS: brandbook, estúdio 3D e kit com 80 peças.", list: ["Construção do logo", "Símbolo em 3D", "Pattern e ícones", "Kit com 80 peças"], url: A + "VaAQndQ4W439EeGCAFvQdd" },
+      { t: "A sua marca", k: "Próximo case", cta: true, d: "Imersão, moodboard, identidade, desdobramentos e guia de marca, como nos cases ao lado.", wa: "Olá! Quero criar (ou renovar) a minha marca com a BRITTO*." }
     ],
     marketing: [
       { t: "Artesã", k: "Farmácia de manipulação", tone: 0 },
@@ -49,12 +50,17 @@
       { t: "Pagamentos", k: "Pix, cartão e assinatura", ui: "pag" }
     ],
     palestras: [
-      { t: "Ícaro Gaspar", k: "CEO All In Consultoria", img: "img/palestrantes/icaro-gaspar.jpg", d: "Palestra: All In Faixa Preta." , portrait: true },
-      { t: "Roberta Gaspar", k: "Mentora All In Club", img: "img/palestrantes/roberta-gaspar.jpg", portrait: true },
-      { t: "Luis Cunha", k: "CSO All In Consultoria", img: "img/palestrantes/luis-cunha.jpg", portrait: true },
-      { t: "Angel", k: "Método PDV · Barbeiro", img: "img/palestrantes/angel.jpg", portrait: true },
-      { t: "Grupo Gerber · 25 anos", k: "Convenção", d: "Abertura com o tema De Volta para o Futuro: o carro do fundador vira um DeLorean e ele entra ao vivo tocando guitarra.", case: true },
-      { t: "O advogado que não vende está desaparecido", k: "Palestra · Rodrigo Omena", d: "A palestra inteira contada como um caso policial: ocorrência, pistas e o método que resolve o caso.", case: true }
+      { t: "Ícaro Gaspar", k: "CEO All In Consultoria · Mentor All In Club", img: "img/palestrantes/icaro-gaspar.jpg", speaker: true, talk: "All In Faixa Preta", about: "Fundador e CEO do Grupo All In, advisor, mentor de negócios, palestrante e escritor.", onde: "", video: "" },
+      { t: "Roberta Gaspar", k: "Mentora All In Club", img: "img/palestrantes/roberta-gaspar.jpg", speaker: true, talk: "", about: "Mentora do All In Club.", onde: "", video: "" },
+      { t: "Luis Cunha", k: "CSO All In Consultoria · Mentor All In Club", img: "img/palestrantes/luis-cunha.jpg", speaker: true, talk: "", about: "CSO da All In Consultoria e mentor do All In Club.", onde: "", video: "" },
+      { t: "Angel Davis", k: "Barbeiro · Método PDV", img: "img/palestrantes/angel.jpg", speaker: true, talk: "Método PDV: Performance de Verdade", about: "Barbeiro e mentor de barbeiros, criador do Método PDV e da Imersão G.A.P. Barbeiros.", onde: "", video: "" },
+      { t: "Luiz Eduardo Leal", k: "Co-founder RUMO MKT", ini: "LE", speaker: true, talk: "IA gera vendas e eu posso provar", about: "Co-founder da RUMO MKT, estratégias em marketing digital.", onde: "", video: "" },
+      { t: "Rodrigo Omena", k: "Advogado · tráfego para advogados", ini: "RO", speaker: true, talk: "O advogado que não vende está desaparecido", about: "Advogado e especialista em redes sociais e tráfego para advogados.", story: "A palestra inteira contada como um caso policial: o desaparecimento é anunciado como uma ocorrência, a plateia investiga as pistas e o caso é resolvido com o método de captação.", onde: "", video: "" }
+    ],
+    pitches: [
+      { t: "Medprev Manaus", k: "Pitch · Juan Campos", case: true, d: "Pitch para franqueado estruturado com as três mentorias do Método C.N.V.: os números certos, uma narrativa com virada e um visual à altura da marca.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "Grupo Gerber · 25 anos", k: "Convenção", case: true, d: "Abertura com o tema De Volta para o Futuro: no vídeo, o carro do fundador vira um DeLorean, a viagem no tempo conta a história do grupo e ele entra ao vivo tocando guitarra.", list: ["Roteiro da abertura", "Vídeo", "Apresentação"] },
+      { t: "A sua apresentação", k: "Próximo pitch", cta: true, d: "Pitches, apresentações comerciais e convenções que convencem em poucos minutos.", wa: "Olá! Quero uma apresentação de venda ou pitch com a BRITTO*." }
     ]
   };
   var SITE_D = {
@@ -77,10 +83,14 @@
     (DATA[arm] || []).forEach(function (it, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "sat sat-" + arm + (it.cta ? " sat-cta" : "") + (it.portrait ? " sat-p" : "") + (it.case ? " sat-case" : "");
+      b.className = "sat sat-" + arm + (it.cta ? " sat-cta" : "") + (it.speaker ? " sat-p" : "") + (it.case ? " sat-case" : "") + (it.logo ? " sat-brand" : "");
       b.style.setProperty("--i", i);
-      var media = it.img ? '<span class="sat-img" style="background-image:url(' + it.img + ')"></span>' : it.ui ? uiMini(it.ui) : it.cta ? '<span class="sat-plus">+</span>' : '<span class="sat-tone t' + (it.tone || 0) + '"><i></i></span>';
-      b.innerHTML = '<span class="sat-in">' + media + '<span class="sat-txt"><b>' + esc(it.t) + "</b><small>" + esc(it.k) + "</small></span>" + (it.url ? '<span class="sat-go">Ver galeria →</span>' : "") + "</span>";
+      var media = it.logo ? '<span class="sat-logo" style="--bg:' + it.bg + ';--fg:' + it.fg + '"><span class="sl-emb"><i style="-webkit-mask-image:url(' + it.logo + ');mask-image:url(' + it.logo + ')"></i></span></span>'
+        : it.img ? '<span class="sat-img" style="background-image:url(' + it.img + ')"></span>'
+        : it.ini ? '<span class="sat-ini">' + esc(it.ini) + '</span>'
+        : it.ui ? uiMini(it.ui) : it.cta ? '<span class="sat-plus">+</span>'
+        : it.case ? '<span class="sat-tone t1"><i></i></span>' : '<span class="sat-tone t' + (it.tone || 0) + '"><i></i></span>';
+      b.innerHTML = '<span class="sat-in">' + media + '<span class="sat-txt"><b>' + esc(it.t) + "</b><small>" + esc(it.k) + "</small></span>" + (it.url ? '<span class="sat-go">Ver galeria →</span>' : it.speaker ? '<span class="sat-go">Ver o case →</span>' : "") + "</span>";
       b.addEventListener("click", function () { openGal(arm, it); });
       if (fine && !reduce) {
         b.addEventListener("pointermove", function (e) {
@@ -99,16 +109,18 @@
     lastFocus = document.activeElement;
     document.getElementById("gal-k").textContent = it.k;
     document.getElementById("gal-t").textContent = it.t;
+    gal.classList.toggle("is-speaker", !!it.speaker);
+    if (it.speaker) return openSpeaker(it);
     var d = it.d || (arm === "sites" ? SITE_D[it.ui] : arm === "marketing" ? (it.cta ? "Estratégia, produção de conteúdo, design de alto nível e animações para a sua empresa." : "Estratégia de marketing, produção de conteúdo, design de alto nível e animações, todo mês.") : "");
     document.getElementById("gal-d").textContent = d;
     var list = it.list || (arm === "marketing" ? ["Estratégia de marketing", "Produção de conteúdo", "Design de alto nível", "Animações"] : []);
     document.getElementById("gal-list").innerHTML = list.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
     if (it.gal) {
-      gMedia.innerHTML = '<div class="gm-main"><img src="img/marcas/' + it.gal[0] + '.webp" alt="' + esc(it.t + ": " + it.caps[0]) + '"></div><div class="gm-thumbs">' +
+      gMedia.innerHTML = '<div class="gm-main gm-cover" style="--bg:' + it.bg + ';--fg:' + it.fg + '"><span class="sl-emb"><i style="-webkit-mask-image:url(' + it.logo + ');mask-image:url(' + it.logo + ')"></i></span><img src="img/marcas/' + it.gal[0] + '.webp" alt="' + esc(it.t + ": " + it.caps[0]) + '"></div><div class="gm-thumbs">' +
         it.gal.map(function (g, i) { return '<button type="button" class="' + (i ? "" : "on") + '" data-i="' + i + '"><img src="img/marcas/' + g + '.webp" alt="' + esc(it.caps[i]) + '"></button>'; }).join("") + "</div>";
       gMedia.querySelectorAll(".gm-thumbs button").forEach(function (tb) {
         tb.addEventListener("click", function () {
-          var i = +tb.dataset.i, im = gMedia.querySelector(".gm-main img");
+          var i = +tb.dataset.i, im = gMedia.querySelector(".gm-main img"); gMedia.querySelector(".gm-main").classList.add("shot");
           im.classList.remove("in"); void im.offsetWidth;
           im.src = "img/marcas/" + it.gal[i] + ".webp"; im.alt = it.t + ": " + it.caps[i]; im.classList.add("in");
           gMedia.querySelectorAll(".gm-thumbs button").forEach(function (o) { o.classList.toggle("on", o === tb); });
@@ -124,7 +136,29 @@
     gal.hidden = false;
     requestAnimationFrame(function () { gal.classList.add("on"); gal.querySelector(".gal-x").focus(); });
   }
+  /* case do palestrante: quem é, a palestra, onde foi e o vídeo dos slides */
+  function videoEmbed(v) {
+    if (!v) return '<div class="gv-empty"><span class="gv-play">▶</span><b>Vídeo dos slides</b><small>Em breve</small></div>';
+    var yt = /(?:youtu\.be\/|v=)([\w-]{6,})/.exec(v), vm = /vimeo\.com\/(\d+)/.exec(v);
+    if (yt) return '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '" title="Vídeo dos slides" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    if (vm) return '<iframe src="https://player.vimeo.com/video/' + vm[1] + '" title="Vídeo dos slides" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    return '<video src="' + esc(v) + '" controls playsinline preload="metadata"></video>';
+  }
+  function openSpeaker(it) {
+    document.getElementById("gal-k").textContent = "Case · Palestras e mentorias";
+    document.getElementById("gal-t").textContent = it.t;
+    document.getElementById("gal-d").textContent = it.k;
+    var rows = '<li class="gs-row"><span>Quem é</span><p>' + esc(it.about) + "</p></li>";
+    rows += '<li class="gs-row"><span>A palestra que desenvolvemos</span><p>' + (it.talk ? "<b>" + esc(it.talk) + "</b>" : "Conteúdo, narrativa e visual com o Método C.N.V.") + (it.story ? "<br>" + esc(it.story) : "") + "</p></li>";
+    if (it.onde) rows += '<li class="gs-row"><span>Para onde foi</span><p>' + esc(it.onde) + "</p></li>";
+    document.getElementById("gal-list").innerHTML = rows;
+    gMedia.innerHTML = '<div class="gm-sp">' + (it.img ? '<img src="' + it.img + '" alt="' + esc(it.t) + '">' : '<span class="gm-ini">' + esc(it.ini) + "</span>") + '</div><div class="gm-video">' + videoEmbed(it.video) + "</div>";
+    document.getElementById("gal-links").innerHTML = '<a class="btn ghost" href="' + wa("Olá! Vi o case de " + it.t + " no site da BRITTO* e quero a minha palestra.") + '" target="_blank" rel="noopener">Quero a minha palestra</a>';
+    gal.hidden = false;
+    requestAnimationFrame(function () { gal.classList.add("on"); gal.querySelector(".gal-x").focus(); });
+  }
   function closeGal() {
+    var vf = gMedia.querySelector("iframe, video"); if (vf) gMedia.innerHTML = "";
     gal.classList.remove("on");
     setTimeout(function () { gal.hidden = true; if (lastFocus) lastFocus.focus(); }, 380);
   }
@@ -132,7 +166,7 @@
 
   /* ================= estados ================= */
   var state = -1, W = 0, H = 0;
-  function cardSize() { return { w: cards[0].offsetWidth, h: cards[0].offsetHeight }; }
+  function cardSize() { var c0 = cards.filter(function (c) { return !c.classList.contains("focus"); })[0] || cards[0]; var d = c0.classList.contains("dock"); if (d) c0.classList.remove("dock"); var r = { w: c0.offsetWidth, h: c0.offsetHeight }; if (d) c0.classList.add("dock"); return r; }
   function place(el, x, y, s, o, z) {
     el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + s.toFixed(3) + ")";
     el.style.opacity = o;
@@ -149,32 +183,41 @@
       el.tabIndex = state === 0 ? -1 : 0;
       if (state <= 0) { place(el, cx, cy, 0.4, 0); return; }
       if (state === 1) {
-        var left = i % 2 === 0, top = i < 2;
-        var x = mob ? (left ? g : W - g - c.w) : (left ? g + (top ? 0 : 16) : W - g - c.w - (top ? 0 : 16));
-        var y = mob ? (top ? H * 0.11 : H * 0.11 + c.h + 12) : (top ? H * 0.17 : H * 0.55);
+        var left = i % 2 === 0, row = Math.floor(i / 2), x, y;
+        if (mob) { x = left ? g : W - g - c.w; y = H * 0.1 + row * (c.h + 10); }
+        else {
+          var ys = left ? [0.12, 0.41, 0.70] : [0.24, 0.56];
+          x = left ? g + (row === 1 ? 24 : 0) : W - g - c.w - (row === 1 ? 24 : 0); y = H * ys[row] - (row === 2 ? c.h * 0.15 : 0);
+        }
         place(el, x, y, 1, 1); return;
       }
       if (i === focus) {
-        var fs = mob ? 1 : 1.18;
-        place(el, W / 2 - c.w / 2, mob ? H * 0.06 : H * 0.42 - c.h / 2, fs, 1, 5); return;
+        var fw = el.offsetWidth, fh = el.offsetHeight;
+        place(el, W / 2 - fw / 2, mob ? H * 0.05 : Math.max(70, H * 0.44 - fh / 2), 1, 1, 5); return;
       }
       // dock embaixo
-      var others = [0, 1, 2, 3].filter(function (k) { return k !== focus; }), j = others.indexOf(i);
-      var dw = c.w * 0.62, gap = 10, tot = others.length * dw + (others.length - 1) * gap;
-      place(el, W / 2 - tot / 2 + j * (dw + gap) - (c.w - dw) / 2, H - c.h * 0.62 - (mob ? 80 : 96) - (c.h - c.h * 0.62) / 2, 0.62, 0.85, 4);
+      var others = cards.map(function (_, k) { return k; }).filter(function (k) { return k !== focus; }), j = others.indexOf(i);
+      var ds = mob ? 0.5 : 0.56, dw = c.w * ds, gap = 8, tot = others.length * dw + (others.length - 1) * gap;
+      place(el, W / 2 - tot / 2 + j * (dw + gap) - (c.w - dw) / 2, H - c.h * ds - (mob ? 80 : 92) - (c.h - c.h * ds) / 2, ds, 0.85, 4);
     });
-    // cases ao redor do braço em foco
+    // cases ao redor: em colunas dos dois lados do braço em foco (no celular, grade embaixo)
     var n = sats.length, rowH = [];
     sats.forEach(function (e, i) { var r = Math.floor(i / 2); rowH[r] = Math.max(rowH[r] || 0, e.offsetHeight); });
+    var fEl = sec.querySelector(".icard.focus"), fwid = fEl ? fEl.offsetWidth : c.w;
+    var nl = Math.ceil(n / 2), nr = n - nl, colH = [0, 0];
+    sats.forEach(function (e, i) { colH[i < nl ? 0 : 1] += e.offsetHeight + 14; });
+    var acc = [0, 0];
     sats.forEach(function (el, i) {
       var sw = el.offsetWidth, sh = el.offsetHeight, x, y;
       if (mob) {
-        var col = i % 2, row = Math.floor(i / 2);
-        x = col ? W / 2 + 6 : W / 2 - 6 - sw; y = H * 0.06 + focusH() + 22; for (var rr = 0; rr < row; rr++) y += rowH[rr] + 10;
+        satsEl.style.setProperty("--sy", (H * 0.05 + focusH() + 14).toFixed(0) + "px");
+        x = 0; y = 0;
       } else {
-        var rx = Math.min(W * 0.36, 540), ry = Math.min(H * 0.29, 250);
-        var ang = (-90 + 360 * (i + 0.5) / n) * Math.PI / 180;
-        x = W / 2 + Math.cos(ang) * rx - sw / 2; y = H * 0.42 + Math.sin(ang) * ry - sh / 2;
+        var side = i < nl ? 0 : 1, gapX = Math.min(70, W * 0.04);
+        var avail = H - 120 - 70, top = Math.max(70, 70 + (avail - colH[side]) / 2);
+        x = side ? W / 2 + fwid / 2 + gapX : W / 2 - fwid / 2 - gapX - sw;
+        x += (side ? 1 : -1) * (Math.sin((acc[side] / Math.max(colH[side], 1)) * Math.PI) * 26);
+        y = top + acc[side]; acc[side] += sh + 14;
       }
       el.style.setProperty("--x", x.toFixed(1) + "px"); el.style.setProperty("--y", y.toFixed(1) + "px");
     });
@@ -194,7 +237,8 @@
         pts.push([+m[1] + (left ? c.w : 0), +m[2] + c.h / 2]);
       });
     } else if (focus >= 0) {
-      from = [W / 2, H * 0.42];
+      var fr2 = sec.querySelector(".icard.focus").getBoundingClientRect(), pr2 = pin.getBoundingClientRect();
+      from = [fr2.left + fr2.width / 2 - pr2.left, fr2.top + fr2.height / 2 - pr2.top];
       sats.forEach(function (el) { pts.push([parseFloat(el.style.getPropertyValue("--x")) + el.offsetWidth / 2, parseFloat(el.style.getPropertyValue("--y")) + el.offsetHeight / 2]); });
     }
     pts.forEach(function (p, i) {
@@ -222,7 +266,7 @@
           requestAnimationFrame(function () { sats.forEach(function (el) { el.classList.add("in"); }); });
         }, old.length ? 320 : 0);
       } else setTimeout(function () { if (state < 2) { satsEl.innerHTML = ""; sats = []; } }, 320);
-      more.setAttribute("href", "#" + (arm || "branding"));
+      more.setAttribute("href", "#" + ({ pitches: "apresentacoes", palestras: "palestras" }[arm] || arm || "branding"));
       more.textContent = arm ? "Ver tudo deste braço ↓" : "";
     }
     layout();
@@ -271,22 +315,44 @@
     dpr = Math.min(1.6, window.devicePixelRatio || 1);
     FW = fig.clientWidth; FH = fig.clientHeight;
     [cv, mask, layer].forEach(function (c) { c.width = Math.round(FW * dpr); c.height = Math.round(FH * dpr); });
-    mctx.fillStyle = "#fff"; R = Math.max(18, FW * 0.036); dirty = true;
+    mctx.fillStyle = "#fff"; R = Math.max(22, FW * 0.05); dirty = true;
   }
-  // traço único e limpo: um carimbo redondo de borda macia, repetido ao longo do caminho
-  var tip = document.createElement("canvas"), TIP = 128;
-  (function () {
-    tip.width = tip.height = TIP; var c = tip.getContext("2d"), g = c.createRadialGradient(TIP / 2, TIP / 2, 0, TIP / 2, TIP / 2, TIP / 2);
-    g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.82, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)");
-    c.fillStyle = g; c.fillRect(0, 0, TIP, TIP);
-  })();
-  function dab(x, y, ang, r) {
-    var d = r * 2;
-    mctx.globalAlpha = 1;
-    mctx.drawImage(tip, x * dpr - r, y * dpr - r, d, d);
-    dirty = true; alive = 1;
+  // aquarela: manchas de contorno irregular que se espalham em camadas translúcidas, como tinta na água
+  var blots = [];
+  function blot(x, y, r) {
+    var pts = 18 + Math.floor(Math.random() * 8), ph = [], k;
+    for (k = 0; k < pts; k++) ph.push(0.72 + Math.random() * 0.5);
+    blots.push({ x: x, y: y, r: r * (0.75 + Math.random() * 0.5), age: 0, max: 46 + Math.random() * 30, ph: ph, rot: Math.random() * 6.283,
+      sx: (Math.random() - 0.5) * 0.35, sy: 0.08 + Math.random() * 0.22 });
+    if (blots.length > 160) blots.splice(0, blots.length - 160);
   }
-  var tx = null, ty = null, bx = null, by = null, last = 0, inside = false, pvx = 0, pvy = 0;
+  function wash() {
+    // cada mancha cresce devagar, desce um pouco (escorre) e deposita uma camada fina de pigmento
+    for (var i = blots.length - 1; i >= 0; i--) {
+      var b = blots[i], t = b.age / b.max, rr = b.r * (0.55 + 0.9 * Math.sqrt(t)) * dpr, n = b.ph.length;
+      b.x += b.sx; b.y += b.sy;
+      mctx.globalAlpha = 0.11 * (1 - t * 0.7);
+      mctx.beginPath();
+      for (var k = 0; k <= n; k++) {
+        var j = k % n, a = b.rot + j / n * 6.283, w = b.ph[j] * (1 + 0.12 * Math.sin(b.age * 0.15 + j));
+        var px = b.x * dpr + Math.cos(a) * rr * w, py = b.y * dpr + Math.sin(a) * rr * w;
+        if (k === 0) mctx.moveTo(px, py); else {
+          var pa = b.rot + (j - 0.5) / n * 6.283, pw = (b.ph[j] + b.ph[(j + n - 1) % n]) / 2 * 1.06;
+          mctx.quadraticCurveTo(b.x * dpr + Math.cos(pa) * rr * pw, b.y * dpr + Math.sin(pa) * rr * pw, px, py);
+        }
+      }
+      mctx.closePath(); mctx.fill();
+      // borda: pigmento acumulado na margem, típico da aquarela
+      if (b.age % 6 === 0) { mctx.globalAlpha = 0.07; mctx.lineWidth = Math.max(1, rr * 0.05); mctx.strokeStyle = "#fff"; mctx.stroke(); }
+      // de vez em quando uma gota escapa e abre uma flor
+      if (b.age === 8 && Math.random() < 0.35) blot(b.x + (Math.random() - 0.5) * b.r * 2.2, b.y + (Math.random() - 0.2) * b.r * 1.8, b.r * 0.45);
+      b.age++;
+      if (b.age >= b.max) blots.splice(i, 1);
+      dirty = true; alive = 1;
+    }
+  }
+  function dab(x, y) { blot(x, y, R * (0.9 + Math.random() * 0.5)); }
+  var tx = null, ty = null, bx = null, by = null, last = 0, inside = false, pvx = 0, pvy = 0, acc = 0;
   fig.addEventListener("pointermove", function (e) {
     var r = fig.getBoundingClientRect(), s = r.width / FW || 1;
     tx = (e.clientX - r.left) / s; ty = (e.clientY - r.top) / s;
@@ -300,15 +366,19 @@
       pvx = (pvx + (tx - bx) * 0.22) * 0.62; pvy = (pvy + (ty - by) * 0.22) * 0.62;
       var nx = bx + pvx, ny = by + pvy, dx = nx - bx, dy = ny - by, d = Math.hypot(dx, dy);
       if (d > 0.3) {
-        var n = Math.max(1, Math.ceil(d / (R * 0.14))), ang = Math.atan2(dy, dx), k = clamp(1.1 - d / 260, 0.8, 1.1);
-        for (var i = 1; i <= n; i++) dab(bx + dx * i / n, by + dy * i / n, ang, R * dpr * k);
+        acc += d;
+        while (acc > R * 0.5) { acc -= R * 0.5; var f = 1 - acc / Math.max(d, 1); dab(bx + dx * f + (Math.random() - 0.5) * R * 0.5, by + dy * f + (Math.random() - 0.5) * R * 0.5); }
       }
       bx = nx; by = ny;
       if (!inside && d < 0.3) tx = ty = bx = by = null;
     }
+    wash();
   }
+  var suit = 0;
   function render() {
     if (ready < 2 || !FW) return;
+    var st = state >= 1 ? 1 : 0;
+    if (Math.abs(st - suit) > 0.001) { suit += (st - suit) * (reduce ? 1 : 0.16); if (Math.abs(st - suit) < 0.01) suit = st; dirty = true; }
     if (alive > 0) {
       // a tinta seca devagar e o capacete volta
       mctx.save(); mctx.globalCompositeOperation = "destination-out"; mctx.globalAlpha = reduce ? 0.06 : 0.02;
@@ -320,13 +390,16 @@
     dirty = false;
     ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.drawImage(base, 0, 0, cv.width, cv.height);
-    if (alive > 0) {
+    if (suit < 1) { ctx.globalAlpha = 1; ctx.drawImage(base, 0, 0, cv.width, cv.height); }
+    if (suit > 0) { ctx.globalAlpha = suit; ctx.drawImage(face, 0, 0, cv.width, cv.height); ctx.globalAlpha = 1; }
+    if (alive > 0 && suit < 1) {
       // onde há tinta: o astronauta some (capacete incluído) e aparece o Gabriel
       lctx.globalCompositeOperation = "source-over";
       lctx.clearRect(0, 0, layer.width, layer.height);
+      // borda difusa de aquarela
+      lctx.filter = "blur(" + Math.round(R * 0.09 * dpr) + "px)";
       lctx.drawImage(mask, 0, 0); lctx.drawImage(mask, 0, 0);
-
+      lctx.filter = "none";
       lctx.globalCompositeOperation = "source-in";
       lctx.drawImage(face, 0, 0, layer.width, layer.height);
       ctx.drawImage(layer, 0, 0);

@@ -9,6 +9,8 @@
     mega: "M2.5 9h4.2l9.8-5.5v17L6.7 15H2.5ZM18 8.2a4.6 4.6 0 0 1 0 7.6ZM5.4 15.8h3.1l1.4 5.2H6.7Z",
     // janela de navegador: sites
     web: "M1.5 3.5h21v17h-21ZM3.5 8.5v10h17v-10ZM3.5 5v2h1.8V5ZM6.6 5v2h1.8V5ZM9.7 5v2h1.8V5ZM5.5 10.5h7v5.5h-7ZM14 10.5h4.5v1.6H14ZM14 13.2h4.5v1.6H14Z",
+    // tela de apresentação com gráfico: pitches
+    deck: "M2 3h20v2h-1v11H3V5H2ZM5 5v9h14V5ZM7 12h2V9H7ZM10.5 12h2V7h-2ZM14 12h2V10h-2ZM11 16h2v3.2l3.2 2.3-1.2 1.6-3-2.2-3 2.2-1.2-1.6L11 19.2Z",
     // microfone: palestras
     mic: "M9 1.5h6v10.3a3 3 0 0 1-6 0ZM4.8 10.8h2.1a5.1 5.1 0 0 0 10.2 0h2.1a7.2 7.2 0 0 1-6.15 7.1V20.5h3.2v2H7.75v-2h3.2v-2.6a7.2 7.2 0 0 1-6.15-7.1Z"
   };
