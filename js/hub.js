@@ -10,7 +10,7 @@
   var pin = document.getElementById("intro-pin");
   var fig = document.getElementById("intro-fig");
   var cv = document.getElementById("intro-brush");
-  var ast = document.getElementById("intro-ast");
+  
   var satsEl = document.getElementById("sats");
   var cards = Array.prototype.slice.call(sec.querySelectorAll(".icard"));
   var hint = document.getElementById("intro-hint"), cue = document.getElementById("intro-scroll");
@@ -271,7 +271,7 @@
     dpr = Math.min(1.6, window.devicePixelRatio || 1);
     FW = fig.clientWidth; FH = fig.clientHeight;
     [cv, mask, layer].forEach(function (c) { c.width = Math.round(FW * dpr); c.height = Math.round(FH * dpr); });
-    mctx.fillStyle = "#fff"; R = Math.max(14, FW * 0.028); dirty = true;
+    mctx.fillStyle = "#fff"; R = Math.max(18, FW * 0.036); dirty = true;
   }
   function dab(x, y, ang, r, bristles) {
     mctx.save(); mctx.translate(x * dpr, y * dpr); mctx.rotate(ang);
@@ -285,12 +285,12 @@
   }
   function splash(x, y, vx, vy, speed) {
     // gotas lançadas para frente e para os lados do traço
-    var n = Math.min(6, 1 + Math.floor(speed / 9));
+    var n = Math.min(12, 2 + Math.floor(speed / 5));
     for (var i = 0; i < n; i++) {
-      var a = Math.atan2(vy, vx) + (Math.random() - 0.5) * 2.4, v = speed * (0.25 + Math.random() * 0.6) + 2;
+      var a = Math.atan2(vy, vx) + (Math.random() - 0.5) * 3.2, v = speed * (0.3 + Math.random() * 0.8) + 2.5;
       drops.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: (0.6 + Math.random() * 1.6) * (R / 18), life: 1 });
     }
-    if (drops.length > 260) drops.splice(0, drops.length - 260);
+    if (drops.length > 420) drops.splice(0, drops.length - 420);
   }
   var tx = null, ty = null, bx = null, by = null, last = 0, inside = false, pvx = 0, pvy = 0;
   fig.addEventListener("pointermove", function (e) {
@@ -308,7 +308,7 @@
       if (d > 0.3) {
         var n = Math.max(1, Math.ceil(d / (R * 0.14))), ang = Math.atan2(dy, dx), k = clamp(1.15 - d / 120, 0.45, 1.15);
         for (var i = 1; i <= n; i++) dab(bx + dx * i / n, by + dy * i / n, ang, R * dpr * k, 14);
-        if (Math.random() < 0.55) splash(nx, ny, dx, dy, d);
+        if (Math.random() < 0.85) splash(nx, ny, dx, dy, d);
       }
       bx = nx; by = ny;
       if (!inside && d < 0.3) tx = ty = bx = by = null;
@@ -374,7 +374,6 @@
     }
     brushStep();
     sax += (amx - sax) * 0.06; say += (amy - say) * 0.06;
-    ast.style.transform = "translate(-50%,-50%) rotateX(" + (-say * 24).toFixed(2) + "deg) rotateY(" + (sax * 30).toFixed(2) + "deg) rotate(" + ((reduce ? 0 : t * 14) + p * 300).toFixed(2) + "deg)";
     cue.style.opacity = state === 0 ? 1 : 0;
     render();
   }

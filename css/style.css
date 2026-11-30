@@ -1080,3 +1080,6 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
 }
 @media (max-width:900px){.sat-p .sat-img{aspect-ratio:16/7;background-position:center 18%}.sat-case .sat-in{min-height:0}.icard.focus .icard-d{display:none}}
 .sat-p .sat-img{background-position:center 25%}
+/* REFERÊNCIA estática por trás, sem contorno */
+.ip-big{top:24vh;display:block;text-align:center;overflow:visible;font-family:var(--f-display);font-weight:700;font-size:clamp(4rem,14vw,14rem);line-height:.9;letter-spacing:-.05em;white-space:nowrap;background:linear-gradient(180deg,rgba(215,228,75,.95),rgba(142,184,90,.55));-webkit-background-clip:text;background-clip:text;color:transparent;animation:none}
+@media (max-width:900px){.ip-big{top:22svh;font-size:clamp(2.6rem,15vw,6rem)}}
