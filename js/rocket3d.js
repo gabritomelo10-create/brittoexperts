@@ -18,8 +18,8 @@
   renderer.toneMappingExposure = 1.05;
 
   var scene = new T.Scene();
-  var cam = new T.PerspectiveCamera(18, 1, 0.1, 200);
-  cam.position.set(0, 7.1, 46); cam.lookAt(0, 7.0, 0);
+  var cam = new T.PerspectiveCamera(30, 1, 0.1, 200);
+  cam.position.set(0, 6, 40); cam.lookAt(0, 6, 0);
 
   /* pintura do primeiro estágio: branco com painéis, faixa limão, marca vertical e fuligem embaixo */
   function paint(w, h, draw) { var c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; }
@@ -79,7 +79,7 @@
     var m = new T.Mesh(bellG, steel); m.position.set(p[0], -0.24, p[1]); rk.add(m);
     var gl = new T.Mesh(new T.CircleGeometry(0.13, 20), glowM); gl.rotation.x = Math.PI / 2; gl.position.set(p[0], -0.63, p[1]); rk.add(gl); glows.push(gl);
   });
-  rk.position.y = 0.65;
+  var BASE_Y = -2.2; rk.position.y = BASE_Y;
   scene.add(rk);
 
   scene.add(new T.HemisphereLight(0xdfe6ff, 0x1b1a16, 0.55));
@@ -101,8 +101,21 @@
     requestAnimationFrame(frame);
     if (!visible) return;
     var t = (now - t0) / 1000, th = parseFloat(getComputedStyle(flame).getPropertyValue("--th")) || 0;
-    rk.rotation.y = reduce ? 0.6 : 0.6 + t * 0.25;
-    rk.rotation.z = reduce ? 0 : Math.sin(t * 0.7) * 0.012;
+    var L = window.__lift || 0, e = Math.pow(L, 1.7), sk = window.__shk || [0, 0];
+    rk.rotation.y = reduce ? 0.6 : 0.6 + t * 0.25 + e * 2.5;
+    var up = 1 - Math.pow(1 - L, 2), near = Math.pow(L, 2.3);
+    rk.position.set(near * 2.8 + sk[0] * 0.01, BASE_Y + up * 7 + sk[1] * 0.01, near * 45);
+    rk.rotation.x = near * 0.7;
+    rk.rotation.z = reduce ? 0 : Math.sin(t * 0.7) * 0.012 - e * 0.12;
+    rk.updateMatrixWorld();
+    var w = host.clientWidth, h = host.clientHeight;
+    var b0 = new T.Vector3(0, -0.62, 0).applyMatrix4(rk.matrixWorld), b1 = new T.Vector3(0.5, -0.62, 0).applyMatrix4(rk.matrixWorld);
+    var behind = b0.z > cam.position.z - 0.5;
+    b0.project(cam); b1.project(cam);
+    var fx = (b0.x + 1) / 2 * w, fy = (1 - b0.y) / 2 * h, fw = Math.min(w * 1.2, Math.abs(b1.x - b0.x) * w + Math.abs(b1.y - b0.y) * h);
+    window.__nozzle = [fx, fy];
+    host.style.setProperty("--fx", fx.toFixed(1) + "px"); host.style.setProperty("--fy", fy.toFixed(1) + "px");
+    host.style.setProperty("--fw", (behind ? 0 : fw * 1.05).toFixed(1) + "px");
     glowM.opacity = Math.min(1, th * 1.2);
     engine.intensity = th * 6 * (reduce ? 1 : 0.85 + Math.random() * 0.3);
     renderer.render(scene, cam);
