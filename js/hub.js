@@ -65,7 +65,7 @@
       { t: "Jacqueline Guedes", k: "ENPOWER · Clube das CEOs", img: "img/palestrantes/jacqueline-guedes.jpg", speaker: true, talk: "", about: "Founder da ENPOWER Palestras de Sucesso e do Clube das CEOs.", onde: "", video: "" },
       { t: "Alberto Martin", k: "Linguagem de Influência", img: "img/palestrantes/alberto-martin.jpg", speaker: true, talk: "", about: "Especialista em linguagem de influência e liderança.", onde: "", video: "" },
       { t: "Blenda Abrahão", k: "Expert BRITTO*", img: "img/palestrantes/blenda-abrahao.jpg", speaker: true, talk: "", about: "Parceira estratégica da BRITTO*.", onde: "", video: "" },
-      { t: "+100 turbinados", k: "Brasil · Japão · EUA · Portugal", cta: true, d: "Mais de 100 especialistas em 4 países (Brasil, Japão, Estados Unidos e Portugal) já subiram ao palco com a BRITTO*: conteúdo, narrativa, visual e ensaio até o dia da palestra.", wa: "Olá! Quero levar a minha palestra ao palco com a BRITTO*." }
+      { t: "+50 turbinados", k: "Brasil · Japão · EUA · Portugal", cta: true, d: "Mais de 50 especialistas em 4 países (Brasil, Japão, Estados Unidos e Portugal) já subiram ao palco com a BRITTO*: conteúdo, narrativa, visual e ensaio até o dia da palestra.", wa: "Olá! Quero levar a minha palestra ao palco com a BRITTO*." }
     ],
     pitches: [
       { t: "JAN PRO", k: "Wanderleia Perdigão", brand: "jampro", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
@@ -300,7 +300,7 @@
       } else setTimeout(function () { if (state < 2) { satsEl.innerHTML = ""; sats = []; } }, 320);
       var dest = { palestras: "decolagem" }[arm];
       more.setAttribute("href", "#" + (dest || "inicio"));
-      more.textContent = dest ? (arm === "palestras" ? "Ver os +100 turbinados ↓" : "Ver tudo deste braço ↓") : "";
+      more.textContent = dest ? (arm === "palestras" ? "Ver os +50 turbinados ↓" : "Ver tudo deste braço ↓") : "";
     }
     layout();
     dots.forEach(function (d, i) { d.classList.toggle("on", i === s - 2); if (i === s - 2) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
