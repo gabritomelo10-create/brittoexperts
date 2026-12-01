@@ -15,7 +15,15 @@
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   /* a janela da frente carrega a página de verdade (com as animações dela); as outras mostram a captura */
-  var live = [];
+  var live = [], loopT0 = performance.now(), LOOP = 24;
+  /* passeio automático pela página: parada no topo, desce devagar por tudo, pausa no fim e recomeça */
+  function tour(now) {
+    var ph = (((now - loopT0) / 1000) % LOOP) / LOOP;
+    if (ph < 0.06) return 0;
+    if (ph > 0.92) return 1;
+    var u = (ph - 0.06) / 0.86;
+    return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+  }
   function liveFor(w) {
     var v = w.querySelector(".im-view"), href = w.getAttribute("href");
     if (!href || !v) return null;
@@ -45,7 +53,7 @@
   }
   function set(i) {
     if (i === cur) return;
-    cur = i;
+    cur = i; loopT0 = performance.now();
     if (wins[i]) liveFor(wins[i]);
     chs.forEach(function (c, k) { c.classList.toggle("on", k === i); c.classList.toggle("past", k < i); });
     wins.forEach(function (w, k) { w.classList.toggle("on", k === i); if (w.tagName === "A") w.tabIndex = k === i ? 0 : -1; });
@@ -84,14 +92,14 @@
       if (fr && wf.querySelector(".im-view.is-live")) {
         try {
           var d = fr.contentWindow, de = d.document.documentElement, mh = de.scrollHeight - d.innerHeight;
-          var t2 = clamp((local - 0.12) / 0.8, 0, 1);
+          var t2 = reduce ? 0 : tour(now);
           if (mh > 0) d.scrollTo(0, mh * t2);
         } catch (e) {}
       }
       var img = wf.querySelector("img");
       if (img) {
         var view = img.parentNode, vh = view.clientHeight, ih = img.offsetHeight || vh;
-        var tt = clamp((local - 0.12) / 0.8, 0, 1), ease = tt < 0.5 ? 2 * tt * tt : 1 - Math.pow(-2 * tt + 2, 2) / 2;
+        var ease = reduce ? 0 : tour(now);
         img.style.transform = "translateY(" + (-(ih - vh) * ease).toFixed(1) + "px)";
       }
     }
