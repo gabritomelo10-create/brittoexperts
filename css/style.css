@@ -1650,3 +1650,13 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
 .rocket.is-3d .rk3d{filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
 .rocket.is-3d .flame{left:var(--fx,50%);top:var(--fy,90%);width:var(--fw,40px);height:calc(var(--th,0) * var(--fw,40px) * 3.4);translate:-50% -4%}
 @media (max-width:700px){.launch{height:230vh}}
+/* braço em foco: cases em colunas curvas com profundidade, sempre acima do dock */
+@media (min-width:901px){
+  .sats{perspective:1400px;perspective-origin:50% 40%}
+  .sat{transform-origin:0 0;transform:translate3d(var(--x),var(--y),0) scale(calc(var(--ss,1) * .6))}
+  .sat.in{transform:translate3d(var(--x),var(--y),0) scale(var(--ss,1));filter:brightness(var(--dim,1))}
+  .sat.out{transform:translate3d(var(--x),var(--y),0) scale(calc(var(--ss,1) * .7))}
+  .sat-in{transform:rotateY(calc(var(--yaw,0deg) + var(--ty,0deg))) rotateX(var(--tx,0deg));box-shadow:0 30px 50px -30px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.2)}
+  .sat:hover{z-index:3}
+  .sat:hover .sat-in{transform:rotateY(calc(var(--yaw,0deg) * .3 + var(--ty,0deg))) rotateX(var(--tx,0deg)) translateZ(30px)}
+}
