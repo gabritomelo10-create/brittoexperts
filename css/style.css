@@ -1241,3 +1241,47 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
 .pt-cta .pt-tag,.pt-cta p{color:var(--verde-profundo)}
 .pt-go{font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
 @media (max-width:900px){.pd{grid-template-columns:1fr}.pt-steps ol{grid-template-columns:1fr 1fr}.pt-steps li::after{display:none}.pt-cases{grid-template-columns:1fr}}
+
+/* ===== logos 3D flutuantes (js/logo3d.js) ===== */
+.lg3d{display:grid;place-items:center;width:100%;height:100%;perspective:600px;pointer-events:none}
+.lg-rig{position:relative;display:grid;place-items:center;width:78%;height:66%;transform-style:preserve-3d;transform:translateY(var(--fy,0)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.lg3d.spin .lg-rig{animation:lgSpin 1s cubic-bezier(.3,.7,.2,1)}
+@keyframes lgSpin{from{transform:translateY(var(--fy,0)) rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) - 360deg))}}
+.lg-l{position:absolute;inset:0;display:grid;place-items:center;transform:translateZ(calc(var(--z) * var(--dz,1.4px)));color:color-mix(in srgb,var(--fg) calc(30% + var(--k) * 45%),#000);backface-visibility:visible}
+.lg-l.f{color:var(--fg);filter:drop-shadow(0 1px 0 rgba(255,255,255,.25))}
+.lg-m{display:block;width:100%;height:100%;background:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}
+.lg-l.f .lg-m{background:linear-gradient(160deg,color-mix(in srgb,var(--fg) 70%,#fff),var(--fg) 55%,color-mix(in srgb,var(--fg) 80%,#000))}
+.lg-t{display:grid;justify-items:center;gap:.25em;text-align:center;line-height:1;white-space:nowrap;font-size:var(--lgs,22px)}
+.lg-t b{font-weight:700}
+.lg-t small{font:600 .34em/1 var(--f-body);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.lg-art b{font:700 1.5em/1 var(--f-body);letter-spacing:-.03em}
+.lg-yro b{font:400 1.45em/1 "Anton",var(--f-display);letter-spacing:.06em}
+.lg-pag b{font:700 1.05em/1 var(--f-display);letter-spacing:-.02em}
+.lg-jam b{font:400 1.6em/1 "Anton",var(--f-display);letter-spacing:.04em;font-style:italic}
+.lg-med b{font:700 1.45em/1 var(--f-display);letter-spacing:-.05em}
+.lg-ves b{font:700 1.5em/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.24em;padding-left:.24em}
+.lg-mk b{font:400 1.9em/1.1 "Great Vibes","Brush Script MT",cursive;font-weight:400}
+.lg-tt b{font:700 2em/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em}
+.lg-tt small{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;letter-spacing:.2em;font-size:.5em;text-transform:none}
+.sat-logo .lg3d{position:relative;z-index:1}
+.sat-logo,.pt-logo,.gm-lg{container-type:inline-size}
+.sat-logo .lg-t,.pt-logo .lg-t,.gm-lg .lg-t{--lgs:9.6cqw}
+.gm-lg .lg3d{position:relative;z-index:1}
+.gm-lg .lg-rig{width:66%;height:50%}
+.gm-cover.shot .lg3d{opacity:0}
+@media (min-width:901px){
+  .sats.dense .sat{width:clamp(128px,9.6vw,158px)}
+  .sats.dense .sat-img,.sats.dense .sat-ini,.sats.dense .sat-plus{aspect-ratio:4/3!important}
+  .sats.dense .sat-ini{font-size:1.5rem}
+  .sats.dense .sat-txt small{display:none}
+  .sats.dense .sat-go{display:none}
+  .sats.dense3 .sat{width:clamp(112px,8.4vw,140px)}
+  .sats.dense3 .sat-txt b{font-size:.86rem}
+}
+.pt-clients-k{margin:clamp(36px,5vw,60px) 0 0;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.pt-clients-k+.pt-cases{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
+.pt-co{padding:14px 14px 18px;gap:8px}
+.pt-co h3{font-size:1.1rem}
+.pt-logo{display:block;aspect-ratio:16/10;border-radius:12px;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--bg) 80%,#fff) 0%,var(--bg) 45%,color-mix(in srgb,var(--bg) 70%,#000) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -12px 24px rgba(0,0,0,.25);overflow:hidden}
+.pt-clients-k+.pt-cases .pt-cta{grid-column:span 2}
+@media (max-width:900px){.pt-clients-k+.pt-cases{grid-template-columns:1fr 1fr}.pt-co h3{font-size:1rem}}
