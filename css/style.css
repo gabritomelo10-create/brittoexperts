@@ -1471,3 +1471,31 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
 .sat:hover .sat-btn{box-shadow:0 0 18px rgba(215,228,75,.55);transform:translateY(-1px)}
 .sats.dense .sat-btn{font-size:.58rem;padding:4px 8px}
 @media (max-width:900px){.sat-btn{font-size:.58rem;padding:5px 8px}}
+
+/* ===== ajustes de responsividade (celular e tablet) ===== */
+@media (max-width:900px){
+  /* cards do estado 1 medidos pela largura real do palco (evita cortar na direita) */
+  .icard{width:calc(var(--pw,100vw) / 2 - 22px)}
+  .sat{width:calc(var(--pw,100vw) / 2 - 22px)}
+  /* cards compactos: ícone ao lado do número, sem "Entrar", para não cobrir o rosto */
+  .intro[data-state="1"] .icard-in{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:10px 12px}
+  .intro[data-state="1"] .icard-in .i3d{width:32px;height:32px;grid-row:span 2}
+  .intro[data-state="1"] .icard-n{font-size:.62rem}
+  .intro[data-state="1"] .icard-in b{font-size:.82rem;line-height:1.15}
+  .intro[data-state="1"] .icard-go,.intro[data-state="1"] .icard-steps{display:none}
+  /* Gabriel desce no estado 1 para o rosto ficar abaixo da grade */
+  .intro[data-state="1"] .intro-fig{transform:translateX(-50%) translateY(6svh) scale(.86)}
+  /* dica do capacete no canto, sem cobrir o visor */
+  .intro-hint{left:auto;right:16px;top:auto;bottom:3svh;translate:none;font-size:.62rem}
+}
+@media (max-width:560px){
+  .intro[data-state="1"] .icard-in b{font-size:.76rem}
+}
+@media (max-width:900px){
+  /* nome gigante do fundador atrás do texto atrapalhava a leitura no celular */
+  .founder-name{top:auto;bottom:2%;transform:none;opacity:.5}
+  .founder-name span{font-size:4.2rem}
+  /* espaço para o botão do WhatsApp não cobrir o fim das seções */
+  main > section:last-of-type{padding-bottom:96px}
+  .band .faq summary{padding-right:56px}
+}

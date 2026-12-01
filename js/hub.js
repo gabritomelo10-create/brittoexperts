@@ -222,6 +222,7 @@
   }
   function layout() {
     W = pin.clientWidth; H = pin.clientHeight;
+    pin.style.setProperty("--pw", W + "px"); pin.style.setProperty("--ph", H + "px");
     var c = cardSize(), mob = W <= 900, g = mob ? 16 : Math.max(24, (W - 1200) / 2 + 24);
     var cx = W / 2 - c.w / 2, cy = H * 0.42 - c.h / 2;
     var focus = state >= 2 ? state - 2 : -1;
@@ -232,7 +233,7 @@
       if (state <= 0) { place(el, cx, cy, 0.4, 0); return; }
       if (state === 1) {
         var left = i % 2 === 0, row = Math.floor(i / 2), x, y;
-        if (mob) { x = left ? g : W - g - c.w; y = H * 0.1 + row * (c.h + 10); }
+        if (mob) { x = left ? g : W - g - c.w; y = H * 0.07 + row * (c.h + 8); }
         else {
           var ys = left ? [0.12, 0.41, 0.70] : [0.18, 0.47, 0.76];
           x = left ? g + (row === 1 ? 24 : 0) : W - g - c.w - (row === 1 ? 24 : 0); y = H * ys[row] - (row === 2 ? c.h * 0.15 : 0);
