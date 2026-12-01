@@ -23,7 +23,7 @@ window.BRITTO = {
     { nome: "Fábio Castello", papel: "Fundador VX Consultoria", foto: "fabio-castello.jpg" },
     { nome: "Antônio Lúcio", papel: "Sócio MLP Law Advocacia", foto: "antonio-lucio.jpg" },
     { nome: "Jorge Henrique", papel: "Sócio MLP Law Advocacia", foto: "jorge-henrique.jpg" },
-    { nome: "Wanderleia Perdigão", papel: "JAN PRO", foto: "" },
+    { nome: "Wanderleia Perdigão", papel: "JAN PRO", foto: "wanderleia-perdigao.jpg" },
     { nome: "Robin Rodriguez", papel: "La Vaca Negra", foto: "robin-rodriguez.jpg" },
     { nome: "Fabio Wesen", papel: "Critério Energia Solar", foto: "fabio-wesen.jpg" },
     { nome: "Jordhan Dias", papel: "Critério Energia Solar", foto: "jordhan-dias.jpg" },
