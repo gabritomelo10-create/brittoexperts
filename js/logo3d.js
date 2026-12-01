@@ -8,7 +8,7 @@
     avra:     { mask: "img/logos/avra.svg", bg: "#263B32", fg: "#F2EBDD" },
     anmar:    { mask: "img/logos/anmar.svg", bg: "#880D1B", fg: "#EAD7CF" },
     criteria: { mask: "img/logos/criteria.png", bg: "#141613", fg: "#FFFFFF", ratio: 3.4 },
-    artesa:   { t: "Artesã", s: "Farmácia de manipulação", f: "art", bg: "#1E5A8C", fg: "#FFFFFF" },
+    artesa:   { mask: "img/logos/artesa.png", img: true, bg: "#F6EFE6", fg: "#e9d6c8", dz: "0.35px" },
     yroyak:   { mask: "img/logos/yroyak.png", img: true, bg: "#1E4FB4", fg: "#b9c4dc", ratio: 3.3 },
     pagotto:  { t: "Angelo Pagotto", s: "Dr. · Avaliação 360°", f: "pag", bg: "#0B6B66", fg: "#F3E6CC" },
     jampro:   { t: "JAN PRO", s: "Vanderlei Perdigão", f: "jam", bg: "#0D2A4A", fg: "#F4F6F0" },
@@ -19,8 +19,8 @@
     mlplaw:   { mask: "img/logos/mlplaw.png", bg: "#5E5544", fg: "#FFFFFF" },
     protecao: { t: "+PROTEÇÃO", s: "", f: "pro", bg: "#11130F", fg: "#F4F6F0" },
     knn:      { t: "KNN", s: "Idiomas", f: "knn", bg: "#11130F", fg: "#F4F6F0" },
-    rumo:     { t: "RUMO", s: "MKT", f: "rum", bg: "#11130F", fg: "#D7E44B" },
-    waymaker: { t: "WAYMAKER", s: "Editora", f: "way", bg: "#F6EFD9", fg: "#B3261E" },
+    rumo:     { t: "Rumo MKT", s: "", f: "plain", bg: "#1a1d18", fg: "#F4F6F0" },
+    waymaker: { mask: "img/logos/waymaker.png", img: true, bg: "#5B7BA8", fg: "#ffffff" },
     tt:       { t: "TT", s: "Ateliê Sucré", f: "tt", bg: "#7A0E14", fg: "#E8C66A", dz: "0.9px" }
   };
   var N = 9;

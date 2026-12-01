@@ -1380,3 +1380,34 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
 .globo .globo-list button{padding:10px 18px;border-radius:99px;width:auto}
 .globo .globo-list li.on button,.globo .globo-list button:hover{transform:none}
 @media (max-width:700px){.globo .globo-stage{height:min(68vh,520px)}.gpin-av{width:42px;height:42px}.gpin-av b{font-size:.8rem}}
+
+/* uma seção só: o foguete sobe e o globo vem logo abaixo, no mesmo céu */
+.launch{height:300vh}
+.globo{background:linear-gradient(#0b0d0a,#0b0d0a 70%,var(--ink));padding-top:clamp(20px,4vw,48px)}
+.globo .globo-head{position:relative;z-index:2}
+/* experts flutuando: rosto e nome sempre visíveis */
+.gpin{all:unset;position:absolute;left:0;top:0;display:grid;justify-items:center;gap:6px;width:132px;pointer-events:auto;will-change:transform}
+.gpin-av{width:68px;height:68px}
+.gpin-t{position:static;margin:0;opacity:1;translate:none;padding:0;background:none;border:0;text-align:center;white-space:normal;line-height:1.2;pointer-events:none}
+.gpin-t b{font-size:.86rem;color:var(--paper);text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.gpin-t small{font-size:.7rem;color:var(--mute);text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.gpin:hover .gpin-av{border-color:var(--limao);box-shadow:0 0 0 4px rgba(17,19,15,.6),0 0 30px rgba(215,228,75,.6)}
+@media (max-width:700px){
+  .globo .globo-stage{height:auto}
+  .globo .globo-stage canvas{position:relative;width:100%;height:min(92vw,420px)}
+  .gpins{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;padding:12px 16px 0}
+  .gpin{position:static;width:auto;transform:none!important}
+  .gpin-av{width:58px;height:58px}
+}
+/* logotipo só com o nome (marcas sem arquivo oficial) */
+.lg-plain b{font:700 1.3em/1 var(--f-display);letter-spacing:-.01em}
+/* Matriz de Genialidade em verde-limão */
+#matriz.green{background:var(--limao);color:var(--carvao)}
+#matriz .eyebrow{color:var(--verde-profundo)}
+#matriz h2{color:var(--carvao)}
+#matriz .lede{color:rgba(17,19,15,.78)}
+#matriz .quiz{background:var(--carvao);border-color:rgba(17,19,15,.4);box-shadow:0 30px 60px -30px rgba(17,19,15,.6)}
+.launch{height:260vh}
+.gpin-t small{display:block;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.globo{padding-bottom:clamp(40px,6vw,80px)}
+.globo .globo-stage{height:min(92vh,900px)}
