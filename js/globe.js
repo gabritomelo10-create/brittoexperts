@@ -41,16 +41,19 @@
   function slots() {
     var n = pins.length, list = [], mob = W < 700;
     if (mob) {
-      var cols = n > 28 ? 5 : 4, cw = (W - 12) / cols, top = H * 0.2, rh = Math.min(86, (H * 0.64) / Math.ceil(n / cols));
+      var cols = n > 40 ? 6 : n > 28 ? 5 : 4, cw = (W - 12) / cols, top = H * 0.2, rh = Math.min(86, (H * 0.64) / Math.ceil(n / cols));
+      pinsEl.classList.toggle("dense", n > 40); pinsEl.classList.remove("dense2");
       pins.forEach(function (pn, k) { var row = Math.floor(k / cols), inRow = Math.min(cols, n - row * cols), col = k % cols; pn.x = W / 2 + (col - (inRow - 1) / 2) * cw; pn.y = top + row * rh; });
       return;
     }
-    var yMin = H * 0.3, yMax = H - 64, xMin = 70, xMax = W - 70;
+    var yMin = H * 0.28, yMax = H - 64, xMin = 70, xMax = W - 70;
     /* afrouxa ou aperta os arcos até caber todo mundo */
-    [[126, 115], [118, 108], [110, 100], [104, 94], [98, 88]].some(function (cfg) {
+    var dense = 0;
+    [[126, 115, 0], [118, 108, 0], [110, 100, 0], [104, 94, 1], [98, 88, 1], [92, 80, 1], [84, 74, 2], [78, 68, 2], [72, 62, 2]].some(function (cfg) {
       var gap = cfg[0], step = cfg[1];
+      dense = cfg[2];
       list = [];
-      for (var ai = 0; ai < 9; ai++) {
+      for (var ai = 0; ai < 14; ai++) {
         var R = r + 80 + ai * step, ok = [];
         for (var a = -88; a <= 88; a += 0.5) {
           var x = GX + Math.sin(a * Math.PI / 180) * R, y = GY0 - Math.cos(a * Math.PI / 180) * R;
@@ -71,6 +74,7 @@
       }
       return list.length >= n;
     });
+    pinsEl.classList.toggle("dense", dense === 1); pinsEl.classList.toggle("dense2", dense === 2);
     /* preenche dos arcos de dentro para fora, alternando os lados a partir do centro */
     list.sort(function (p, q) { return p.ai - q.ai || Math.abs(p.a) - Math.abs(q.a); });
     var use = list.slice(0, n).sort(function (p, q) { return p.ai - q.ai || p.a - q.a; });
@@ -169,7 +173,7 @@
     ctx.restore();
     // experts flutuando
     pins.forEach(function (pn, k) {
-      var a = Math.max(0, Math.min(1, (OP - 0.35 - k * 0.012) * 4));
+      var a = Math.max(0, Math.min(1, (OP - 0.35 - k * Math.min(0.012, 0.36 / pins.length)) * 4));
       var fy = reduce ? 0 : Math.sin(t * 0.9 + pn.ph) * 5, fx = reduce ? 0 : Math.cos(t * 0.7 + pn.ph) * 3;
       pn.el.style.transform = "translate(" + (pn.x + fx).toFixed(1) + "px," + (pn.y + fy + (1 - a) * 40).toFixed(1) + "px) translate(-50%,-50%) scale(" + (0.7 + 0.3 * a).toFixed(3) + ")";
       pn.el.style.opacity = a.toFixed(3);

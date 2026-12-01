@@ -1435,3 +1435,20 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
 .orbit .globo-list button{width:auto;display:inline-block}
 .orbit-head{top:6vh}
 .orbit-head h2{font-size:clamp(1.8rem,3.6vw,3.2rem)}
+
+/* pins menores quando a órbita enche */
+.orbit .gpins.dense .gpin{width:100px;gap:3px}
+.orbit .gpins.dense .gpin-av{width:50px;height:50px}
+.orbit .gpins.dense .gpin-t b{font-size:.72rem}
+.orbit .gpins.dense .gpin-t small{font-size:.6rem;max-width:98px}
+.orbit .gpins.dense2 .gpin{width:84px;gap:2px}
+.orbit .gpins.dense2 .gpin-av{width:42px;height:42px}
+.orbit .gpins.dense2 .gpin-av b{font-size:.72rem}
+.orbit .gpins.dense2 .gpin-t b{font-size:.64rem;line-height:1.1}
+.orbit .gpins.dense2 .gpin-t small{display:none}
+@media (max-width:700px){
+  .orbit .gpins.dense .gpin{width:60px;gap:2px}
+  .orbit .gpins.dense .gpin-av{width:36px;height:36px}
+  .orbit .gpins.dense .gpin-av b{font-size:.66rem}
+  .orbit .gpins.dense .gpin-t b{font-size:.54rem}
+}
