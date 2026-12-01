@@ -63,30 +63,30 @@
     var p = reduce ? 1 : prog, t = now / 1000;
 
     // contagem
-    var cd = map(p, 0, 0.07), n = cd < 0.34 ? 3 : cd < 0.67 ? 2 : 1;
-    if (nEl.textContent !== String(n)) { nEl.textContent = n; kEl.classList.remove("tick"); void kEl.offsetWidth; kEl.classList.add("tick"); }
-    kEl.style.opacity = (map(p, 0, 0.02) * (1 - map(p, 0.07, 0.1))).toFixed(3);
+    // sem contagem nem base: o foguete é a transição entre as seções
+    if (kEl) kEl.style.display = "none";
 
     // subida: aceleração
-    var lift = map(p, 0.08, 0.42), ry = Math.pow(lift, 2.2) * (H + rocket.offsetHeight + 260);
+    var lift = map(p, 0.02, 0.66), ry = Math.pow(lift, 2.2) * (H + rocket.offsetHeight + 260);
     var is3d = rocket.classList.contains("is-3d"), e = Math.pow(lift, 1.7);
     window.__lift = reduce ? 0 : lift;
     var vel = Math.max(0, ry - prevRy); prevRy = ry;
-    var thrust = clamp(map(p, 0.03, 0.08) + lift, 0, 1.4);
-    var pass = map(e, 0.45, 0.8) * (1 - map(e, 0.85, 1));
-    var shake = (map(p, 0.05, 0.1) * (1 - map(p, 0.14, 0.24)) * 3 + pass * 9) * (reduce ? 0 : 1);
+    var thrust = 1.1;
+    var pass = map(lift, 0.38, 0.55) * (1 - map(lift, 0.6, 0.78));
+    var shake = pass * 9 * (reduce ? 0 : 1);
     var sx = Math.sin(t * 61) * shake, sy = Math.cos(t * 47) * shake;
     if (is3d) { rocket.style.transform = ""; window.__shk = [sx, sy]; }
     else rocket.style.transform = "translate(-50%,0) translate(" + sx.toFixed(1) + "px," + (-ry * 0.6 + sy).toFixed(1) + "px) scale(" + (1 + e * 5).toFixed(3) + ")";
     flame.style.setProperty("--th", thrust.toFixed(3));
-    pad.style.opacity = (1 - map(p, 0.16, 0.26)).toFixed(3);
+    pad.style.display = "none";
+    pin.style.setProperty("--flash", (pass * 0.9).toFixed(3));
     var op = map(p, 0.36, 0.62); window.__orbitP = reduce ? 1 : op; pin.style.setProperty("--op", op.toFixed(3));
     pin.style.setProperty("--shake", shake.toFixed(2) + "px");
     pin.style.transform = shake ? "translate(" + (sx * 0.4).toFixed(1) + "px," + (sy * 0.4).toFixed(1) + "px)" : "";
 
     // céu: estrelas viram riscos com a velocidade
     ctx.clearRect(0, 0, W, H);
-    var speed = (is3d ? lift * 26 * (1 - map(p, 0.45, 0.62)) : (vel / Math.max(dt, 0.001)) * 0.02) + 6 * map(p, 0.22, 0.36) * (1 - map(p, 0.45, 0.62));
+    var speed = (is3d ? lift * 26 * (1 - map(p, 0.55, 0.72)) : (vel / Math.max(dt, 0.001)) * 0.02) + 6 * map(p, 0.1, 0.35) * (1 - map(p, 0.55, 0.72));
     ctx.lineCap = "round";
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
@@ -112,7 +112,7 @@
     if (smoke.length > 420) smoke.splice(0, smoke.length - 420);
     for (var q = smoke.length - 1; q >= 0; q--) {
       var o = smoke[q];
-      o.x += o.vx; o.y += o.vy; o.vx *= 0.985; o.r += 0.9; o.a *= p > 0.36 ? 0.88 : 0.975;
+      o.x += o.vx; o.y += o.vy; o.vx *= 0.985; o.r += 0.9; o.a *= p > 0.5 ? 0.88 : 0.975;
       if (o.a < 0.02) { smoke.splice(q, 1); continue; }
       var g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
       g.addColorStop(0, "rgba(230,234,222," + o.a.toFixed(3) + ")"); g.addColorStop(1, "rgba(230,234,222,0)");
