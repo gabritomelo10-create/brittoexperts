@@ -30,7 +30,7 @@ window.BRITTO = {
     { nome: "Dr. Angelo Pagotto", papel: "Médico · Avaliação Metabólica 360°", foto: "angelo-pagotto.jpg" },
     { nome: "Levi Xavier", papel: "ALL IN Consultoria", foto: "levi-xavier.jpg" },
     { nome: "Ivan Vidinha", papel: "+Proteção", foto: "" },
-    { nome: "Thiago Tedesco", papel: "Vivaxon Saúde", foto: "" },
+    { nome: "Thiago Paolilo", papel: "Vivaxon Saúde", foto: "" },
     { nome: "Allan Tedesco", papel: "Vivaxon Saúde", foto: "" },
     { nome: "Lorena Santarem", papel: "Expert BRITTO*", foto: "" },
     { nome: "Tetê Gomes", papel: "TT Ateliê Sucré", foto: "tete-gomes.jpg" },
