@@ -86,10 +86,10 @@
       { t: "A sua apresentação", k: "Próximo pitch", cta: true, d: "Pitches, apresentações comerciais e convenções que convencem em poucos minutos.", wa: "Olá! Quero uma apresentação de venda ou pitch com a BRITTO*." }
     ],
     design: [
-      { t: "Denizard Rivail", link: "https://gabritomelo10-create.github.io/suysei/denizard/", go: "Ver o case ↗", k: "Campanha de matrículas · outdoors", img: "img/design/card-denizard.jpg", d: "Campanha de matrículas 2027 com conceito “Pense grande. Seja Denizard.”: outdoors, social e peças animadas.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
-      { t: "Noël Sucré", link: "https://gabritomelo10-create.github.io/clinicaanmar/noel/", go: "Ver o case ↗", k: "TT Ateliê Sucré · identidade de Natal", img: "img/design/card-noel.jpg", d: "A linha de Natal Noël Sucré: logotipo em ouro, perfil, catálogo e peças em movimento.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "Denizard Rivail", link: "https://gabritomelo10-create.github.io/suysei/denizard/", go: "Ver o case ↗", k: "Campanha de matrículas · outdoors", img: "img/palestrantes/denizard-logo.jpg", d: "Campanha de matrículas 2027 com conceito “Pense grande. Seja Denizard.”: outdoors, social e peças animadas.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "Noël Sucré", link: "https://gabritomelo10-create.github.io/clinicaanmar/noel/", go: "Ver o case ↗", k: "TT Ateliê Sucré · identidade de Natal", img: "img/design/card-noel-tete.jpg", d: "A linha de Natal Noël Sucré: logotipo em ouro, perfil, catálogo e peças em movimento.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "Editora Waymaker", link: "https://editorawaymaker.com.br/", go: "Ver a página ↗", k: "Coleção de livros · dezenas de títulos", img: "img/design/waymaker-livros.webp", d: "Dezenas de livros desenvolvidos para a coleção Educação para a Vida, como “Olha o Trânsito!”, “Carol, já escovou os dentes?” e “Detetives do Dinheiro”: capa, ilustração, diagramação, realidade aumentada e o pitch para escolas e órgãos públicos.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
-      { t: "LIORA", link: "https://gabritomelo10-create.github.io/altavista/liora/", k: "Chef João Batista", img: "img/palestrantes/joao-batista.jpg", go: "Ver o case →", d: "Rótulos, design premium e motion da LIORA, a marca de geleias artesanais do Chef João Batista.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "LIORA", link: "https://gabritomelo10-create.github.io/altavista/liora/", k: "Chef João Batista", img: "img/logos/liora-card.jpg", go: "Ver o case →", d: "Rótulos, design premium e motion da LIORA, a marca de geleias artesanais do Chef João Batista.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "Encontro da Fé Reformada", link: "https://gabritomelo10-create.github.io/avra/efr25/", go: "Ver o case ↗", k: "25 anos · Nosso Deus faz história", img: "img/design/card-efr.jpg", d: "Identidade comemorativa dos 25 anos do Encontro da Fé Reformada (IPCN): selo, tema \u201cNosso Deus faz história\u201d, peças e animações para o evento.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "A sua marca", k: "Em movimento", cta: true, d: "Campanhas, peças e animações de alto nível para a sua marca parar o scroll.", wa: "Olá! Quero design e motion de alto nível com a BRITTO*." }
     ]
@@ -258,23 +258,31 @@
       [0, 1].forEach(function (sd) { rowH[sd].forEach(function (h) { colH[sd] += h + 14; }); });
     }
     measure();
+    /* área livre: do topo até um respiro acima do dock */
+    var dockTop = H - c.h * (mob ? 0.5 : 0.56) - (mob ? 80 : 92), TOP = 70, avail = dockTop - 26 - TOP;
     /* se a coluna não cabe acima do dock, divide em mais colunas */
-    while (!mob && cps < 3 && Math.max(colH[0], colH[1]) > H - 190) {
+    while (!mob && cps < 3 && Math.max(colH[0], colH[1]) > avail) {
       cps++; satsEl.classList.toggle("dense", cps > 1); satsEl.classList.toggle("dense3", cps > 2); measure();
     }
+    /* e, se ainda assim não couber, encolhe as colunas por igual: nada fica por cima do dock */
+    var ss = mob ? 1 : Math.min(1, avail / Math.max(colH[0], colH[1], 1));
     sats.forEach(function (el, i) {
       var sw = el.offsetWidth, x, y;
       if (mob) {
         satsEl.style.setProperty("--sy", (H * 0.05 + focusH() + 14).toFixed(0) + "px");
         x = 0; y = 0;
       } else {
-        var side = i < nl ? 0 : 1, j = side ? i - nl : i, col = j % cps, row = Math.floor(j / cps), gapX = Math.min(70, W * 0.04);
-        var avail = H - 120 - 70, top = Math.max(70, 70 + (avail - colH[side]) / 2), yy = 0;
-        for (var r = 0; r < row; r++) yy += rowH[side][r] + 14;
-        var off = col * (sw + 12);
-        x = side ? W / 2 + fwid / 2 + gapX + off : W / 2 - fwid / 2 - gapX - sw - off;
-        x += (side ? 1 : -1) * (Math.sin((yy / Math.max(colH[side], 1)) * Math.PI) * (cps > 1 ? 12 : 26));
+        var side = i < nl ? 0 : 1, j = side ? i - nl : i, col = j % cps, row = Math.floor(j / cps), gapX = Math.min(64, W * 0.035);
+        var top = TOP + Math.max(0, (avail - colH[side] * ss) / 2), yy = 0;
+        for (var r = 0; r < row; r++) yy += (rowH[side][r] + 14) * ss;
+        var swS = sw * ss, off = col * (swS + 22 * ss);
+        x = side ? W / 2 + fwid / 2 + gapX + off : W / 2 - fwid / 2 - gapX - swS - off;
         y = top + yy;
+        /* profundidade: as colunas curvam em volta do braço em foco, as de fora recuam */
+        var dep = col / Math.max(1, cps - 1);
+        el.style.setProperty("--ss", ss.toFixed(3));
+        el.style.setProperty("--yaw", ((side ? -1 : 1) * (8 + 12 * dep) * (cps > 1 ? 1 : 0.7)).toFixed(1) + "deg");
+        el.style.setProperty("--dim", (1 - 0.14 * dep).toFixed(2));
       }
       el.style.setProperty("--x", x.toFixed(1) + "px"); el.style.setProperty("--y", y.toFixed(1) + "px");
     });
