@@ -1660,3 +1660,10 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
   .sat:hover{z-index:3}
   .sat:hover .sat-in{transform:rotateY(calc(var(--yaw,0deg) * .3 + var(--ty,0deg))) rotateX(var(--tx,0deg)) translateZ(30px)}
 }
+/* foguete como transição: sem base, um clarão acompanha a passagem e revela o planeta */
+.launch{height:200vh}
+.launch-pad,.launch-k{display:none}
+.launch-pin::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(60% 55% at 60% 45%,rgba(255,244,214,.85),rgba(215,228,75,.35) 45%,transparent 75%);opacity:var(--flash,0);mix-blend-mode:screen}
+@media (max-width:700px){.launch{height:180vh}}
+.rocket.is-3d .flame{rotate:var(--fa,0deg);transform-origin:50% 0}
+.rocket.is-3d{z-index:5}
