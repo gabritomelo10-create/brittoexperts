@@ -18,6 +18,7 @@ window.BRITTO = {
     { nome: "Rodrigo Omena", papel: "Advogado · Redes sociais e tráfego para advogados", palestra: "O advogado que não vende está desaparecido", foto: "" /* rodrigo-omena.jpg */ },
     { nome: "Dra. Alana Oliveira", papel: "Harmonização facial · Clínica Alana Oliveira", foto: "alana-oliveira.jpg" },
     { nome: "Morgana Leal", papel: "Estrategista de marca pessoal", foto: "morgana-leal.jpg" },
+    { nome: "Javier Hernandez", papel: "Barbeiro · Imersão G.A.P. Barbeiros", foto: "javier-hernandez.jpg" },
     { nome: "Angel Davis", papel: "Barbeiro · Método PDV, Performance de Verdade", foto: "angel.jpg" },
     { nome: "Juan Campos", papel: "Franqueado Medprev Manaus", palestra: "Pitch Medprev Manaus", foto: "" /* juan-campos.jpg */ }
   ],
