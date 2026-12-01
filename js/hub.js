@@ -36,7 +36,7 @@
     ],
     marketing: [
       { t: "Artesã", k: "Farmácia de manipulação", brand: "artesa" },
-      { t: "Yroayk", k: "Supermercados", brand: "yroayk" },
+      { t: "Supermercados Yroyak", k: "Supermercados", brand: "yroyak" },
       { t: "Dr. Angelo Pagotto", k: "Saúde · médico", brand: "pagotto" },
       { t: "Você", k: "Próximo cliente", cta: true, wa: "Olá! Quero que a BRITTO* cuide do marketing da minha empresa." }
     ],
