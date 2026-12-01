@@ -217,6 +217,24 @@
     el.style.opacity = o;
     el.style.zIndex = z || "";
   }
+  /* celular: um plano só para o card em foco e os cases ao redor — mesmo tamanho para todos,
+     fileiras repartidas acima e abaixo e o conjunto centralizado na altura livre */
+  function mobPlan(W, H, fhh) {
+    var n = sats.length, cw = 78, chh = sats.reduce(function (m, e2) { return Math.max(m, e2.offsetHeight); }, 80);
+    var top = 66, bot = H - 150, best = null;
+    [2, 3, 4].forEach(function (per) {
+      if (per > Math.max(2, n)) return;
+      var R = Math.ceil(n / per), sc = Math.min(1.45, ((W - 12) / per - 12) / cw, (bot - top - fhh - 40 - R * 12) / (R * chh));
+      if (!best || sc > best.s + 0.02) best = { per: per, R: R, s: sc };
+    });
+    if (!best) best = { per: 3, R: 1, s: 1 };
+    best.s = Math.max(0.55, best.s); best.chh = chh; best.cw = cw;
+    best.Ru = Math.ceil(best.R / 2); best.nUp = Math.min(n, best.Ru * best.per);
+    var rowH = chh * best.s + 12, T = best.R * rowH + fhh + 40;
+    var start = top + Math.max(0, (bot - top - T) / 2);
+    best.cTop = start + Math.ceil(best.nUp / best.per) * rowH + 20; best.rowH = rowH;
+    return best;
+  }
   function layout() {
     W = pin.clientWidth; H = pin.clientHeight;
     pin.style.setProperty("--pw", W + "px"); pin.style.setProperty("--ph", H + "px");
@@ -239,7 +257,7 @@
       }
       if (i === focus) {
         var fw = el.offsetWidth, fh = el.offsetHeight;
-        if (mob) { var mcy = (70 + (H - 150)) / 2 + 10; place(el, W / 2 - fw / 2, Math.max(64, mcy - fh / 2), 1, 1, 5); return; }
+        if (mob) { var mp0 = mobPlan(W, H, fh); place(el, W / 2 - fw / 2, sats.length ? mp0.cTop : Math.max(64, (H - 80) / 2 - fh / 2), 1, 1, 5); return; }
         place(el, W / 2 - fw / 2, Math.max(70, H * 0.44 - fh / 2), 1, 1, 5); return;
       }
       // dock embaixo
@@ -270,23 +288,12 @@
       var sw = el.offsetWidth, x, y;
       if (mob) {
         /* celular: o card fica no centro e os cases em arcos acima e abaixo dele */
-        var fhh = fEl ? fEl.offsetHeight : 240, cTop = Math.max(64, (70 + (H - 150)) / 2 + 10 - fhh / 2), cBot = cTop + fhh;
-        var nUp = Math.ceil(n / 2), nDn = n - nUp, up = i < nUp, k = up ? i : i - nUp, cnt = up ? nUp : nDn;
-        var cw = 78, chh = sats.reduce(function (m, e2) { return Math.max(m, e2.offsetHeight); }, 80);
-        var room = up ? cTop - 66 : (H - 150) - cBot;
-        /* escolhe quantas fileiras cabem com os cases grandes e reparte por igual */
-        var rows = 1, msc = 0;
-        for (var rr = 1; rr <= 3; rr++) {
-          var pp = Math.ceil(cnt / rr), sc = Math.min(1.45, ((W - 12) / Math.max(pp, 3) - 10) / cw, (room - 10) / (rr * (chh + 10)));
-          if (sc > msc + 0.02) { msc = sc; rows = rr; }
-        }
-        msc = Math.max(0.6, msc);
-        var per = Math.ceil(cnt / rows);
-        var row = Math.floor(k / per), inRow = Math.min(per, cnt - row * per), col = k % per;
-        var step = Math.min((W - 12) / inRow, cw * msc + 16), cxp = W / 2 + (col - (inRow - 1) / 2) * step, dx = (cxp - W / 2) / (W / 2);
-        var curve = dx * dx * 18;
-        var yy0 = up ? cTop - 20 - (row + 1) * (chh * msc + 10) + curve : cBot + 20 + row * (chh * msc + 10) - curve;
-        x = cxp - cw * msc / 2; y = up ? Math.min(yy0, cTop - 20 - chh * msc) : Math.max(yy0, cBot + 20);
+        var fhh = fEl ? fEl.offsetHeight : 240, mp = mobPlan(W, H, fhh), cTop = mp.cTop, cBot = cTop + fhh;
+        var nUp = mp.nUp, up = i < nUp, k = up ? i : i - nUp, cnt = up ? nUp : n - nUp, per = mp.per, msc = mp.s, cw = mp.cw, chh = mp.chh;
+        var rowsHere = Math.ceil(cnt / per), row = Math.floor(k / per), inRow = Math.min(per, cnt - row * per), col = k % per;
+        var step = (W - 12) / per, cxp = W / 2 + (col - (inRow - 1) / 2) * step, dx = (cxp - W / 2) / (W / 2);
+        x = cxp - cw * msc / 2;
+        y = up ? cTop - 20 - (rowsHere - row) * mp.rowH : cBot + 20 + row * mp.rowH;
         el.style.setProperty("--ss", msc.toFixed(3));
         el.style.setProperty("--dim", (1 - 0.18 * row - 0.1 * Math.abs(dx)).toFixed(2));
         el.style.setProperty("--yaw", (dx * -14).toFixed(1) + "deg");
