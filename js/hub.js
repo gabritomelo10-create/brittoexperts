@@ -92,6 +92,7 @@
       { t: "Barbearia Mr. Feitoza", k: "Imersão G.A.P. Barbeiros", img: "img/design/feitoza-gap.webp", d: "Key visual, stories e lançamento da Imersão G.A.P. Barbeiros.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "Editora Waymaker", link: "https://editorawaymaker.com.br/", go: "Ver a página ↗", k: "Coleção de livros · dezenas de títulos", img: "img/design/waymaker-livros.webp", d: "Dezenas de livros desenvolvidos para a coleção Educação para a Vida, como “Olha o Trânsito!”, “Carol, já escovou os dentes?” e “Detetives do Dinheiro”: capa, ilustração, diagramação, realidade aumentada e o pitch para escolas e órgãos públicos.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "LIORA", k: "Chef João Batista", img: "img/palestrantes/joao-batista.jpg", go: "Ver o case →", d: "Rótulos, design premium e motion da LIORA, a marca de geleias artesanais do Chef João Batista.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "Encontro da Fé Reformada", k: "25 anos · Nosso Deus faz história", img: "img/design/efr-25anos.webp", d: "Identidade comemorativa dos 25 anos do Encontro da Fé Reformada (IPCN): selo, tema \u201cNosso Deus faz história\u201d, peças e animações para o evento.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "A sua marca", k: "Em movimento", cta: true, d: "Campanhas, peças e animações de alto nível para a sua marca parar o scroll.", wa: "Olá! Quero design e motion de alto nível com a BRITTO*." }
     ]
   };
@@ -124,7 +125,7 @@
         : it.ini ? '<span class="sat-ini">' + esc(it.ini) + '</span>'
         : it.ui ? uiMini(it.ui) : it.cta ? '<span class="sat-plus">+</span>'
         : it.case ? '<span class="sat-tone t1"><i></i></span>' : '<span class="sat-tone t' + (it.tone || 0) + '"><i></i></span>';
-      b.innerHTML = '<span class="sat-in">' + media + '<span class="sat-txt"><b>' + esc(it.t) + "</b><small>" + esc(it.k) + "</small></span>" + (it.cta ? "" : it.go ? '<span class="sat-btn">' + esc(it.go) + '</span>' : it.speaker || arm === "pitches" ? '<span class="sat-btn">▶ Ver vídeo</span>' : arm === "branding" ? '<span class="sat-btn">Ver o case →</span>' : "") + "</span>";
+      b.innerHTML = '<span class="sat-in">' + media + '<span class="sat-txt"><b>' + esc(it.t) + "</b><small>" + esc(it.k) + "</small></span>" + (it.cta ? "" : it.go ? '<span class="sat-btn">' + esc(it.go) + '</span>' : it.speaker || arm === "pitches" ? '<span class="sat-btn">▶ Ver vídeo</span>' : (arm === "branding" || arm === "design") ? '<span class="sat-btn">Ver o case →</span>' : "") + "</span>";
       b.addEventListener("click", function () { if (it.link) window.open(it.link, "_blank", "noopener"); else openGal(arm, it); });
       if (fine && !reduce) {
         b.addEventListener("pointermove", function (e) {
