@@ -7,7 +7,7 @@
 window.BRITTO = {
   palestrantes: [
     { nome: "Ícaro Gaspar", papel: "CEO All In Consultoria · Mentor All In Club", palestra: "All In Faixa Preta", foto: "icaro-gaspar.jpg" },
-    { nome: "Djalma Neto", papel: "Founder Sushi Ponta Negra, Joya Sushi e Mori Izakaya", palestra: "História e bastidores do Sushi Ponta Negra", foto: "" /* djalma-neto.jpg */ },
+    { nome: "Djalma Neto", papel: "Founder Sushi Ponta Negra, Joya Sushi e Mori Izakaya", palestra: "História e bastidores do Sushi Ponta Negra", foto: "djalma-neto.jpg" },
     { nome: "Luiz Eduardo Leal", papel: "Diretor RUMO MKT e FCDL Amazonas", palestra: "IA gera vendas e eu posso provar", foto: "luiz-eduardo-leal.jpg" },
     { nome: "Jacqueline Guedes", papel: "Founder ENPOWER Palestras de Sucesso e Clube das CEOs", foto: "jacqueline-guedes.jpg" },
     { nome: "Rafael Amorim", papel: "CSO Pará Cabos · Host Wow Cast", foto: "rafael-amorim.jpg" },
@@ -47,7 +47,7 @@ window.BRITTO = {
     { nome: "Tetsuo Takeno", papel: "Chef · Suysei", foto: "tetsuo-takeno.jpg" },
     { nome: "Ivone Takeno", papel: "Suysei", foto: "" },
     { nome: "Luana Dávila", papel: "LD Comunicação · Assessoria de Imprensa", foto: "luana-davila.jpg" },
-    { nome: "Marina Pagotto", papel: "AnMar Lovers", foto: "" },
+    { nome: "Dra. Marina Pagotto", papel: "Médica · AnMar Lovers", foto: "marina-pagotto.jpg" },
     { nome: "Deucilene Carvalho", papel: "Farmácia Artesã", foto: "deucilene-carvalho.jpg" },
     { nome: "Elizangela Hiroiaque", papel: "Yroyak", foto: "" },
     { nome: "Marcelo Marcene", papel: "Palestrante", foto: "" },
