@@ -11,7 +11,7 @@
 <link rel="preload" as="image" href="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap">
 <style>
 /* Proposta Dra. Cynthia Cardoso — mesma linguagem da proposta Otorhinus e do Guia de Identidade
    Visual BRITTO* GROUP (vol. 02). Pensada primeiro para o celular e enxuta (5 blocos):
@@ -295,23 +295,83 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 
 /* ---------- bônus: site ---------- */
 .bn{display:grid;gap:22px;align-items:center}
-@media (min-width:960px){.bn{grid-template-columns:1.05fr 1fr;gap:44px}}
-.browser{border-radius:16px;background:#fff;border:1px solid var(--line-l);box-shadow:0 40px 70px -40px rgba(38,57,43,.55);overflow:hidden}
-.browser .bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--nevoa);border-bottom:1px solid var(--line-l)}
-.browser .bar i{width:9px;height:9px;border-radius:50%;background:rgba(38,57,43,.25)}
-.browser .bar span{margin-left:8px;flex:1;background:#fff;border-radius:999px;padding:3px 12px;font-size:.74rem;color:var(--mute-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.site{position:relative;aspect-ratio:16/10;background:var(--carvao) url(img/hero.jpg) right center/cover;color:var(--porcelana);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,3vw,26px)}
-.site::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,19,15,.95),rgba(17,19,15,.55) 60%,rgba(17,19,15,.15))}
-.site > *{position:relative}
-.site nav{display:flex;justify-content:space-between;align-items:center;font-size:clamp(.55rem,1.3vw,.72rem);letter-spacing:.08em;text-transform:uppercase;color:var(--mute-d)}
-.site nav b{font-family:var(--f-title);font-size:clamp(.7rem,1.6vw,.9rem);letter-spacing:0;text-transform:none;color:var(--porcelana)}
-.site nav span{display:none}
-@media (min-width:560px){.site nav span{display:inline}}
-.site h4{font-size:clamp(1.15rem,3.6vw,2rem);max-width:12ch}
-.site p{font-size:clamp(.66rem,1.4vw,.82rem);color:var(--mute-d);max-width:30ch;margin-top:6px}
-.site .cta{display:inline-flex;align-self:flex-start;gap:6px;background:var(--grad);color:var(--carvao);font-weight:700;font-size:clamp(.62rem,1.3vw,.78rem);padding:7px 12px;border-radius:999px}
-.pages{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.pages span{background:#fff;border:1px solid var(--line-l);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:600;color:var(--profundo)}
+@media (min-width:960px){.bn{grid-template-columns:1.4fr 1fr;gap:40px}}
+/* mockup do site da Dra. Cynthia: navegador + celular, com o site rolando sozinho.
+   O site dela tem identidade própria (porcelana, champanhe e grafite, Cormorant + Manrope),
+   e se adapta ao tamanho de cada tela por container queries. */
+.mk{position:relative;padding-bottom:40px}
+.browser{border-radius:14px;background:#fff;border:1px solid var(--line-l);box-shadow:0 40px 70px -40px rgba(38,57,43,.55);overflow:hidden;margin-right:18%}
+.browser .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#eee9e2;border-bottom:1px solid #e1d9cf}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#cfc5b8}
+.browser .bar span{margin-left:8px;flex:1;background:#fff;border-radius:999px;padding:3px 12px;font-size:.74rem;color:#6d625a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser .bar span::before{content:"🔒 ";font-size:.68rem}
+.vp{position:relative;overflow:hidden;container-type:inline-size;background:#f7f3ee}
+.vp .scr{position:absolute;inset:0;overflow:hidden}
+.browser .vp{aspect-ratio:16/10.6}
+.phone{position:absolute;right:0;bottom:0;width:31%;border-radius:30px;padding:8px;background:#1b1917;box-shadow:0 40px 60px -30px rgba(0,0,0,.6),inset 0 0 0 2px #3a3532}
+.phone .vp{aspect-ratio:9/19;border-radius:23px}
+.phone .vp::before{content:"";position:absolute;z-index:5;left:50%;top:8px;width:30%;height:14px;transform:translateX(-50%);border-radius:10px;background:#1b1917}
+@media (max-width:760px){
+  .browser{display:none}
+  .mk{padding:0;display:flex;justify-content:center}
+  .phone{position:relative;width:min(270px,74vw)}
+}
+.cs{--bg:#f7f3ee;--ink:#2b2522;--mut:#7b6f66;--acc:#a98463;--soft:#ece3d8;color:var(--ink);font-family:var(--f-text);font-size:1.9cqw;line-height:1.5}
+.cs .ser{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.02}
+.cs .eb{font-size:.72em;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.cs .wa{display:inline-flex;align-items:center;gap:.5em;background:var(--ink);color:#f7f3ee;border-radius:999px;padding:.75em 1.4em;font-weight:600;font-size:.86em}
+.cs .wa i{width:.9em;height:.9em;border-radius:50%;background:#59c27a}
+.cs-nav{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:1.2em 4.5%;background:rgba(247,243,238,.92);border-bottom:1px solid var(--soft)}
+.cs-nav .lg{display:flex;align-items:center;gap:.6em;font-weight:600;font-size:.95em}
+.cs-nav .mono{width:2.3em;height:2.3em;border-radius:50%;border:1px solid var(--acc);display:grid;place-items:center;color:var(--acc);font-size:1.05em}
+.cs-nav nav{display:flex;gap:1.6em;font-size:.8em;color:var(--mut)}
+.cs-nav .sm{font-size:.75em;padding:.6em 1.1em;border-radius:999px;border:1px solid var(--ink);font-weight:600}
+.cs-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:4%;align-items:center;padding:5% 4.5% 6%}
+.cs-hero h3{font-size:4.6em;margin:.25em 0 .2em}
+.cs-hero h3 em{font-style:italic;color:var(--acc)}
+.cs-hero p{color:var(--mut);max-width:34ch;margin-bottom:1.6em}
+.cs-hero .note{display:block;margin-top:1em;font-size:.72em;color:var(--mut)}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 1.2em 1.2em;background:radial-gradient(80% 60% at 50% 30%,#e9d8c6,#c9ab8d 70%,#b08e6f);overflow:hidden;display:grid;place-items:center}
+.arch::after{content:"";position:absolute;left:22%;right:22%;bottom:-8%;height:62%;border-radius:50% 50% 0 0;background:radial-gradient(60% 50% at 50% 30%,rgba(255,255,255,.35),rgba(255,255,255,.08));}
+.arch b{position:relative;z-index:1;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:5em;color:rgba(255,255,255,.75)}
+.arch small{position:absolute;bottom:6%;left:0;right:0;text-align:center;font-size:.62em;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.8);z-index:1}
+.cs-pil{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);background:#fbf8f4}
+.cs-pil div{padding:1.6em 4.5%;border-right:1px solid var(--soft)}
+.cs-pil div:last-child{border:0}
+.cs-pil b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5em;font-weight:600}
+.cs-pil span{font-size:.82em;color:var(--mut)}
+.cs-about{display:grid;grid-template-columns:.9fr 1.1fr;gap:6%;padding:7% 4.5%;align-items:center}
+.cs-about .ph{aspect-ratio:1;border-radius:1em;background:linear-gradient(150deg,#dcc8b4,#efe5d9);display:grid;place-items:center;color:var(--acc);font-family:"Cormorant Garamond",Georgia,serif;font-size:2.4em}
+.cs-about h4{font-size:2.6em;margin:.3em 0 .4em}
+.cs-about p{color:var(--mut);margin-bottom:.8em}
+.cs-steps{padding:6% 4.5%;background:var(--ink);color:#f7f3ee}
+.cs-steps h4{font-size:2.6em;margin:.3em 0 1em}
+.cs-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.cs-steps li b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.4em;color:var(--acc);font-weight:500}
+.cs-steps li strong{display:block;font-size:1.02em;margin:.2em 0}
+.cs-steps li span{font-size:.82em;color:#cdbfb2}
+.cs-cta{padding:7% 4.5%;text-align:center;background:var(--soft)}
+.cs-cta h4{font-size:3em;margin:.3em 0 .8em}
+.cs-foot{display:flex;justify-content:space-between;gap:1em;padding:1.4em 4.5%;font-size:.72em;color:var(--mut);background:var(--bg)}
+.cs-float{position:absolute;right:4%;bottom:4%;z-index:4;width:7cqw;height:7cqw;border-radius:50%;background:#59c27a;box-shadow:0 4px 12px rgba(0,0,0,.25);display:grid;place-items:center;color:#fff;font-weight:700;font-size:3.4cqw}
+.phone .cs-float{width:15cqw;height:15cqw;font-size:7cqw;bottom:3%}
+@container (max-width:420px){
+  .cs{font-size:4.6cqw}
+  .cs-nav nav,.cs-nav .sm{display:none}
+  .cs-hero{grid-template-columns:1fr;padding:7% 6% 9%}
+  .cs-hero .arch{order:-1;width:72%;margin:0 auto 1.2em}
+  .cs-hero h3{font-size:3.1em}
+  .cs-pil{grid-template-columns:1fr}
+  .cs-pil div{border-right:0;border-bottom:1px solid var(--soft);padding:1.1em 6%}
+  .cs-about{grid-template-columns:1fr;padding:9% 6%}
+  .cs-about .ph{display:none}
+  .cs-about h4,.cs-steps h4{font-size:2.1em}
+  .cs-steps{padding:9% 6%}
+  .cs-steps ol{grid-template-columns:1fr;gap:1em}
+  .cs-cta{padding:10% 6%}
+  .cs-cta h4{font-size:2.2em}
+  .cs-foot{flex-direction:column;padding:1.2em 6%}
+}
 .anchor{background:#fff;border:1px solid var(--line-l);border-radius:20px;padding:clamp(20px,3.5vw,32px);box-shadow:0 30px 60px -44px rgba(38,57,43,.6)}
 .anchor .k{font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--profundo);margin-bottom:10px}
 .anchor ul{list-style:none;margin:0;padding:0}
@@ -402,7 +462,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 
 <div class="mbar" id="mbar">
   <i class="mbar-bar"></i>
-  <div><small id="mbarK">Investimento mensal</small><b id="mbarP">R$ 5.722,23<em>/mês</em></b></div>
+  <div><small id="mbarK">Investimento mensal</small><b id="mbarP">R$ 5.278,97<em>/mês</em></b></div>
   <a class="btn" id="mbarBtn" href="#" target="_blank" rel="noopener">Quero começar</a>
 </div>
 
@@ -594,7 +654,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
       <div class="day solid-lime" data-reveal style="--d:1">
         <small>Na prática, são</small>
         <p class="lt">menos de</p>
-        <strong>R$ 195</strong>
+        <strong>R$ 180</strong>
         <em>por dia</em>
         <p class="rs">para ter estratégia, conteúdo e uma equipe cuidando da sua imagem todos os dias.</p>
       </div>
@@ -614,9 +674,9 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
       <div class="price solid-lime" id="price" data-reveal>
         <svg class="ast-bg" fill="currentColor"><use href="#ast"/></svg>
         <p class="k">Investimento mensal</p>
-        <p class="now"><strong>R$ 5.722<span class="cents">,23</span></strong><small>/mês</small></p>
+        <p class="now"><strong>R$ 5.278<span class="cents">,97</span></strong><small>/mês</small></p>
         <p class="sub">Estratégia + 2 vídeos e 1 estático por semana</p>
-        <div class="minis"><span>Menos de <b>R$ 195</b> por dia na sua agenda</span></div>
+        <div class="minis"><span>Menos de <b>R$ 180</b> por dia na sua agenda</span></div>
         <div class="bonus">
           <p><b>Bônus ao fechar:</b></p>
           <span><svg><use href="#i-monitor"/></svg>Site personalizado</span>
@@ -652,16 +712,86 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
       <p class="lede" data-reveal style="--d:2">O endereço para onde o conteúdo leva: quem vê um vídeo e quer saber mais encontra a doutora, os procedimentos e o botão para marcar a avaliação.</p>
     </div>
     <div class="bn">
-      <div data-reveal>
+      <div class="mk" data-reveal aria-label="Prévia do site da Dra. Cynthia no computador e no celular">
         <div class="browser" aria-hidden="true">
           <div class="bar"><i></i><i></i><i></i><span>dracynthiacardoso.com.br</span></div>
-          <div class="site">
-            <nav><b>Dra. Cynthia Cardoso</b><span>Sobre · Procedimentos · Contato</span></nav>
-            <div><h4>Beleza com coerência.</h4><p>Planejamento facial individualizado, com experiência clínica.</p></div>
-            <span class="cta">Agendar avaliação →</span>
+          <div class="vp"><div class="scr" data-auto>
+          <div class="cs">
+            <header class="cs-nav"><span class="lg"><span class="mono ser">CC</span>Dra. Cynthia Cardoso</span><nav><span>Sobre</span><span>Planejamento facial</span><span>Avaliação</span></nav><span class="sm">Agendar</span></header>
+            <section class="cs-hero">
+              <div>
+                <p class="eb">Planejamento facial individualizado</p>
+                <h3 class="ser">Beleza com <em>coerência.</em></h3>
+                <p>O seu rosto pensado por inteiro, não um procedimento isolado. Resultado natural, com critério e com limite.</p>
+                <span class="wa"><i></i>Agendar avaliação pelo WhatsApp</span>
+                <span class="note">Atendimento com avaliação individual</span>
+              </div>
+              <div class="arch"><b>CC</b><small>Foto da Dra. Cynthia</small></div>
+            </section>
+            <div class="cs-pil"><div><b>Experiência clínica</b><span>Formação e prática que sustentam cada indicação.</span></div><div><b>Planejamento individual</b><span>O rosto pensado por inteiro.</span></div><div><b>Beleza com coerência</b><span>Natural, com critério e com limite.</span></div></div>
+            <section class="cs-about">
+              <div class="ph">Cynthia</div>
+              <div>
+                <p class="eb">Sobre a Dra.</p>
+                <h4 class="ser">Quem escolhe um procedimento no rosto escolhe primeiro em quem confiar.</h4>
+                <p>Antes de qualquer indicação, uma conversa: o que você quer, o que faz sentido para o seu rosto e o que não faz.</p>
+                <p>Cada plano é individual e respeita os seus traços.</p>
+              </div>
+            </section>
+            <section class="cs-steps">
+              <p class="eb">Como funciona</p>
+              <h4 class="ser">Do primeiro contato ao seu plano.</h4>
+              <ol>
+                <li><b>01</b><strong>Avaliação</strong><span>Uma conversa para entender o que você busca.</span></li>
+                <li><b>02</b><strong>Planejamento</strong><span>O plano do seu rosto, com indicação e limite.</span></li>
+                <li><b>03</b><strong>Acompanhamento</strong><span>Retornos para cuidar do resultado.</span></li>
+              </ol>
+            </section>
+            <section class="cs-cta"><p class="eb">Agende sua avaliação</p><h4 class="ser">Vamos conversar sobre o seu rosto?</h4><span class="wa"><i></i>Falar pelo WhatsApp</span></section>
+            <footer class="cs-foot"><span>Dra. Cynthia Cardoso · Planejamento facial</span><span>@dracynthiacardoso</span></footer>
+          </div>
+          </div><span class="cs-float">✆</span>
           </div>
         </div>
-        <div class="pages"><span>Início</span><span>Sobre a Dra.</span><span>Procedimentos</span><span>Avaliação pelo WhatsApp</span></div>
+        <div class="phone" aria-hidden="true">
+          <div class="vp"><div class="scr" data-auto>
+          <div class="cs">
+            <header class="cs-nav"><span class="lg"><span class="mono ser">CC</span>Dra. Cynthia Cardoso</span><nav><span>Sobre</span><span>Planejamento facial</span><span>Avaliação</span></nav><span class="sm">Agendar</span></header>
+            <section class="cs-hero">
+              <div>
+                <p class="eb">Planejamento facial individualizado</p>
+                <h3 class="ser">Beleza com <em>coerência.</em></h3>
+                <p>O seu rosto pensado por inteiro, não um procedimento isolado. Resultado natural, com critério e com limite.</p>
+                <span class="wa"><i></i>Agendar avaliação pelo WhatsApp</span>
+                <span class="note">Atendimento com avaliação individual</span>
+              </div>
+              <div class="arch"><b>CC</b><small>Foto da Dra. Cynthia</small></div>
+            </section>
+            <div class="cs-pil"><div><b>Experiência clínica</b><span>Formação e prática que sustentam cada indicação.</span></div><div><b>Planejamento individual</b><span>O rosto pensado por inteiro.</span></div><div><b>Beleza com coerência</b><span>Natural, com critério e com limite.</span></div></div>
+            <section class="cs-about">
+              <div class="ph">Cynthia</div>
+              <div>
+                <p class="eb">Sobre a Dra.</p>
+                <h4 class="ser">Quem escolhe um procedimento no rosto escolhe primeiro em quem confiar.</h4>
+                <p>Antes de qualquer indicação, uma conversa: o que você quer, o que faz sentido para o seu rosto e o que não faz.</p>
+                <p>Cada plano é individual e respeita os seus traços.</p>
+              </div>
+            </section>
+            <section class="cs-steps">
+              <p class="eb">Como funciona</p>
+              <h4 class="ser">Do primeiro contato ao seu plano.</h4>
+              <ol>
+                <li><b>01</b><strong>Avaliação</strong><span>Uma conversa para entender o que você busca.</span></li>
+                <li><b>02</b><strong>Planejamento</strong><span>O plano do seu rosto, com indicação e limite.</span></li>
+                <li><b>03</b><strong>Acompanhamento</strong><span>Retornos para cuidar do resultado.</span></li>
+              </ol>
+            </section>
+            <section class="cs-cta"><p class="eb">Agende sua avaliação</p><h4 class="ser">Vamos conversar sobre o seu rosto?</h4><span class="wa"><i></i>Falar pelo WhatsApp</span></section>
+            <footer class="cs-foot"><span>Dra. Cynthia Cardoso · Planejamento facial</span><span>@dracynthiacardoso</span></footer>
+          </div>
+          </div><span class="cs-float">✆</span>
+          </div>
+        </div>
       </div>
       <div class="anchor" data-reveal style="--d:1">
         <p class="k">Quanto isso custaria</p>
@@ -729,8 +859,31 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
   $("#grid16").innerHTML = g;
 
   /* ---------- WhatsApp ---------- */
-  var msg = wa("Olá, Gabriel! Vi a proposta da Dra. Cynthia Cardoso e quero começar (R$ 5.722,23/mês).");
+  var msg = wa("Olá, Gabriel! Vi a proposta da Dra. Cynthia Cardoso e quero começar (R$ 5.278,97/mês).");
   $("#approve").href = msg; $("#mbarBtn").href = msg;
+
+
+  /* ---------- mockup do site: rola sozinho, pausa no toque/hover ---------- */
+  $$("[data-auto]").forEach(function (vp, idx) {
+    var y = 0, dir = 1, wait = 60 + idx * 40, hold = false, seen = false;
+    vp.addEventListener("mouseenter", function () { hold = true; });
+    vp.addEventListener("mouseleave", function () { hold = false; });
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: .2 }).observe(vp);
+    if (reduce) return;
+    (function tick() {
+      if (seen && !hold) {
+        var max = vp.scrollHeight - vp.clientHeight;
+        if (wait > 0) wait--;
+        else {
+          y += dir * (dir > 0 ? .55 : 3);
+          if (y >= max) { y = max; dir = -1; wait = 90; }
+          if (y <= 0) { y = 0; dir = 1; wait = 90; }
+          vp.scrollTop = y;
+        }
+      }
+      requestAnimationFrame(tick);
+    })();
+  });
 
   /* ---------- scroll: topo, rodapé, barra do celular, parallax ---------- */
   var top = $("#top"), foot = $("#foot"), footN = $("#footN"), mbar = $("#mbar");
