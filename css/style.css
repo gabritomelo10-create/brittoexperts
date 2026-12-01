@@ -1643,3 +1643,10 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
   .portal.is-portal .pg-cap{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){.portal.is-portal .pg.is-front .pg-view img{transition:none;transform:none}.portal.is-portal .portal-floor::before,.portal.is-portal .portal-floor::after{animation:none}}
+
+/* Decolagem rápida: o foguete 3D ocupa o céu inteiro e passa rente à câmera */
+.launch{height:260vh}
+.rocket.is-3d{left:0;top:0;bottom:auto;width:100%;height:100%;transform:none!important;pointer-events:none}
+.rocket.is-3d .rk3d{filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.rocket.is-3d .flame{left:var(--fx,50%);top:var(--fy,90%);width:var(--fw,40px);height:calc(var(--th,0) * var(--fw,40px) * 3.4);translate:-50% -4%}
+@media (max-width:700px){.launch{height:230vh}}
