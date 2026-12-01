@@ -69,3 +69,7 @@ npx http-server -p 8080   # ou qualquer servidor estático
 ```
 
 Abra `http://localhost:8080`. Para publicar, basta subir a pasta em qualquer hospedagem estática (GitHub Pages, Netlify, Vercel).
+
+## Portal giratório (Marcas e Design & Motion)
+
+`js/portal.js` transforma cada `[data-portal]` num anel 3D de janelas de navegador. Gira sozinho, com o scroll, ao arrastar e pelas setas; a janela da frente rola a captura da página (`img/marcas/page-*.webp`, 720px de largura). Clique na da frente abre o link; nas outras, traz para a frente. Sem JS, vira a grade normal.
