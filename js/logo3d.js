@@ -21,6 +21,11 @@
     knn:      { t: "KNN", s: "Idiomas", f: "knn", bg: "#11130F", fg: "#F4F6F0" },
     rumo:     { t: "Rumo MKT", s: "", f: "plain", bg: "#1a1d18", fg: "#F4F6F0" },
     waymaker: { mask: "img/logos/waymaker.png", img: true, bg: "#5B7BA8", fg: "#ffffff" },
+    anmarclin:{ mask: "img/logos/anmar-clinica.png", img: true, bg: "#F4ECE0", fg: "#cdb990", dz: "0.4px" },
+    videra:   { mask: "img/logos/videra.png", img: true, bg: "#F6F3EE", fg: "#b7a9c9", ratio: 3.5, dz: "0.5px" },
+    allincons:{ mask: "img/logos/allin-consultoria.png", img: true, bg: "#FFF4EC", fg: "#f2b58d" },
+    allinedu: { mask: "img/logos/allin-educacao.png", img: true, bg: "#1F2A3A", fg: "#8c7440", ratio: 3.3 },
+    allinhub: { mask: "img/logos/allin-hub.png", img: true, bg: "#F1F4EF", fg: "#8fb59a" },
     tt:       { t: "TT", s: "Ateliê Sucré", f: "tt", bg: "#7A0E14", fg: "#E8C66A", dz: "0.9px" }
   };
   var N = 9;
