@@ -1,74 +1,64 @@
-/* PALCOS — slides passando no telão de LED atrás da silhueta do palestrante */
+/* PALCOS — mosaico de capas. Tocar numa capa (ou num slide) abre o telão de LED com a
+   silhueta do palestrante na frente e os slides daquela apresentação passando sozinhos. */
 (function () {
-  var screen = document.getElementById("led-screen");
-  if (!screen) return;
-  var DECKS = [
-    { name: "omena", n: 9, d: "Rodrigo Omena · palestra “Quem não vende desaparece”: roteiro, narrativa e slides para mostrar à advocacia que autoridade se constrói aparecendo." },
-    { name: "carol", n: 8, d: "Editora Waymaker · pitch do livro “Carol, já escovou os dentes?” para escolas e órgãos públicos, com realidade aumentada e inclusão neurodivergente." },
-    { name: "transito", n: 8, d: "Editora Waymaker · pitch do livro “Olha o Trânsito!”, a educação no trânsito em sala de aula, com parceria pública e execução direta." }
-  ];
-  var tabs = document.querySelectorAll(".pc-tabs [data-deck]");
-  var count = document.getElementById("st-count");
-  var desc = document.getElementById("pc-desc");
-  var stage = document.getElementById("telao");
-  var deck = 0, idx = 0, timer = null, imgs = [], visible = false;
+  var dlg = document.getElementById("telao-dlg"), screen = document.getElementById("led-screen");
+  if (!dlg || !screen) return;
+  function seq(name, n) { var a = []; for (var i = 1; i <= n; i++) a.push("img/slides/" + name + "-" + i + ".webp"); return a; }
+  var DECKS = {
+    omena: { t: "Rodrigo Omena", s: "Palestra “Quem não vende desaparece” · a nova advocacia", imgs: ["img/capas/omena.webp"].concat(seq("omena", 9).slice(1)) },
+    carol: { t: "Carol, já escovou os dentes?", s: "Pitch · Editora Waymaker, para escolas e órgãos públicos", imgs: seq("carol", 8) },
+    transito: { t: "Olha o Trânsito!", s: "Pitch · Editora Waymaker, educação no trânsito em sala de aula", imgs: seq("transito", 8) },
+    protecao: { t: "+Proteção", s: "Apresentação comercial", imgs: ["img/capas/protecao.webp"] },
+    mlplaw: { t: "MLP Law", s: "Apresentação comercial · Bello Pimentel Advogados", imgs: ["img/capas/mlplaw.webp"] }
+  };
+  var count = document.getElementById("st-count"), tEl = document.getElementById("td-t"), sEl = document.getElementById("td-s");
+  var prev = document.getElementById("st-prev"), next = document.getElementById("st-next");
+  var idx = 0, timer = null, imgs = [];
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function build() {
-    var D = DECKS[deck];
-    screen.innerHTML = "";
-    imgs = [];
-    for (var i = 1; i <= D.n; i++) {
-      var im = new Image();
-      im.alt = "Slide " + i + " de " + D.n;
-      im.decoding = "async";
-      im.src = "img/slides/" + D.name + "-" + i + ".webp";
-      if (i === 1) im.className = "on";
-      screen.appendChild(im);
-      imgs.push(im);
-    }
-    idx = 0;
-    desc.textContent = D.d;
+  function build(key) {
+    var D = DECKS[key] || DECKS.omena;
+    tEl.textContent = D.t; sEl.textContent = D.s;
+    screen.innerHTML = ""; imgs = [];
+    D.imgs.forEach(function (src, i) {
+      var im = new Image(); im.alt = "Slide " + (i + 1) + " de " + D.imgs.length; im.decoding = "async"; im.src = src;
+      screen.appendChild(im); imgs.push(im);
+    });
+    var many = imgs.length > 1;
+    prev.hidden = next.hidden = !many; count.textContent = many ? "" : "Capa";
     show(0);
   }
   function show(i) {
-    var n = imgs.length;
-    idx = (i + n) % n;
+    var n = imgs.length; idx = (i + n) % n;
     imgs.forEach(function (im, k) { im.className = k === idx ? "on" : ""; });
-    count.textContent = (idx + 1) + " / " + n;
+    if (n > 1) count.textContent = (idx + 1) + " / " + n;
   }
-  function play() {
-    stop();
-    if (reduce || !visible) return;
-    timer = setInterval(function () { show(idx + 1); }, 3400);
-  }
+  function play() { stop(); if (!reduce && imgs.length > 1) timer = setInterval(function () { show(idx + 1); }, 3200); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
-
-  Array.prototype.forEach.call(tabs, function (b) {
-    b.addEventListener("click", function () {
-      deck = +b.getAttribute("data-deck");
-      Array.prototype.forEach.call(tabs, function (t) { t.setAttribute("aria-selected", t === b ? "true" : "false"); });
-      build(); play();
-    });
-  });
-  document.getElementById("st-prev").addEventListener("click", function () { show(idx - 1); play(); });
-  document.getElementById("st-next").addEventListener("click", function () { show(idx + 1); play(); });
-  screen.addEventListener("click", function () { show(idx + 1); play(); });
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) {
-      visible = es[0].isIntersecting;
-      visible ? play() : stop();
-    }, { threshold: 0.25 }).observe(stage);
-  } else { visible = true; }
-  build(); play();
-
-  /* Marcas: no toque (sem hover) a página rola sozinha quando o card aparece */
-  var pgs = document.querySelectorAll(".pg");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.classList.toggle("in", e.isIntersecting); });
-    }, { threshold: 0.55 });
-    Array.prototype.forEach.call(pgs, function (p) { io.observe(p); });
+  function open(key) {
+    build(key);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    document.documentElement.classList.add("dlg-open");
+    play();
   }
+  function close() { stop(); if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  dlg.addEventListener("close", function () { stop(); document.documentElement.classList.remove("dlg-open"); });
+
+  document.querySelectorAll(".mz-t[data-deck]").forEach(function (b) {
+    b.addEventListener("click", function () { open(b.getAttribute("data-deck")); });
+  });
+  document.getElementById("td-x").addEventListener("click", close);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+  prev.addEventListener("click", function () { show(idx - 1); play(); });
+  next.addEventListener("click", function () { show(idx + 1); play(); });
+  screen.addEventListener("click", function () { show(idx + 1); play(); });
+  dlg.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { show(idx + 1); play(); }
+    if (e.key === "ArrowLeft") { show(idx - 1); play(); }
+  });
+  /* o mosaico pausa quando o mouse está em cima, para dar tempo de escolher */
+  document.querySelectorAll(".mz-row").forEach(function (r) {
+    r.addEventListener("pointerenter", function () { r.classList.add("hold"); });
+    r.addEventListener("pointerleave", function () { r.classList.remove("hold"); });
+  });
 })();

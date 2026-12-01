@@ -355,21 +355,29 @@
   }
   /* scroll ↔ estado */
   function stateTop(s) { var h = sec.offsetHeight - innerHeight; return sec.offsetTop + (s + 0.5) / N * h; }
+  /* navegação por setas, pontos e teclado: cada clique anda um passo na hora (sem esperar a
+     rolagem suave alcançar), então vários cliques seguidos avançam vários braços */
+  var pending = null, pendT = 0;
+  function cur() { return pending !== null && performance.now() - pendT < 1200 ? pending : state; }
   function go(s) {
-    if (s >= N) { window.scrollTo({ top: sec.offsetTop + sec.offsetHeight, behavior: reduce ? "auto" : "smooth" }); return; }
-    window.scrollTo({ top: stateTop(clamp(s, 0, N - 1)), behavior: reduce ? "auto" : "smooth" });
+    if (s >= N) { pending = null; window.scrollTo({ top: sec.offsetTop + sec.offsetHeight, behavior: reduce ? "auto" : "smooth" }); return; }
+    s = clamp(s, 0, N - 1);
+    pending = s; pendT = performance.now();
+    setState(s);
+    var near = Math.abs(stateTop(s) - scrollY) < innerHeight * 2.5;
+    window.scrollTo({ top: stateTop(s), behavior: reduce || !near ? "auto" : "smooth" });
   }
   cards.forEach(function (el, i) { el.addEventListener("click", function () { go(2 + i); }); });
   dots.forEach(function (d, i) { d.addEventListener("click", function () { go(2 + i); }); });
-  nav.querySelector(".an-prev").addEventListener("click", function () { go(state - 1); });
-  nav.querySelector(".an-next").addEventListener("click", function () { go(state + 1); });
+  nav.querySelector(".an-prev").addEventListener("click", function () { go(cur() - 1); });
+  nav.querySelector(".an-next").addEventListener("click", function () { go(cur() + 1); });
   bar.querySelector(".fb-back").addEventListener("click", function () { go(1); });
   document.addEventListener("keydown", function (e) {
     if (!gal.hidden) { if (e.key === "Escape") closeGal(); return; }
     if (e.target.closest("input, textarea, select, [contenteditable]") || e.altKey || e.ctrlKey || e.metaKey) return;
     var r = sec.getBoundingClientRect(); if (r.bottom < innerHeight * 0.5 || r.top > 0) return;
-    if (e.key === "ArrowRight") { e.preventDefault(); go(state + 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(state - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(cur() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(cur() - 1); }
   });
   // cards 3D: inclinação
   if (fine && !reduce) cards.forEach(function (c) {
@@ -495,7 +503,9 @@
     var inIntro = r.top <= 1 && r.bottom > innerHeight * 0.6;
     nav.classList.toggle("on", inIntro && state >= 1 && gal.hidden);
     if (!visible) return;
-    setState(Math.floor(p * N));
+    var ps = Math.floor(p * N);
+    if (pending !== null) { if (ps === pending || performance.now() - pendT > 1200) pending = null; else ps = pending; }
+    setState(ps);
     var t = (now - t0) / 1000;
     if (!reduce && ready === 2 && now - last > 2800 && state === 0) {
       tx = FW * (0.5 + 0.12 * Math.sin(t * 1.3)); ty = FH * (0.26 + 0.07 * Math.sin(t * 2.3 + 1));
