@@ -11,7 +11,7 @@
     artesa:   { mask: "img/logos/artesa.png", img: true, bg: "#F6EFE6", fg: "#e9d6c8", dz: "0.35px" },
     yroyak:   { mask: "img/logos/yroyak.png", img: true, bg: "#1E4FB4", fg: "#b9c4dc", ratio: 3.3 },
     pagotto:  { t: "Angelo Pagotto", s: "Dr. · Avaliação 360°", f: "pag", bg: "#0B6B66", fg: "#F3E6CC" },
-    jampro:   { t: "JAN PRO", s: "Vanderlei Perdigão", f: "jam", bg: "#0D2A4A", fg: "#F4F6F0" },
+    jampro:   { t: "JAN PRO", s: "Wanderleia Perdigão", f: "jam", bg: "#0D2A4A", fg: "#F4F6F0" },
     medprev:  { mask: "img/logos/medprev.png", bg: "#0B6A43", fg: "#FFFFFF" },
     vx:       { mask: "img/logos/vx.png", img: true, bg: "#0E0E0E", fg: "#8a8a8a" },
     marykay:  { mask: "img/logos/marykay.svg", bg: "#F6D9E1", fg: "#1A1A1A", dz: "0.6px" },

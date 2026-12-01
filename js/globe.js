@@ -14,12 +14,15 @@
     { n: "Portugal", lon: -9.1, lat: 38.7, k: 4 }
   ];
   var items = Array.prototype.slice.call(document.querySelectorAll("#globo-list [data-c]"));
-  var W = 0, H = 0, r = 0, dpr = 1;
+  var W = 0, H = 0, r = 0, dpr = 1, GX = 0, GY = 0, GY0 = 0, OP = 1;
   function size() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    r = W < 700 ? Math.min(W, H) * 0.42 : Math.min(W * 0.2, H * 0.38);
+    var mob = W < 700;
+    /* globo grande, só do meio para cima: o centro fica na borda de baixo */
+    r = mob ? W * 0.72 : Math.min(W * 0.34, H * 0.56);
+    GX = W / 2; GY0 = H + r * (mob ? 0.12 : 0.06); GY = GY0;
   }
   size(); window.addEventListener("resize", size);
 
@@ -34,29 +37,57 @@
     pinsEl.appendChild(el);
     return { el: el, i: i, x: 0, y: 0, ph: Math.random() * 6.28, jx: (Math.random() - 0.5), jy: (Math.random() - 0.5) };
   });
-  /* vagas: colunas dos dois lados do globo (no celular a grade fica embaixo, só com CSS) */
+  /* vagas: arcos concêntricos por cima e ao redor do globo (no celular, grade por cima) */
   function slots() {
-    if (W < 700) return;
-    var n = pins.length, side = Math.ceil(n / 2), cols = side > 12 ? 3 : 2, rows = Math.ceil(side / cols);
-    var gw = (W - r * 2.3) / 2, cw = gw / cols, rh = H / rows;
-    pins.forEach(function (pn, k) {
-      var right = k % 2, j = Math.floor(k / 2), row = j % rows, col = Math.floor(j / rows);
-      var x = right ? W - gw + (col + 0.5) * cw : (cols - col - 0.5) * cw;
-      pn.x = x + pn.jx * cw * 0.18 + (row % 2 ? cw * 0.12 : -cw * 0.12) * (right ? -1 : 1); pn.y = (row + 0.5) * rh + pn.jy * rh * 0.1;
+    var n = pins.length, list = [], mob = W < 700;
+    if (mob) {
+      var cols = n > 28 ? 5 : 4, cw = (W - 12) / cols, top = H * 0.2, rh = Math.min(86, (H * 0.64) / Math.ceil(n / cols));
+      pins.forEach(function (pn, k) { var row = Math.floor(k / cols), inRow = Math.min(cols, n - row * cols), col = k % cols; pn.x = W / 2 + (col - (inRow - 1) / 2) * cw; pn.y = top + row * rh; });
+      return;
+    }
+    var yMin = H * 0.3, yMax = H - 64, xMin = 70, xMax = W - 70;
+    /* afrouxa ou aperta os arcos até caber todo mundo */
+    [[126, 115], [118, 108], [110, 100], [104, 94], [98, 88]].some(function (cfg) {
+      var gap = cfg[0], step = cfg[1];
+      list = [];
+      for (var ai = 0; ai < 9; ai++) {
+        var R = r + 80 + ai * step, ok = [];
+        for (var a = -88; a <= 88; a += 0.5) {
+          var x = GX + Math.sin(a * Math.PI / 180) * R, y = GY0 - Math.cos(a * Math.PI / 180) * R;
+          if (x > xMin && x < xMax && y > yMin && y < yMax && !(x > W - 170 && y > H - 150)) ok.push(a);
+        }
+        if (!ok.length) continue;
+        /* faixas contínuas (pode haver duas, uma de cada lado) */
+        var runs = [], cur = [ok[0], ok[0]];
+        for (var i = 1; i < ok.length; i++) { if (ok[i] - ok[i - 1] > 0.6) { runs.push(cur); cur = [ok[i], ok[i]]; } else cur[1] = ok[i]; }
+        runs.push(cur);
+        runs.forEach(function (rn) {
+          var len = (rn[1] - rn[0]) * Math.PI / 180 * R, k = Math.max(1, Math.floor(len / gap) + 1);
+          for (var j = 0; j < k; j++) {
+            var aa = k === 1 ? (rn[0] + rn[1]) / 2 : rn[0] + (rn[1] - rn[0]) * j / (k - 1);
+            list.push({ ai: ai, a: aa, x: GX + Math.sin(aa * Math.PI / 180) * R, y: GY0 - Math.cos(aa * Math.PI / 180) * R });
+          }
+        });
+      }
+      return list.length >= n;
     });
+    /* preenche dos arcos de dentro para fora, alternando os lados a partir do centro */
+    list.sort(function (p, q) { return p.ai - q.ai || Math.abs(p.a) - Math.abs(q.a); });
+    var use = list.slice(0, n).sort(function (p, q) { return p.ai - q.ai || p.a - q.a; });
+    pins.forEach(function (pn, k) { var sl = use[k] || { x: GX, y: yMin }; pn.x = sl.x; pn.y = sl.y; });
   }
   window.addEventListener("resize", slots); slots();
 
   // rotação: lon0 (centro) e lat0 (inclinação)
-  var rot = { lon: -40, lat: 12 }, goal = null, focus = 0, last = 0, drag = false, px = 0, py = 0;
+  var rot = { lon: -40, lat: -35 }, goal = null, focus = 0, last = 0, drag = false, px = 0, py = 0;
   function project(lon, lat) {
     var l = (lon - rot.lon) * D2R, p = lat * D2R, p0 = rot.lat * D2R;
     var cosc = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l);
-    return { x: W / 2 + r * Math.cos(p) * Math.sin(l), y: H / 2 - r * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l)), z: cosc };
+    return { x: GX + r * Math.cos(p) * Math.sin(l), y: GY - r * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l)), z: cosc };
   }
   function go(i) {
     focus = (i + C.length) % C.length; last = performance.now();
-    goal = { lon: C[focus].lon, lat: Math.max(-25, Math.min(35, C[focus].lat * 0.6)) };
+    goal = { lon: C[focus].lon, lat: Math.max(-55, Math.min(5, C[focus].lat - 38)) };
     items.forEach(function (it, j) { it.classList.toggle("on", j === focus); });
   }
   items.forEach(function (it, j) {
@@ -83,7 +114,7 @@
       var x = A * v1[0] + B * v2[0], y = A * v1[1] + B * v2[1], z = A * v1[2] + B * v2[2];
       var lift = 1 + Math.sin(f * Math.PI) * om * 0.18;
       var pr = project(Math.atan2(y, x) * R2D, Math.atan2(z, Math.sqrt(x * x + y * y)) * R2D);
-      pts.push({ x: W / 2 + (pr.x - W / 2) * lift, y: H / 2 + (pr.y - H / 2) * lift, z: pr.z });
+      pts.push({ x: GX + (pr.x - GX) * lift, y: GY + (pr.y - GY) * lift, z: pr.z });
     }
     return pts;
   }
@@ -94,6 +125,9 @@
     requestAnimationFrame(frame);
     if (!visible || !W) return;
     var t = (now - t0) / 1000;
+    OP = typeof window.__orbitP === "number" ? window.__orbitP : 1;
+    var rise = 1 - Math.pow(1 - Math.min(1, OP * 1.4), 3);
+    GY = GY0 + (1 - rise) * r * 1.25;
     if (goal) {
       var dl = ((goal.lon - rot.lon + 540) % 360) - 180;
       rot.lon += dl * 0.06; rot.lat += (goal.lat - rot.lat) * 0.06;
@@ -104,13 +138,13 @@
     }
     ctx.clearRect(0, 0, W, H);
     // atmosfera e esfera
-    var halo = ctx.createRadialGradient(W / 2, H / 2, r * 0.96, W / 2, H / 2, r * 1.14);
+    var halo = ctx.createRadialGradient(GX, GY, r * 0.96, GX, GY, r * 1.14);
     halo.addColorStop(0, "rgba(215,228,75,.18)"); halo.addColorStop(1, "rgba(215,228,75,0)");
-    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(W / 2, H / 2, r * 1.14, 0, 6.283); ctx.fill();
-    var g = ctx.createRadialGradient(W / 2 - r * 0.3, H / 2 - r * 0.35, r * 0.1, W / 2, H / 2, r);
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(GX, GY, r * 1.14, 0, 6.283); ctx.fill();
+    var g = ctx.createRadialGradient(GX - r * 0.3, GY - r * 0.35, r * 0.1, GX, GY, r);
     g.addColorStop(0, "#26392B"); g.addColorStop(1, "#0e110d");
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, H / 2, r, 0, 6.283); ctx.fill();
-    ctx.strokeStyle = "rgba(215,228,75,.25)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(W / 2, H / 2, r, 0, 6.283); ctx.stroke();
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(GX, GY, r, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(215,228,75,.25)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(GX, GY, r, 0, 6.283); ctx.stroke();
     // pontos
     var ds = Math.max(1.1, r / 170);
     for (var i = 0; i < D.length; i += 3) {
@@ -123,7 +157,7 @@
     }
     // arcos de Manaus
     var grow = Math.min(1, (t % 6) / 2.2);
-    ctx.save(); ctx.beginPath(); ctx.arc(W / 2, H / 2, r * 1.1, 0, 6.283); ctx.clip();
+    ctx.save(); ctx.beginPath(); ctx.arc(GX, GY, r * 1.1, 0, 6.283); ctx.clip();
     C.slice(1).forEach(function (c, j) {
       var pts = arc(C[0], c, reduce ? 1 : Math.min(1, grow + j * 0.0));
       ctx.lineWidth = 1.6; ctx.strokeStyle = c.k === C[focus].k ? "rgba(228,238,122,.95)" : "rgba(215,228,75,.4)";
@@ -134,12 +168,15 @@
     });
     ctx.restore();
     // experts flutuando
-    if (W >= 700) pins.forEach(function (pn) {
-      var fy = reduce ? 0 : Math.sin(t * 0.9 + pn.ph) * 6, fx = reduce ? 0 : Math.cos(t * 0.7 + pn.ph) * 3;
-      pn.el.style.transform = "translate(" + (pn.x + fx).toFixed(1) + "px," + (pn.y + fy).toFixed(1) + "px) translate(-50%,-50%)";
+    pins.forEach(function (pn, k) {
+      var a = Math.max(0, Math.min(1, (OP - 0.35 - k * 0.012) * 4));
+      var fy = reduce ? 0 : Math.sin(t * 0.9 + pn.ph) * 5, fx = reduce ? 0 : Math.cos(t * 0.7 + pn.ph) * 3;
+      pn.el.style.transform = "translate(" + (pn.x + fx).toFixed(1) + "px," + (pn.y + fy + (1 - a) * 40).toFixed(1) + "px) translate(-50%,-50%) scale(" + (0.7 + 0.3 * a).toFixed(3) + ")";
+      pn.el.style.opacity = a.toFixed(3);
+      pn.el.style.pointerEvents = a > 0.5 ? "auto" : "none";
     });
     // marcadores e nomes
-    ctx.font = "600 " + Math.max(11, r / 16) + "px Manrope, sans-serif";
+    ctx.font = "600 " + Math.min(16, Math.max(11, r / 22)) + "px Manrope, sans-serif";
     C.forEach(function (c, j) {
       var p = project(c.lon, c.lat);
       if (p.z <= 0.05) return;

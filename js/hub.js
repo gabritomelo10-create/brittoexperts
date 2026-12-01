@@ -65,10 +65,10 @@
       { t: "Jacqueline Guedes", k: "ENPOWER · Clube das CEOs", img: "img/palestrantes/jacqueline-guedes.jpg", speaker: true, talk: "", about: "Founder da ENPOWER Palestras de Sucesso e do Clube das CEOs.", onde: "", video: "" },
       { t: "Alberto Martin", k: "Linguagem de Influência", img: "img/palestrantes/alberto-martin.jpg", speaker: true, talk: "", about: "Especialista em linguagem de influência e liderança.", onde: "", video: "" },
       { t: "Blenda Abrahão", k: "Expert BRITTO*", img: "img/palestrantes/blenda-abrahao.jpg", speaker: true, talk: "", about: "Parceira estratégica da BRITTO*.", onde: "", video: "" },
-      { t: "+100 experts", k: "Brasil · Japão · EUA · Portugal", cta: true, d: "Mais de 100 especialistas em 4 países (Brasil, Japão, Estados Unidos e Portugal) já subiram ao palco com a BRITTO*: conteúdo, narrativa, visual e ensaio até o dia da palestra.", wa: "Olá! Quero levar a minha palestra ao palco com a BRITTO*." }
+      { t: "+100 turbinados", k: "Brasil · Japão · EUA · Portugal", cta: true, d: "Mais de 100 especialistas em 4 países (Brasil, Japão, Estados Unidos e Portugal) já subiram ao palco com a BRITTO*: conteúdo, narrativa, visual e ensaio até o dia da palestra.", wa: "Olá! Quero levar a minha palestra ao palco com a BRITTO*." }
     ],
     pitches: [
-      { t: "JAN PRO", k: "Vanderlei Perdigão", brand: "jampro", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "JAN PRO", k: "Wanderleia Perdigão", brand: "jampro", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
       { t: "Critério Energia Solar", k: "Apresentação comercial", brand: "criteria", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
       { t: "Medprev", k: "Pitch · franquia Manaus", brand: "medprev", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
       { t: "VX Consultoria", k: "Fábio Castello", brand: "vx", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
@@ -86,8 +86,6 @@
       { t: "TT Ateliê Sucré", k: "Noël Sucré · identidade de Natal", img: "img/design/tt-noel.webp", d: "A linha de Natal Noël Sucré: logotipo em ouro, perfil, catálogo e peças em movimento.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "Barbearia Mr. Feitoza", k: "Imersão G.A.P. Barbeiros", img: "img/design/feitoza-gap.webp", d: "Key visual, stories e lançamento da Imersão G.A.P. Barbeiros.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "Editora Waymaker", k: "Livro “Carol, já escovou os dentes?”", img: "img/design/waymaker-carol.webp", d: "Livro infantil com ilustração, diagramação, realidade aumentada e o pitch para escolas e órgãos públicos.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
-      { t: "Supermercados Yroyak", k: "Black Friday · stories animados", img: "img/design/yroyak-bf.webp", d: "Campanha de Black Friday com feed, stories e ofertas animadas.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
-      { t: "Artesã", k: "Artesã Day · campanha", img: "img/design/artesa-day.webp", d: "Artesã Day: selo 3D, ofertas e peças para feed e stories.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "Chef João Batista", k: "Design e motion", ini: "JB", d: "Identidade em movimento, peças e animações para a marca do Chef João Batista.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "A sua marca", k: "Em movimento", cta: true, d: "Campanhas, peças e animações de alto nível para a sua marca parar o scroll.", wa: "Olá! Quero design e motion de alto nível com a BRITTO*." }
     ]
@@ -302,7 +300,7 @@
       } else setTimeout(function () { if (state < 2) { satsEl.innerHTML = ""; sats = []; } }, 320);
       var dest = { palestras: "decolagem" }[arm];
       more.setAttribute("href", "#" + (dest || "inicio"));
-      more.textContent = dest ? (arm === "palestras" ? "Ver os +100 experts ↓" : "Ver tudo deste braço ↓") : "";
+      more.textContent = dest ? (arm === "palestras" ? "Ver os +100 turbinados ↓" : "Ver tudo deste braço ↓") : "";
     }
     layout();
     dots.forEach(function (d, i) { d.classList.toggle("on", i === s - 2); if (i === s - 2) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
