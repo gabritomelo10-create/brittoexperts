@@ -54,6 +54,9 @@ window.BRITTO = {
     { nome: "Igor Mikki", papel: "CEO Miki's Daiippo", foto: "igor-mikki.jpg" },
     { nome: "Adriana Verão", papel: "Arquiteta · Fast Frame Manaus · K Verão", foto: "adriana-verao.jpg" },
     { nome: "Encontro da Fé Reformada", papel: "EFR Jovem · IPCN", foto: "efr-jovem.jpg" },
+    { nome: "Workshop Trilateral", papel: "UEA · Universidade do Estado do Amazonas", foto: "uea-logo.jpg" },
+    { nome: "Patricia", papel: "Prarquivar · Organização de Arquivos", foto: "prarquivar-logo.jpg" },
+    { nome: "EmPower Palestras de Sucesso", papel: "Formação de palestrantes", foto: "empower-logo.jpg" },
     { nome: "Angel Davis", papel: "Barbeiro · Método PDV, Performance de Verdade", foto: "angel.jpg" },
   ],
 
