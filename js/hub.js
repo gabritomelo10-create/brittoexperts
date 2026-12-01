@@ -69,7 +69,6 @@
       { t: "Rodrigo Omena", k: "Advogado · tráfego para advogados", img: "img/palestrantes/rodrigo-omena.jpg", speaker: true, talk: "O advogado que não vende está desaparecido", about: "Advogado e especialista em redes sociais e tráfego para advogados.", story: "A palestra inteira contada como um caso policial: o desaparecimento é anunciado como uma ocorrência, a plateia investiga as pistas e o caso é resolvido com o método de captação.", onde: "", video: "" },
       { t: "Jacqueline Guedes", k: "ENPOWER · Clube das CEOs", img: "img/palestrantes/jacqueline-guedes.jpg", speaker: true, talk: "", about: "Founder da ENPOWER Palestras de Sucesso e do Clube das CEOs.", onde: "", video: "" },
       { t: "Alberto Martin", k: "Linguagem de Influência", img: "img/palestrantes/alberto-martin.jpg", speaker: true, talk: "", about: "Especialista em linguagem de influência e liderança.", onde: "", video: "" },
-      { t: "Blenda Abrahão", k: "Expert BRITTO*", img: "img/palestrantes/blenda-abrahao.jpg", speaker: true, talk: "", about: "Parceira estratégica da BRITTO*.", onde: "", video: "" },
       { t: "+50 turbinados", k: "Brasil · Japão · EUA · Portugal", cta: true, d: "Mais de 50 especialistas em 4 países (Brasil, Japão, Estados Unidos e Portugal) já subiram ao palco com a BRITTO*: conteúdo, narrativa, material educacional e visual até o dia da palestra.", wa: "Olá! Quero levar a minha palestra ao palco com a BRITTO*." }
     ],
     pitches: [
