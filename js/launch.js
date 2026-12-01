@@ -18,7 +18,7 @@
 
   /* tripulação */
   var spk = (window.BRITTO && window.BRITTO.palestrantes) || [];
-  var crew = spk.map(function (p, i) {
+  var crew = !crewEl ? [] : spk.map(function (p, i) {
     var el = document.createElement("div");
     el.className = "astro" + (p.foto ? "" : " no-photo");
     var ini = p.nome.split(" ").slice(0, 2).map(function (w) { return w[0]; }).join("");

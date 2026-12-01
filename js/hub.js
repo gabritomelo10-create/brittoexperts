@@ -17,7 +17,7 @@
   var bar = document.getElementById("focus-bar"), more = bar.querySelector(".fb-more");
   var svg = document.getElementById("intro-lines"), NS = "http://www.w3.org/2000/svg";
   var nav = document.getElementById("armnav"), dots = Array.prototype.slice.call(nav.querySelectorAll(".an-dots button"));
-  var ARMS = ["branding", "marketing", "sites", "palestras", "pitches"], N = 7;
+  var ARMS = ["branding", "marketing", "sites", "palestras", "pitches", "design"], N = 8;
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var WA = "5592991218255";
@@ -81,6 +81,16 @@
       { t: "Rumo MKT", k: "Apresentação comercial", brand: "rumo", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
       { t: "Editora Waymaker", k: "Pitch", brand: "waymaker", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
       { t: "A sua apresentação", k: "Próximo pitch", cta: true, d: "Pitches, apresentações comerciais e convenções que convencem em poucos minutos.", wa: "Olá! Quero uma apresentação de venda ou pitch com a BRITTO*." }
+    ],
+    design: [
+      { t: "Denizard Rivail", k: "Campanha de matrículas · outdoors", img: "img/design/denizard.webp", d: "Campanha de matrículas 2027 com conceito “Pense grande. Seja Denizard.”: outdoors, social e peças animadas.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "TT Ateliê Sucré", k: "Noël Sucré · identidade de Natal", img: "img/design/tt-noel.webp", d: "A linha de Natal Noël Sucré: logotipo em ouro, perfil, catálogo e peças em movimento.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "Barbearia Mr. Feitoza", k: "Imersão G.A.P. Barbeiros", img: "img/design/feitoza-gap.webp", d: "Key visual, stories e lançamento da Imersão G.A.P. Barbeiros.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "Editora Waymaker", k: "Livro “Carol, já escovou os dentes?”", img: "img/design/waymaker-carol.webp", d: "Livro infantil com ilustração, diagramação, realidade aumentada e o pitch para escolas e órgãos públicos.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "Supermercados Yroyak", k: "Black Friday · stories animados", img: "img/design/yroyak-bf.webp", d: "Campanha de Black Friday com feed, stories e ofertas animadas.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "Artesã", k: "Artesã Day · campanha", img: "img/design/artesa-day.webp", d: "Artesã Day: selo 3D, ofertas e peças para feed e stories.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "Chef João Batista", k: "Design e motion", ini: "JB", d: "Identidade em movimento, peças e animações para a marca do Chef João Batista.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "A sua marca", k: "Em movimento", cta: true, d: "Campanhas, peças e animações de alto nível para a sua marca parar o scroll.", wa: "Olá! Quero design e motion de alto nível com a BRITTO*." }
     ]
   };
   var SITE_D = {
@@ -209,7 +219,7 @@
         var left = i % 2 === 0, row = Math.floor(i / 2), x, y;
         if (mob) { x = left ? g : W - g - c.w; y = H * 0.1 + row * (c.h + 10); }
         else {
-          var ys = left ? [0.12, 0.41, 0.70] : [0.24, 0.56];
+          var ys = left ? [0.12, 0.41, 0.70] : [0.18, 0.47, 0.76];
           x = left ? g + (row === 1 ? 24 : 0) : W - g - c.w - (row === 1 ? 24 : 0); y = H * ys[row] - (row === 2 ? c.h * 0.15 : 0);
         }
         place(el, x, y, 1, 1); return;
