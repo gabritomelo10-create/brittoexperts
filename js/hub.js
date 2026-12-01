@@ -61,7 +61,10 @@
       { t: "Rafael Amorim", k: "CSO Pará Cabos · Host Wow Cast", ini: "RA", speaker: true, talk: "", about: "CSO da Pará Cabos e host do Wow Cast.", onde: "", video: "" },
       { t: "Luiz Eduardo Leal", k: "Co-founder RUMO MKT", ini: "LE", speaker: true, talk: "IA gera vendas e eu posso provar", about: "Co-founder da RUMO MKT, estratégias em marketing digital.", onde: "", video: "" },
       { t: "Rodrigo Omena", k: "Advogado · tráfego para advogados", ini: "RO", speaker: true, talk: "O advogado que não vende está desaparecido", about: "Advogado e especialista em redes sociais e tráfego para advogados.", story: "A palestra inteira contada como um caso policial: o desaparecimento é anunciado como uma ocorrência, a plateia investiga as pistas e o caso é resolvido com o método de captação.", onde: "", video: "" },
-      { t: "+100 experts", k: "E o próximo pode ser você", cta: true, d: "Mais de 100 especialistas já subiram ao palco com a BRITTO*: conteúdo, narrativa, visual e ensaio até o dia da palestra.", wa: "Olá! Quero levar a minha palestra ao palco com a BRITTO*." }
+      { t: "Javier Hernandez", k: "Barbeiro · G.A.P. Barbeiros", img: "img/palestrantes/javier-hernandez.jpg", speaker: true, talk: "Imersão G.A.P. Barbeiros", about: "Barbeiro e mentor, ao lado de Ricardo Feitoza e Angel Davis na Imersão G.A.P. Barbeiros.", onde: "", video: "" },
+      { t: "Jacqueline Guedes", k: "ENPOWER · Clube das CEOs", ini: "JG", speaker: true, talk: "", about: "Founder da ENPOWER Palestras de Sucesso e do Clube das CEOs.", onde: "", video: "" },
+      { t: "Juan Campos", k: "Franqueado Medprev Manaus", ini: "JC", speaker: true, talk: "Pitch Medprev Manaus", about: "Franqueado Medprev em Manaus.", onde: "", video: "" },
+      { t: "+100 experts", k: "Brasil · Japão · EUA · Portugal", cta: true, d: "Mais de 100 especialistas em 4 países (Brasil, Japão, Estados Unidos e Portugal) já subiram ao palco com a BRITTO*: conteúdo, narrativa, visual e ensaio até o dia da palestra.", wa: "Olá! Quero levar a minha palestra ao palco com a BRITTO*." }
     ],
     pitches: [
       { t: "Jam Pro", k: "Vanderlei Perdigão", brand: "jampro", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
@@ -280,8 +283,9 @@
           requestAnimationFrame(function () { sats.forEach(function (el) { el.classList.add("in"); }); });
         }, old.length ? 320 : 0);
       } else setTimeout(function () { if (state < 2) { satsEl.innerHTML = ""; sats = []; } }, 320);
-      more.setAttribute("href", "#" + ({ pitches: "pitches", palestras: "palestras" }[arm] || arm || "branding"));
-      more.textContent = arm ? "Ver tudo deste braço ↓" : "";
+      var dest = { pitches: "pitches", palestras: "decolagem" }[arm];
+      more.setAttribute("href", "#" + (dest || "inicio"));
+      more.textContent = dest ? (arm === "palestras" ? "Ver os +100 experts ↓" : "Ver tudo deste braço ↓") : "";
     }
     layout();
     dots.forEach(function (d, i) { d.classList.toggle("on", i === s - 2); if (i === s - 2) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });

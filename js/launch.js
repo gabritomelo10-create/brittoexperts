@@ -40,7 +40,7 @@
   }
   /* posições finais da tripulação: constelação em grade com leve desordem */
   function layoutCrew() {
-    var n = crew.length, mob = W <= 700, cols = mob ? 3 : Math.min(7, Math.ceil(n / 2)), rows = Math.ceil(n / cols);
+    var n = crew.length, mob = W <= 700, cols = mob ? 3 : Math.min(8, Math.ceil(n / 2)), rows = Math.ceil(n / cols);
     var top = H * (mob ? 0.34 : 0.42), bottom = H * (mob ? 0.95 : 0.86), cw = W / (cols + (mob ? 0.2 : 1));
     crew.forEach(function (c, k) {
       var row = Math.floor(k / cols), inRow = Math.min(cols, n - row * cols), col = k % cols;
@@ -68,7 +68,7 @@
     kEl.style.opacity = (map(p, 0, 0.03) * (1 - map(p, 0.17, 0.22))).toFixed(3);
 
     // subida: aceleração
-    var lift = map(p, 0.2, 0.58), ry = Math.pow(lift, 2.2) * (H + 420);
+    var lift = map(p, 0.2, 0.58), ry = Math.pow(lift, 2.2) * (H + rocket.offsetHeight + 260);
     var vel = Math.max(0, ry - prevRy); prevRy = ry;
     var thrust = clamp(map(p, 0.08, 0.2) + lift, 0, 1.4);
     var shake = (map(p, 0.12, 0.22) * (1 - map(p, 0.28, 0.42))) * (reduce ? 0 : 3);

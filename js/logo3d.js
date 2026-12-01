@@ -12,9 +12,9 @@
     yroayk:   { t: "YROAYK", s: "Supermercados", f: "yro", bg: "#11130F", fg: "#D7E44B" },
     pagotto:  { t: "Angelo Pagotto", s: "Dr. · Avaliação 360°", f: "pag", bg: "#0B6B66", fg: "#F3E6CC" },
     jampro:   { t: "JAM PRO", s: "Vanderlei Perdigão", f: "jam", bg: "#11130F", fg: "#F4F6F0" },
-    medprev:  { t: "medprev", s: "Consultas e exames", f: "med", bg: "#F4F6F0", fg: "#0E4C92" },
+    medprev:  { mask: "img/logos/medprev.png", bg: "#0B6A43", fg: "#FFFFFF" },
     vestis:   { t: "VESTIS", s: "Consultoria", f: "ves", bg: "#1B1B1B", fg: "#D9C7A3" },
-    marykay:  { t: "Mary Kay", s: "", f: "mk", bg: "#F6D9E1", fg: "#1A1A1A", dz: "0.5px" },
+    marykay:  { mask: "img/logos/marykay.svg", bg: "#F6D9E1", fg: "#1A1A1A", dz: "0.6px" },
     tt:       { t: "TT", s: "Ateliê Sucré", f: "tt", bg: "#7A0E14", fg: "#E8C66A", dz: "0.9px" }
   };
   var N = 9;
