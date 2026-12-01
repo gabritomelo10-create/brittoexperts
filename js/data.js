@@ -48,6 +48,8 @@ window.BRITTO = {
     { nome: "Ivone Takeno", papel: "Suysei", foto: "" },
     { nome: "Luana Dávila", papel: "Expert BRITTO*", foto: "" },
     { nome: "Marina Pagotto", papel: "AnMar Lovers", foto: "" },
+    { nome: "Deucilene Carvalho", papel: "Artesã", foto: "" },
+    { nome: "Elozia Hiroiaque", papel: "Yroyak", foto: "" },
     { nome: "Angel Davis", papel: "Barbeiro · Método PDV, Performance de Verdade", foto: "angel.jpg" },
   ],
 
