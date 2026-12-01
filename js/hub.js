@@ -266,7 +266,7 @@
           requestAnimationFrame(function () { sats.forEach(function (el) { el.classList.add("in"); }); });
         }, old.length ? 320 : 0);
       } else setTimeout(function () { if (state < 2) { satsEl.innerHTML = ""; sats = []; } }, 320);
-      more.setAttribute("href", "#" + ({ pitches: "apresentacoes", palestras: "palestras" }[arm] || arm || "branding"));
+      more.setAttribute("href", "#" + ({ pitches: "pitches", palestras: "palestras" }[arm] || arm || "branding"));
       more.textContent = arm ? "Ver tudo deste braço ↓" : "";
     }
     layout();

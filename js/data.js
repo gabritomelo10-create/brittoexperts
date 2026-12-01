@@ -17,7 +17,7 @@ window.BRITTO = {
     { nome: "Roberta Gaspar", papel: "Mentora All In Club", foto: "roberta-gaspar.jpg" },
     { nome: "Marcelo Marcene", papel: "Multiempresário · Kopenhagen, Hinode, MaisÓtica", foto: "" /* marcelo-marcene.jpg */ },
     { nome: "Rodrigo Omena", papel: "Advogado · Redes sociais e tráfego para advogados", palestra: "O advogado que não vende está desaparecido", foto: "" /* rodrigo-omena.jpg */ },
-    { nome: "Angel", papel: "Barbeiro · Método PDV, Performance de Verdade", foto: "angel.jpg" },
+    { nome: "Angel Davis", papel: "Barbeiro · Método PDV, Performance de Verdade", foto: "angel.jpg" },
     { nome: "Juan Campos", papel: "Franqueado Medprev Manaus", palestra: "Pitch Medprev Manaus", foto: "" /* juan-campos.jpg */ }
   ],
 
