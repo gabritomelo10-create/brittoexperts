@@ -40,8 +40,8 @@
   }
   /* posições finais da tripulação: constelação em grade com leve desordem */
   function layoutCrew() {
-    var n = crew.length, mob = W <= 700, cols = mob ? 3 : Math.min(8, Math.ceil(n / 2)), rows = Math.ceil(n / cols);
-    var top = H * (mob ? 0.34 : 0.42), bottom = H * (mob ? 0.95 : 0.86), cw = W / (cols + (mob ? 0.2 : 1));
+    var n = crew.length, mob = W <= 700, cols = mob ? 4 : Math.min(8, Math.ceil(n / 3)), rows = Math.ceil(n / cols);
+    var top = H * (mob ? 0.38 : 0.43), bottom = H * (mob ? 0.97 : 0.99), cw = W / (cols + (mob ? 0.2 : 1));
     crew.forEach(function (c, k) {
       var row = Math.floor(k / cols), inRow = Math.min(cols, n - row * cols), col = k % cols;
       var x = W / 2 + (col - (inRow - 1) / 2) * cw + (mob ? 0 : (c.r - 0.5) * 24);
@@ -119,7 +119,7 @@
     head.style.opacity = hp.toFixed(3);
     head.style.transform = "translate(-50%," + ((1 - hp) * 30).toFixed(1) + "px)";
     crew.forEach(function (c, i2) {
-      var a = ease(map(p, 0.46 + i2 * 0.022, 0.66 + i2 * 0.022));
+      var a = ease(map(p, 0.46 + i2 * 0.011, 0.64 + i2 * 0.011));
       var bx = W / 2, by = H + 80;
       var x = bx + (c.fx - bx) * a, y = by + (c.fy - by) * a - Math.sin(a * Math.PI) * 60;
       var fl = reduce ? 0 : Math.sin(t * 1.2 + i2) * 4 * a;

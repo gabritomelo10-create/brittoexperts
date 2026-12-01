@@ -11,10 +11,16 @@
     artesa:   { t: "Artesã", s: "Farmácia de manipulação", f: "art", bg: "#1E5A8C", fg: "#FFFFFF" },
     yroyak:   { mask: "img/logos/yroyak.png", img: true, bg: "#1E4FB4", fg: "#b9c4dc", ratio: 3.3 },
     pagotto:  { t: "Angelo Pagotto", s: "Dr. · Avaliação 360°", f: "pag", bg: "#0B6B66", fg: "#F3E6CC" },
-    jampro:   { t: "JAM PRO", s: "Vanderlei Perdigão", f: "jam", bg: "#11130F", fg: "#F4F6F0" },
+    jampro:   { t: "JAN PRO", s: "Vanderlei Perdigão", f: "jam", bg: "#0D2A4A", fg: "#F4F6F0" },
     medprev:  { mask: "img/logos/medprev.png", bg: "#0B6A43", fg: "#FFFFFF" },
-    vestis:   { t: "VESTIS", s: "Consultoria", f: "ves", bg: "#1B1B1B", fg: "#D9C7A3" },
+    vx:       { mask: "img/logos/vx.png", img: true, bg: "#0E0E0E", fg: "#8a8a8a" },
     marykay:  { mask: "img/logos/marykay.svg", bg: "#F6D9E1", fg: "#1A1A1A", dz: "0.6px" },
+    allin:    { mask: "img/logos/allin.png", img: true, bg: "#F4F1EC", fg: "#9a4a14" },
+    mlplaw:   { mask: "img/logos/mlplaw.png", bg: "#5E5544", fg: "#FFFFFF" },
+    protecao: { t: "+PROTEÇÃO", s: "", f: "pro", bg: "#11130F", fg: "#F4F6F0" },
+    knn:      { t: "KNN", s: "Idiomas", f: "knn", bg: "#11130F", fg: "#F4F6F0" },
+    rumo:     { t: "RUMO", s: "MKT", f: "rum", bg: "#11130F", fg: "#D7E44B" },
+    waymaker: { t: "WAYMAKER", s: "Editora", f: "way", bg: "#F6EFD9", fg: "#B3261E" },
     tt:       { t: "TT", s: "Ateliê Sucré", f: "tt", bg: "#7A0E14", fg: "#E8C66A", dz: "0.9px" }
   };
   var N = 9;
