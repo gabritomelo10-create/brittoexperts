@@ -239,7 +239,8 @@
       }
       if (i === focus) {
         var fw = el.offsetWidth, fh = el.offsetHeight;
-        place(el, W / 2 - fw / 2, mob ? H * 0.05 : Math.max(70, H * 0.44 - fh / 2), 1, 1, 5); return;
+        if (mob) { var mcy = (70 + (H - 150)) / 2 + 10; place(el, W / 2 - fw / 2, Math.max(64, mcy - fh / 2), 1, 1, 5); return; }
+        place(el, W / 2 - fw / 2, Math.max(70, H * 0.44 - fh / 2), 1, 1, 5); return;
       }
       // dock embaixo
       var others = cards.map(function (_, k) { return k; }).filter(function (k) { return k !== focus; }), j = others.indexOf(i);
@@ -248,7 +249,7 @@
     });
     // cases ao redor: em colunas dos dois lados do braço em foco (no celular, grade embaixo)
     var n = sats.length, cps = mob ? 1 : n > 10 ? 3 : n > 6 ? 2 : 1;
-    satsEl.classList.toggle("dense", cps > 1); satsEl.classList.toggle("dense3", cps > 2);
+    satsEl.classList.toggle("dense", cps > 1); satsEl.classList.toggle("dense3", cps > 2); satsEl.classList.toggle("ring", mob);
     var fEl = sec.querySelector(".icard.focus"), fwid = fEl ? fEl.offsetWidth : c.w;
     var nl = Math.ceil(n / 2), colH, rowH;
     function measure() {
@@ -268,8 +269,21 @@
     sats.forEach(function (el, i) {
       var sw = el.offsetWidth, x, y;
       if (mob) {
-        satsEl.style.setProperty("--sy", (H * 0.05 + focusH() + 14).toFixed(0) + "px");
-        x = 0; y = 0;
+        /* celular: o card fica no centro e os cases em arcos acima e abaixo dele */
+        var fhh = fEl ? fEl.offsetHeight : 240, cTop = Math.max(64, (70 + (H - 150)) / 2 + 10 - fhh / 2), cBot = cTop + fhh;
+        var nUp = Math.ceil(n / 2), nDn = n - nUp, up = i < nUp, k = up ? i : i - nUp, cnt = up ? nUp : nDn;
+        var per = Math.min(5, Math.max(3, Math.ceil(Math.max(nUp, 1) / 2), Math.floor((W - 12) / 86)));
+        var cw = 78, chh = sats.reduce(function (m, e2) { return Math.max(m, e2.offsetHeight); }, 80), fitW = ((W - 12) / per - 8) / cw;
+        var rows = Math.ceil(cnt / per), room = up ? cTop - 66 : (H - 150) - cBot;
+        var msc = Math.max(0.6, Math.min(1, fitW, room / Math.max(1, rows * (chh + 8))));
+        var row = Math.floor(k / per), inRow = Math.min(per, cnt - row * per), col = k % per;
+        var step = (W - 12) / inRow, cxp = 6 + step * (col + 0.5), dx = (cxp - W / 2) / (W / 2);
+        var curve = dx * dx * 18;
+        var yy0 = up ? cTop - 10 - (row + 1) * (chh * msc + 8) + curve : cBot + 10 + row * (chh * msc + 8) - curve;
+        x = cxp - cw * msc / 2; y = up ? Math.min(yy0, cTop - 20 - chh * msc) : Math.max(yy0, cBot + 20);
+        el.style.setProperty("--ss", msc.toFixed(3));
+        el.style.setProperty("--dim", (1 - 0.18 * row - 0.1 * Math.abs(dx)).toFixed(2));
+        el.style.setProperty("--yaw", (dx * -14).toFixed(1) + "deg");
       } else {
         var side = i < nl ? 0 : 1, j = side ? i - nl : i, col = j % cps, row = Math.floor(j / cps), gapX = Math.min(64, W * 0.035);
         var top = TOP + Math.max(0, (avail - colH[side] * ss) / 2), yy = 0;

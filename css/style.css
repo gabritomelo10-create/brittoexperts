@@ -1667,3 +1667,17 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
 @media (max-width:700px){.launch{height:180vh}}
 .rocket.is-3d .flame{rotate:var(--fa,0deg);transform-origin:50% 0}
 .rocket.is-3d{z-index:5}
+.rocket.is-3d .flame{display:none}
+/* celular: cases em arcos ao redor do card em foco */
+@media (max-width:900px){
+  .sats.ring{position:absolute;inset:0;top:0;display:block;overflow:visible;padding:0;pointer-events:none;perspective:900px}
+  .sats.ring .sat{position:absolute;left:0;top:0;flex:none;width:78px;transform-origin:0 0;transform:translate3d(var(--x),var(--y),0) scale(calc(var(--ss,1) * .7))!important;filter:brightness(var(--dim,1));pointer-events:auto;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+  .sats.ring .sat.in{transform:translate3d(var(--x),var(--y),0) scale(var(--ss,1))!important}
+  .sats.ring .sat-in{padding:5px;gap:4px;border-radius:12px;transform:rotateY(var(--yaw,0deg))}
+  .sats.ring .sat-img,.sats.ring .sat-logo,.sats.ring .sat-ini,.sats.ring .sat-ui,.sats.ring .sat-tone,.sats.ring .sat-plus{aspect-ratio:1/1!important;border-radius:8px}
+  .sats.ring .sat-ini{font-size:1.1rem}
+  .sats.ring .sat-plus{font-size:1.6rem}
+  .sats.ring .sat-txt{padding:0 2px 2px}
+  .sats.ring .sat-txt b{font-size:.62rem;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sats.ring .sat-txt small,.sats.ring .sat-go,.sats.ring .sat-btn{display:none}
+}
