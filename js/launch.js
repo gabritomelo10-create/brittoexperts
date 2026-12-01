@@ -68,7 +68,7 @@
     kEl.style.opacity = (map(p, 0, 0.03) * (1 - map(p, 0.17, 0.22))).toFixed(3);
 
     // subida: aceleração
-    var lift = map(p, 0.2, 0.58), ry = Math.pow(lift, 2.2) * (H + rocket.offsetHeight + 260);
+    var lift = map(p, 0.2, 0.78), ry = Math.pow(lift, 2.2) * (H + rocket.offsetHeight + 260);
     var vel = Math.max(0, ry - prevRy); prevRy = ry;
     var thrust = clamp(map(p, 0.08, 0.2) + lift, 0, 1.4);
     var shake = (map(p, 0.12, 0.22) * (1 - map(p, 0.28, 0.42))) * (reduce ? 0 : 3);
@@ -116,8 +116,7 @@
 
     // tripulação sobe do rastro e se espalha
     var hp = ease(map(p, 0.5, 0.62));
-    head.style.opacity = hp.toFixed(3);
-    head.style.transform = "translate(-50%," + ((1 - hp) * 30).toFixed(1) + "px)";
+    if (head) { head.style.opacity = hp.toFixed(3); head.style.transform = "translate(-50%," + ((1 - hp) * 30).toFixed(1) + "px)"; }
     crew.forEach(function (c, i2) {
       var a = ease(map(p, 0.46 + i2 * 0.011, 0.64 + i2 * 0.011));
       var bx = W / 2, by = H + 80;
