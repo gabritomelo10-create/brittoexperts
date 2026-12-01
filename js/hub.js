@@ -29,10 +29,10 @@
   /* Para editar: "video" aceita um link do YouTube/Vimeo (embed) ou um .mp4; "onde" é o evento ou cidade. */
   var DATA = {
     branding: [
-      { t: "Suysei", k: "Restaurante japonês", logo: "img/logos/suysei.svg", brand: "suysei", bg: "#BC1621", fg: "#F2E9E4", gal: ["suysei-1", "suysei-2", "suysei-3", "suysei-4"], caps: ["Fachada", "Sacola take away", "Cardápio", "Dólmã"], d: "Do manifesto à lenda da carpa: uma travessia do Japão ao Brasil virou marca, com selo, paleta, pattern e todas as aplicações.", list: ["Conceito e manifesto", "Logotipo em 4 versões", "Paleta, tipografia e pattern", "Aplicações em 3D"], url: A + "Be13QYdzxBhyNq77YZWPmJ" },
-      { t: "AVRA", k: "Incorporadora · Boa Vista", logo: "img/logos/avra.svg", brand: "avra", bg: "#263B32", fg: "#F2EBDD", gal: ["avra-1", "avra-2", "avra-3", "avra-4"], caps: ["Pavilhão de vendas", "Recepção", "Portfólio", "Placa de obra"], d: "Nome, conceito e assinatura de uma incorporadora de alto padrão, com o pattern BR20 e um guia de identidade interativo.", list: ["Nome e conceito", "Assinatura revisada", "Pattern BR20", "Aplicações físicas e digitais"], url: A + "8chGvoZNMAMJ2tT4Hkow6w" },
-      { t: "AnMar Lovers", k: "Love store", logo: "img/logos/anmar.svg", brand: "anmar", bg: "#880D1B", fg: "#EAD7CF", gal: ["anmar-1", "anmar-2", "anmar-3", "anmar-4"], caps: ["Letreiro", "Presente", "Loja", "Cartão"], d: "Do primeiro traço do coração à cereja que vira o “O” de LOVERS: brandbook, estúdio 3D e kit com 80 peças.", list: ["Construção do logo", "Símbolo em 3D", "Pattern e ícones", "Kit com 80 peças"], url: A + "VaAQndQ4W439EeGCAFvQdd" },
-      { t: "Clínica AnMar", k: "Saúde da mulher · rebranding", brand: "anmarclin", d: "Rebranding da Clínica AnMar: monograma, tipografia e papelaria com a assinatura Plenitude.", list: ["Imersão e estratégia", "Identidade visual", "Desdobramentos", "Guia de marca"] },
+      { t: "Suysei", link: "https://gabritomelo10-create.github.io/suysei/", go: "Ver a página ↗", k: "Restaurante japonês", logo: "img/logos/suysei.svg", brand: "suysei", bg: "#BC1621", fg: "#F2E9E4", gal: ["suysei-1", "suysei-2", "suysei-3", "suysei-4"], caps: ["Fachada", "Sacola take away", "Cardápio", "Dólmã"], d: "Do manifesto à lenda da carpa: uma travessia do Japão ao Brasil virou marca, com selo, paleta, pattern e todas as aplicações.", list: ["Conceito e manifesto", "Logotipo em 4 versões", "Paleta, tipografia e pattern", "Aplicações em 3D"], url: A + "Be13QYdzxBhyNq77YZWPmJ" },
+      { t: "AVRA", link: "https://gabritomelo10-create.github.io/avra/", go: "Ver a página ↗", k: "Incorporadora · Boa Vista", logo: "img/logos/avra.svg", brand: "avra", bg: "#263B32", fg: "#F2EBDD", gal: ["avra-1", "avra-2", "avra-3", "avra-4"], caps: ["Pavilhão de vendas", "Recepção", "Portfólio", "Placa de obra"], d: "Nome, conceito e assinatura de uma incorporadora de alto padrão, com o pattern BR20 e um guia de identidade interativo.", list: ["Nome e conceito", "Assinatura revisada", "Pattern BR20", "Aplicações físicas e digitais"], url: A + "8chGvoZNMAMJ2tT4Hkow6w" },
+      { t: "AnMar Lovers", link: "https://gabritomelo10-create.github.io/anmarlovers/", go: "Ver a página ↗", k: "Love store", logo: "img/logos/anmar.svg", brand: "anmar", bg: "#880D1B", fg: "#EAD7CF", gal: ["anmar-1", "anmar-2", "anmar-3", "anmar-4"], caps: ["Letreiro", "Presente", "Loja", "Cartão"], d: "Do primeiro traço do coração à cereja que vira o “O” de LOVERS: brandbook, estúdio 3D e kit com 80 peças.", list: ["Construção do logo", "Símbolo em 3D", "Pattern e ícones", "Kit com 80 peças"], url: A + "VaAQndQ4W439EeGCAFvQdd" },
+      { t: "Clínica AnMar", link: "https://gabritomelo10-create.github.io/clinicaanmar/", go: "Ver a página ↗", k: "Saúde da mulher · rebranding", brand: "anmarclin", d: "Rebranding da Clínica AnMar: monograma, tipografia e papelaria com a assinatura Plenitude.", list: ["Imersão e estratégia", "Identidade visual", "Desdobramentos", "Guia de marca"] },
       { t: "VÍDERA", k: "Publicidade · produtora", brand: "videra", d: "Identidade da VÍDERA, com o degradê laranja-roxo que atravessa as letras e o sistema de papelaria, crachás e brindes.", list: ["Imersão e estratégia", "Identidade visual", "Desdobramentos", "Guia de marca"] },
       { t: "All In Consultoria", k: "Consultoria · rebranding", brand: "allincons", d: "Rebranding da All In Consultoria: símbolo, logotipo, aplicações e templates para o time.", list: ["Imersão e estratégia", "Identidade visual", "Desdobramentos", "Guia de marca"] },
       { t: "All In Educação", k: "Educação · identidade", brand: "allinedu", d: "Identidade da All In Educação: brasão, tipografia e aplicações em apostilas, plataforma e materiais.", list: ["Imersão e estratégia", "Identidade visual", "Desdobramentos", "Guia de marca"] },
@@ -40,7 +40,7 @@
       { t: "A sua marca", k: "Próximo case", cta: true, d: "Imersão, moodboard, identidade, desdobramentos e guia de marca, como nos cases ao lado.", wa: "Olá! Quero criar (ou renovar) a minha marca com a BRITTO*." }
     ],
     marketing: [
-      { t: "Artesã", k: "Farmácia de manipulação", brand: "artesa" },
+      { t: "Artesã", link: "https://www.instagram.com/artesa.farmacia/", go: "Ver no Instagram ↗", k: "Farmácia de manipulação", brand: "artesa" },
       { t: "Supermercados Yroyak", k: "Supermercados", brand: "yroyak" },
       { t: "Dr. Angelo Pagotto", k: "Saúde · médico", brand: "pagotto" },
       { t: "Você", k: "Próximo cliente", cta: true, wa: "Olá! Quero que a BRITTO* cuide do marketing da minha empresa." }
@@ -87,11 +87,11 @@
       { t: "A sua apresentação", k: "Próximo pitch", cta: true, d: "Pitches, apresentações comerciais e convenções que convencem em poucos minutos.", wa: "Olá! Quero uma apresentação de venda ou pitch com a BRITTO*." }
     ],
     design: [
-      { t: "Denizard Rivail", k: "Campanha de matrículas · outdoors", img: "img/design/denizard.webp", d: "Campanha de matrículas 2027 com conceito “Pense grande. Seja Denizard.”: outdoors, social e peças animadas.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "Denizard Rivail", link: "https://www.denizardrivail.com.br/", go: "Ver a página ↗", k: "Campanha de matrículas · outdoors", img: "img/design/denizard.webp", d: "Campanha de matrículas 2027 com conceito “Pense grande. Seja Denizard.”: outdoors, social e peças animadas.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "TT Ateliê Sucré", k: "Noël Sucré · identidade de Natal", img: "img/design/tt-noel.webp", d: "A linha de Natal Noël Sucré: logotipo em ouro, perfil, catálogo e peças em movimento.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "Barbearia Mr. Feitoza", k: "Imersão G.A.P. Barbeiros", img: "img/design/feitoza-gap.webp", d: "Key visual, stories e lançamento da Imersão G.A.P. Barbeiros.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
-      { t: "Editora Waymaker", k: "Coleção de livros · dezenas de títulos", img: "img/design/waymaker-livros.webp", d: "Dezenas de livros desenvolvidos para a coleção Educação para a Vida, como “Olha o Trânsito!”, “Carol, já escovou os dentes?” e “Detetives do Dinheiro”: capa, ilustração, diagramação, realidade aumentada e o pitch para escolas e órgãos públicos.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
-      { t: "Chef João Batista", k: "Design e motion", img: "img/palestrantes/joao-batista.jpg", d: "Identidade em movimento, peças e animações para a marca do Chef João Batista.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "Editora Waymaker", link: "https://editorawaymaker.com.br/", go: "Ver a página ↗", k: "Coleção de livros · dezenas de títulos", img: "img/design/waymaker-livros.webp", d: "Dezenas de livros desenvolvidos para a coleção Educação para a Vida, como “Olha o Trânsito!”, “Carol, já escovou os dentes?” e “Detetives do Dinheiro”: capa, ilustração, diagramação, realidade aumentada e o pitch para escolas e órgãos públicos.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
+      { t: "LIORA", k: "Chef João Batista", img: "img/palestrantes/joao-batista.jpg", go: "Ver o case →", d: "Rótulos, design premium e motion da LIORA, a marca de geleias artesanais do Chef João Batista.", list: ["Direção de arte", "Design das peças", "Motion e animação", "Entrega em todos os formatos"] },
       { t: "A sua marca", k: "Em movimento", cta: true, d: "Campanhas, peças e animações de alto nível para a sua marca parar o scroll.", wa: "Olá! Quero design e motion de alto nível com a BRITTO*." }
     ]
   };
@@ -124,8 +124,8 @@
         : it.ini ? '<span class="sat-ini">' + esc(it.ini) + '</span>'
         : it.ui ? uiMini(it.ui) : it.cta ? '<span class="sat-plus">+</span>'
         : it.case ? '<span class="sat-tone t1"><i></i></span>' : '<span class="sat-tone t' + (it.tone || 0) + '"><i></i></span>';
-      b.innerHTML = '<span class="sat-in">' + media + '<span class="sat-txt"><b>' + esc(it.t) + "</b><small>" + esc(it.k) + "</small></span>" + (it.url ? '<span class="sat-go">Ver galeria →</span>' : it.speaker ? '<span class="sat-go">Ver o case →</span>' : "") + "</span>";
-      b.addEventListener("click", function () { openGal(arm, it); });
+      b.innerHTML = '<span class="sat-in">' + media + '<span class="sat-txt"><b>' + esc(it.t) + "</b><small>" + esc(it.k) + "</small></span>" + (it.cta ? "" : it.go ? '<span class="sat-btn">' + esc(it.go) + '</span>' : it.speaker || arm === "pitches" ? '<span class="sat-btn">▶ Ver vídeo</span>' : arm === "branding" ? '<span class="sat-btn">Ver o case →</span>' : "") + "</span>";
+      b.addEventListener("click", function () { if (it.link) window.open(it.link, "_blank", "noopener"); else openGal(arm, it); });
       if (fine && !reduce) {
         b.addEventListener("pointermove", function (e) {
           var r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -145,6 +145,7 @@
     document.getElementById("gal-t").textContent = it.t;
     gal.classList.toggle("is-speaker", !!it.speaker);
     if (it.speaker) return openSpeaker(it);
+    if (arm === "pitches" && !it.cta) return openSlides(it);
     var d = it.d || (arm === "sites" ? SITE_D[it.ui] : arm === "marketing" ? (it.cta ? "Estratégia, produção de conteúdo, design de alto nível e animações para a sua empresa." : "Estratégia de marketing, produção de conteúdo, design de alto nível e animações, todo mês.") : "");
     document.getElementById("gal-d").textContent = d;
     var list = it.list || (arm === "marketing" ? ["Estratégia de marketing", "Produção de conteúdo", "Design de alto nível", "Animações"] : []);
@@ -179,6 +180,17 @@
     if (vm) return '<iframe src="https://player.vimeo.com/video/' + vm[1] + '" title="Vídeo dos slides" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
     return '<video src="' + esc(v) + '" controls playsinline preload="metadata"></video>';
   }
+  function openSlides(it) {
+    gal.classList.add("is-speaker");
+    document.getElementById("gal-k").textContent = "Case · Apresentações e pitches";
+    document.getElementById("gal-t").textContent = it.t;
+    document.getElementById("gal-d").textContent = it.d || it.k;
+    document.getElementById("gal-list").innerHTML = (it.list || []).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
+    gMedia.innerHTML = '<div class="gm-video">' + videoEmbed(it.video) + "</div>";
+    document.getElementById("gal-links").innerHTML = '<a class="btn ghost" href="' + wa("Olá! Vi a apresentação de " + it.t + " no site da BRITTO* e quero a minha.") + '" target="_blank" rel="noopener">Quero a minha apresentação</a>';
+    gal.hidden = false;
+    requestAnimationFrame(function () { gal.classList.add("on"); gal.querySelector(".gal-x").focus(); });
+  }
   function openSpeaker(it) {
     document.getElementById("gal-k").textContent = "Case · Palestras e mentorias";
     document.getElementById("gal-t").textContent = it.t;
@@ -187,7 +199,7 @@
     rows += '<li class="gs-row"><span>A palestra que desenvolvemos</span><p>' + (it.talk ? "<b>" + esc(it.talk) + "</b>" : "Conteúdo, narrativa e visual com o Método C.N.V.") + (it.story ? "<br>" + esc(it.story) : "") + "</p></li>";
     if (it.onde) rows += '<li class="gs-row"><span>Para onde foi</span><p>' + esc(it.onde) + "</p></li>";
     document.getElementById("gal-list").innerHTML = rows;
-    gMedia.innerHTML = '<div class="gm-sp">' + (it.img ? '<img src="' + it.img + '" alt="' + esc(it.t) + '">' : '<span class="gm-ini">' + esc(it.ini) + "</span>") + '</div><div class="gm-video">' + videoEmbed(it.video) + "</div>";
+    gMedia.innerHTML = '<div class="gm-video">' + videoEmbed(it.video) + '</div><div class="gm-sp">' + (it.img ? '<img src="' + it.img + '" alt="' + esc(it.t) + '">' : '<span class="gm-ini">' + esc(it.ini) + "</span>") + "</div>";
     document.getElementById("gal-links").innerHTML = '<a class="btn ghost" href="' + wa("Olá! Vi o case de " + it.t + " no site da BRITTO* e quero a minha palestra.") + '" target="_blank" rel="noopener">Quero a minha palestra</a>';
     gal.hidden = false;
     requestAnimationFrame(function () { gal.classList.add("on"); gal.querySelector(".gal-x").focus(); });
@@ -239,9 +251,17 @@
     var n = sats.length, cps = mob ? 1 : n > 10 ? 3 : n > 6 ? 2 : 1;
     satsEl.classList.toggle("dense", cps > 1); satsEl.classList.toggle("dense3", cps > 2);
     var fEl = sec.querySelector(".icard.focus"), fwid = fEl ? fEl.offsetWidth : c.w;
-    var nl = Math.ceil(n / 2), colH = [0, 0], rowH = [[], []];
-    sats.forEach(function (e, i) { var side = i < nl ? 0 : 1, j = side ? i - nl : i, r = Math.floor(j / cps); rowH[side][r] = Math.max(rowH[side][r] || 0, e.offsetHeight); });
-    [0, 1].forEach(function (sd) { rowH[sd].forEach(function (h) { colH[sd] += h + 14; }); });
+    var nl = Math.ceil(n / 2), colH, rowH;
+    function measure() {
+      colH = [0, 0]; rowH = [[], []];
+      sats.forEach(function (e, i) { var side = i < nl ? 0 : 1, j = side ? i - nl : i, r = Math.floor(j / cps); rowH[side][r] = Math.max(rowH[side][r] || 0, e.offsetHeight); });
+      [0, 1].forEach(function (sd) { rowH[sd].forEach(function (h) { colH[sd] += h + 14; }); });
+    }
+    measure();
+    /* se a coluna não cabe acima do dock, divide em mais colunas */
+    while (!mob && cps < 3 && Math.max(colH[0], colH[1]) > H - 190) {
+      cps++; satsEl.classList.toggle("dense", cps > 1); satsEl.classList.toggle("dense3", cps > 2); measure();
+    }
     sats.forEach(function (el, i) {
       var sw = el.offsetWidth, x, y;
       if (mob) {

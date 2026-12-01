@@ -1465,3 +1465,9 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
 .orbit .gpin.top.front .gpin-av{box-shadow:0 0 0 4px rgba(17,19,15,.6),0 14px 34px rgba(0,0,0,.6),0 0 46px rgba(215,228,75,.8)}
 @media (max-width:700px){.orbit .gpin.top .gpin-t b{font-size:.7rem}}
 @media (min-width:901px){.intro-hint{top:66vh;left:calc(50% + min(42vh,380px))}}
+
+/* botão claro em cada card dos braços */
+.sat-btn{display:block;margin:2px 4px 6px;padding:6px 10px;border-radius:999px;background:var(--limao);color:#11130F;font-size:.66rem;font-weight:700;letter-spacing:.04em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .2s,box-shadow .2s}
+.sat:hover .sat-btn{box-shadow:0 0 18px rgba(215,228,75,.55);transform:translateY(-1px)}
+.sats.dense .sat-btn{font-size:.58rem;padding:4px 8px}
+@media (max-width:900px){.sat-btn{font-size:.58rem;padding:5px 8px}}
