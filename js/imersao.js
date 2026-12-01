@@ -14,9 +14,28 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  /* a janela da frente carrega a página de verdade (com as animações dela); as outras mostram a captura */
+  var live = [];
+  function liveFor(w) {
+    var v = w.querySelector(".im-view"), href = w.getAttribute("href");
+    if (!href || !v) return null;
+    var f = v.querySelector("iframe");
+    if (!f) {
+      f = document.createElement("iframe");
+      f.src = href; f.loading = "eager"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.title = "";
+      f.addEventListener("load", function () { v.classList.add("is-live"); });
+      v.appendChild(f);
+    }
+    var vw = v.clientWidth || 500, sc = vw / 1280;
+    f.style.width = "1280px"; f.style.height = Math.ceil((v.clientHeight || 600) / sc) + "px"; f.style.transform = "scale(" + sc.toFixed(4) + ")";
+    live = live.filter(function (x) { return x !== w; }); live.push(w);
+    while (live.length > 1) { var old = live.shift(), of = old.querySelector("iframe"); if (of) { of.remove(); old.querySelector(".im-view").classList.remove("is-live"); } }
+    return f;
+  }
   function set(i) {
     if (i === cur) return;
     cur = i;
+    if (wins[i]) liveFor(wins[i]);
     chs.forEach(function (c, k) { c.classList.toggle("on", k === i); c.classList.toggle("past", k < i); });
     wins.forEach(function (w, k) { w.classList.toggle("on", k === i); if (w.tagName === "A") w.tabIndex = k === i ? 0 : -1; });
     rail.forEach(function (li, k) { li.classList.toggle("on", k === i); li.classList.toggle("done", k < i); });
@@ -33,7 +52,8 @@
     if (prog) prog.style.transform = "scaleX(" + p.toFixed(4) + ")";
     /* o anel gira suave até a marca atual (posição contínua, sem saltos) */
     var tr = clamp((local - 0.82) / 0.18, 0, 1); var target = clamp(i + tr * tr * (3 - 2 * tr), 0, M - 1);
-    rot += (target - rot) * (reduce ? 1 : 0.12);
+    var dt = Math.min(0.1, (now - (frame.last || now)) / 1000); frame.last = now;
+    rot += (target - rot) * (reduce ? 1 : Math.min(1, dt * 9));
     var t = (now - t0) / 1000, mob = innerWidth <= 900;
     var R = mob ? 300 : 430, step = 360 / M;
     wins.forEach(function (w, k) {
@@ -49,6 +69,14 @@
     /* a página da marca da frente rola de cima a baixo enquanto ela está no palco */
     var wf = wins[i];
     if (wf) {
+      var fr = wf.querySelector("iframe");
+      if (fr && wf.querySelector(".im-view.is-live")) {
+        try {
+          var d = fr.contentWindow, de = d.document.documentElement, mh = de.scrollHeight - d.innerHeight;
+          var t2 = clamp((local - 0.12) / 0.8, 0, 1);
+          if (mh > 0) d.scrollTo(0, mh * t2);
+        } catch (e) {}
+      }
       var img = wf.querySelector("img");
       if (img) {
         var view = img.parentNode, vh = view.clientHeight, ih = img.offsetHeight || vh;
