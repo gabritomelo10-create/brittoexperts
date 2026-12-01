@@ -37,13 +37,22 @@
     var ini = p.nome.replace(/^(Dr|Dra|Chef)\.?\s+/, "").split(" ").filter(function (w) { return w && !/^(d[aeo]s?|e)$/i.test(w); }).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join("");
     el.innerHTML = '<span class="gpin-av">' + (p.foto ? '<img src="img/palestrantes/' + escH(p.foto) + '" alt="" loading="lazy" decoding="async">' : "<b>" + escH(ini) + "</b>") + '</span><span class="gpin-t"><b>' + escH(p.nome) + "</b><small>" + escH(p.papel.split(" · ")[0]) + "</small></span>";
     pinsEl.appendChild(el);
-    return { el: el, i: i, x: 0, y: 0, ph: Math.random() * 6.28, jx: (Math.random() - 0.5), jy: (Math.random() - 0.5) };
+    if (p.top) el.classList.add("top");
+    return { el: el, i: i, top: !!p.top, x: 0, y: 0, ph: Math.random() * 6.28, jx: (Math.random() - 0.5), jy: (Math.random() - 0.5) };
   });
   /* cada expert ganha um ponto fixo numa esfera (espiral de Fibonacci), que gira inteira */
   var GA = Math.PI * (3 - Math.sqrt(5)), NP = pins.length;
-  pins.forEach(function (pn, k) {
-    var y = 1 - (k + 0.5) / NP * 2, rr = Math.sqrt(1 - y * y), th = k * GA;
-    pn.ux = Math.cos(th) * rr; pn.uy = y * 0.92; pn.uz = Math.sin(th) * rr; pn.front = false;
+  /* os destaques ficam na faixa do "equador": passam sempre pelo centro da frente */
+  var pts = [];
+  for (var q = 0; q < NP; q++) {
+    var y = 1 - (q + 0.5) / NP * 2, rr = Math.sqrt(1 - y * y), th = q * GA;
+    pts.push({ x: Math.cos(th) * rr, y: y, z: Math.sin(th) * rr });
+  }
+  pts.sort(function (a, b) { return Math.abs(a.y) - Math.abs(b.y); });
+  var order = pins.filter(function (p) { return p.top; }).concat(pins.filter(function (p) { return !p.top; }));
+  order.forEach(function (pn, k) {
+    var pt = pts[k];
+    pn.ux = pt.x; pn.uy = pt.y * (pn.top ? 1.15 : 0.92); pn.uz = pt.z; pn.front = false;
   });
   var spin = 0;
 
@@ -156,13 +165,14 @@
       var fy = reduce ? 0 : Math.sin(t * 0.9 + pn.ph) * 3;
       var X = GX + x1 * SRx * per, Y = GY + y1 * SRy * per + fy;
       var hid = z2 < 0 && Math.hypot(X - GX, Y - GY) < r * 1.04;
-      var sc = base * (0.38 + 0.8 * Math.pow(dn, 1.6)) * (0.75 + 0.25 * a);
-      var op = a * (0.18 + 0.82 * Math.pow(dn, 1.2)) * (hid ? 0.1 : 1);
-      var front = dn > 0.8 && !hid;
+      var boost = pn.top ? (mob ? 1.1 : 1.2) : 1;
+      var sc = base * boost * (0.38 + 0.8 * Math.pow(dn, 1.6)) * (0.75 + 0.25 * a);
+      var op = a * ((pn.top ? 0.35 : 0.18) + (pn.top ? 0.65 : 0.82) * Math.pow(dn, 1.2)) * (hid ? 0.1 : 1);
+      var front = dn > (pn.top ? 0.66 : 0.8) && !hid;
       if (front !== pn.front) { pn.front = front; pn.el.classList.toggle("front", front); }
       pn.el.style.transform = "translate(" + X.toFixed(1) + "px," + (Y + (1 - a) * 40).toFixed(1) + "px) translate(-50%,-50%) scale(" + sc.toFixed(3) + ")";
       pn.el.style.opacity = op.toFixed(3);
-      pn.el.style.zIndex = hid ? 1 : 10 + Math.round(dn * 900);
+      pn.el.style.zIndex = hid ? 1 : 10 + Math.round(dn * 900) + (pn.top ? 60 : 0);
       pn.el.style.pointerEvents = op > 0.5 ? "auto" : "none";
     });
     // marcadores e nomes

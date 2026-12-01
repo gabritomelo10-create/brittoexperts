@@ -1451,3 +1451,9 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
   .orbit .gpin-t b{font-size:.66rem;line-height:1.1}
   .orbit .gpin-t small{display:none}
 }
+
+/* melhores clientes: borda limão, brilho e nome em destaque */
+.orbit .gpin.top .gpin-av{border:3px solid var(--limao);box-shadow:0 0 0 4px rgba(17,19,15,.6),0 12px 30px rgba(0,0,0,.55),0 0 34px rgba(215,228,75,.55)}
+.orbit .gpin.top .gpin-t b{color:var(--limao);font-size:.92rem}
+.orbit .gpin.top.front .gpin-av{box-shadow:0 0 0 4px rgba(17,19,15,.6),0 14px 34px rgba(0,0,0,.6),0 0 46px rgba(215,228,75,.8)}
+@media (max-width:700px){.orbit .gpin.top .gpin-t b{font-size:.7rem}}
