@@ -45,11 +45,7 @@
     var y = 1 - (k + 0.5) / NP * 2, rr = Math.sqrt(1 - y * y), th = k * GA;
     pn.ux = Math.cos(th) * rr; pn.uy = y * 0.92; pn.uz = Math.sin(th) * rr; pn.front = false;
   });
-  var spin = 0, hold = false;
-  if (pinsEl) {
-    pinsEl.addEventListener("mouseover", function (e) { if (e.target.closest(".gpin")) hold = true; });
-    pinsEl.addEventListener("mouseout", function (e) { if (e.target.closest(".gpin")) hold = false; });
-  }
+  var spin = 0;
 
   // rotação: lon0 (centro) e lat0 (inclinação)
   var rot = { lon: -40, lat: 10 }, goal = null, focus = 0, last = 0, drag = false, px = 0, py = 0;
@@ -101,7 +97,7 @@
     OP = typeof window.__orbitP === "number" ? window.__orbitP : 1;
     var rise = 1 - Math.pow(1 - Math.min(1, OP * 1.4), 3);
     GY = GY0 + (1 - rise) * H * 0.6;
-    if (!hold && !reduce) spin += 0.0032;
+    if (!reduce) spin += 0.0032;
     if (goal) {
       var dl = ((goal.lon - rot.lon + 540) % 360) - 180;
       rot.lon += dl * 0.06; rot.lat += (goal.lat - rot.lat) * 0.06;
