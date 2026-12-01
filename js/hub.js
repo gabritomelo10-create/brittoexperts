@@ -17,7 +17,7 @@
   var bar = document.getElementById("focus-bar"), more = bar.querySelector(".fb-more");
   var svg = document.getElementById("intro-lines"), NS = "http://www.w3.org/2000/svg";
   var nav = document.getElementById("armnav"), dots = Array.prototype.slice.call(nav.querySelectorAll(".an-dots button"));
-  var ARMS = ["branding", "marketing", "palestras", "sites", "pitches", "design"], N = 8;
+  var ARMS = ["branding", "marketing", "palestras", "pitches", "design", "sites"], N = 8;
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var WA = "5592991218255";
