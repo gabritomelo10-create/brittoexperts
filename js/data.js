@@ -33,10 +33,10 @@ window.BRITTO = {
     { nome: "Thiago Tedesco", papel: "Vivaxon Saúde", foto: "" },
     { nome: "Allan Tedesco", papel: "Vivaxon Saúde", foto: "" },
     { nome: "Lorena Santarem", papel: "Expert BRITTO*", foto: "" },
-    { nome: "Tetê Gomes", papel: "Expert BRITTO*", foto: "" },
+    { nome: "Tetê Gomes", papel: "TT Ateliê Sucré", foto: "tete-gomes.jpg" },
     { nome: "Felipe Carvalho", papel: "Way Maker", foto: "" },
-    { nome: "Raquel", papel: "VÍDERA Publicidade", foto: "" },
-    { nome: "Ana Vitória", papel: "VÍDERA Publicidade", foto: "" },
+    { nome: "Raquel Cabral", papel: "Founder VÍDERA", foto: "" },
+    { nome: "Ana Vitória", papel: "Founder VÍDERA", foto: "" },
     { nome: "Angel Davis", papel: "Barbeiro · Método PDV, Performance de Verdade", foto: "angel.jpg" },
   ],
 
