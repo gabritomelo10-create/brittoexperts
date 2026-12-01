@@ -272,14 +272,20 @@
         /* celular: o card fica no centro e os cases em arcos acima e abaixo dele */
         var fhh = fEl ? fEl.offsetHeight : 240, cTop = Math.max(64, (70 + (H - 150)) / 2 + 10 - fhh / 2), cBot = cTop + fhh;
         var nUp = Math.ceil(n / 2), nDn = n - nUp, up = i < nUp, k = up ? i : i - nUp, cnt = up ? nUp : nDn;
-        var per = Math.min(5, Math.max(3, Math.ceil(Math.max(nUp, 1) / 2), Math.floor((W - 12) / 86)));
-        var cw = 78, chh = sats.reduce(function (m, e2) { return Math.max(m, e2.offsetHeight); }, 80), fitW = ((W - 12) / per - 8) / cw;
-        var rows = Math.ceil(cnt / per), room = up ? cTop - 66 : (H - 150) - cBot;
-        var msc = Math.max(0.6, Math.min(1, fitW, room / Math.max(1, rows * (chh + 8))));
+        var cw = 78, chh = sats.reduce(function (m, e2) { return Math.max(m, e2.offsetHeight); }, 80);
+        var room = up ? cTop - 66 : (H - 150) - cBot;
+        /* escolhe quantas fileiras cabem com os cases grandes e reparte por igual */
+        var rows = 1, msc = 0;
+        for (var rr = 1; rr <= 3; rr++) {
+          var pp = Math.ceil(cnt / rr), sc = Math.min(1.45, ((W - 12) / Math.max(pp, 3) - 10) / cw, (room - 10) / (rr * (chh + 10)));
+          if (sc > msc + 0.02) { msc = sc; rows = rr; }
+        }
+        msc = Math.max(0.6, msc);
+        var per = Math.ceil(cnt / rows);
         var row = Math.floor(k / per), inRow = Math.min(per, cnt - row * per), col = k % per;
-        var step = (W - 12) / inRow, cxp = 6 + step * (col + 0.5), dx = (cxp - W / 2) / (W / 2);
+        var step = Math.min((W - 12) / inRow, cw * msc + 16), cxp = W / 2 + (col - (inRow - 1) / 2) * step, dx = (cxp - W / 2) / (W / 2);
         var curve = dx * dx * 18;
-        var yy0 = up ? cTop - 10 - (row + 1) * (chh * msc + 8) + curve : cBot + 10 + row * (chh * msc + 8) - curve;
+        var yy0 = up ? cTop - 20 - (row + 1) * (chh * msc + 10) + curve : cBot + 20 + row * (chh * msc + 10) - curve;
         x = cxp - cw * msc / 2; y = up ? Math.min(yy0, cTop - 20 - chh * msc) : Math.max(yy0, cBot + 20);
         el.style.setProperty("--ss", msc.toFixed(3));
         el.style.setProperty("--dim", (1 - 0.18 * row - 0.1 * Math.abs(dx)).toFixed(2));
