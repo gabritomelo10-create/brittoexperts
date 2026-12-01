@@ -19,11 +19,22 @@
   function liveFor(w) {
     var v = w.querySelector(".im-view"), href = w.getAttribute("href");
     if (!href || !v) return null;
+    /* só carrega a página de verdade quando ela é do mesmo site (no ar, em github.io);
+       em qualquer outro lugar a janela fica com a captura, sem erro */
+    try { if (new URL(href, location.href).origin !== location.origin) return null; } catch (e) { return null; }
     var f = v.querySelector("iframe");
     if (!f) {
       f = document.createElement("iframe");
       f.src = href; f.loading = "eager"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.title = "";
-      f.addEventListener("load", function () { v.classList.add("is-live"); });
+      f.addEventListener("load", function () {
+        /* só troca a captura pela página se ela abriu de fato (sem página de erro) */
+        try {
+          var d = f.contentDocument;
+          if (d && d.body && d.body.children.length > 1 && !/404|not found/i.test(d.title)) v.classList.add("is-live");
+          else v.classList.remove("is-live");
+        } catch (e) { v.classList.remove("is-live"); }
+      });
+      f.addEventListener("error", function () { v.classList.remove("is-live"); });
       v.appendChild(f);
     }
     var vw = v.clientWidth || 500, sc = vw / 1280;
