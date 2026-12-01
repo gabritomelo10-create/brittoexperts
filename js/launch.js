@@ -63,25 +63,26 @@
     var p = reduce ? 1 : prog, t = now / 1000;
 
     // contagem
-    var cd = map(p, 0, 0.18), n = cd < 0.34 ? 3 : cd < 0.67 ? 2 : 1;
+    var cd = map(p, 0, 0.1), n = cd < 0.34 ? 3 : cd < 0.67 ? 2 : 1;
     if (nEl.textContent !== String(n)) { nEl.textContent = n; kEl.classList.remove("tick"); void kEl.offsetWidth; kEl.classList.add("tick"); }
-    kEl.style.opacity = (map(p, 0, 0.03) * (1 - map(p, 0.17, 0.22))).toFixed(3);
+    kEl.style.opacity = (map(p, 0, 0.02) * (1 - map(p, 0.1, 0.13))).toFixed(3);
 
     // subida: aceleração
-    var lift = map(p, 0.2, 0.78), ry = Math.pow(lift, 2.2) * (H + rocket.offsetHeight + 260);
+    var lift = map(p, 0.12, 0.46), ry = Math.pow(lift, 2.2) * (H + rocket.offsetHeight + 260);
     var vel = Math.max(0, ry - prevRy); prevRy = ry;
-    var thrust = clamp(map(p, 0.08, 0.2) + lift, 0, 1.4);
-    var shake = (map(p, 0.12, 0.22) * (1 - map(p, 0.28, 0.42))) * (reduce ? 0 : 3);
+    var thrust = clamp(map(p, 0.05, 0.12) + lift, 0, 1.4);
+    var shake = (map(p, 0.08, 0.14) * (1 - map(p, 0.18, 0.28))) * (reduce ? 0 : 3);
     var sx = Math.sin(t * 61) * shake, sy = Math.cos(t * 47) * shake;
     rocket.style.transform = "translate(-50%,0) translate(" + sx.toFixed(1) + "px," + (-ry + sy).toFixed(1) + "px)";
     flame.style.setProperty("--th", thrust.toFixed(3));
-    pad.style.opacity = (1 - map(p, 0.4, 0.55)).toFixed(3);
+    pad.style.opacity = (1 - map(p, 0.25, 0.36)).toFixed(3);
+    var op = map(p, 0.4, 0.7); window.__orbitP = reduce ? 1 : op; pin.style.setProperty("--op", op.toFixed(3));
     pin.style.setProperty("--shake", shake.toFixed(2) + "px");
     pin.style.transform = shake ? "translate(" + (sx * 0.4).toFixed(1) + "px," + (sy * 0.4).toFixed(1) + "px)" : "";
 
     // céu: estrelas viram riscos com a velocidade
     ctx.clearRect(0, 0, W, H);
-    var speed = (vel / Math.max(dt, 0.001)) * 0.02 + (p > 0.5 ? 6 : 0) * map(p, 0.5, 0.7) * (1 - map(p, 0.85, 1));
+    var speed = (vel / Math.max(dt, 0.001)) * 0.02 + (p > 0.3 ? 6 : 0) * map(p, 0.3, 0.45) * (1 - map(p, 0.5, 0.7));
     ctx.lineCap = "round";
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
