@@ -9,7 +9,11 @@
     carol: { t: "Carol, já escovou os dentes?", s: "Pitch · Editora Waymaker, para escolas e órgãos públicos", imgs: seq("carol", 8) },
     transito: { t: "Olha o Trânsito!", s: "Pitch · Editora Waymaker, educação no trânsito em sala de aula", imgs: seq("transito", 8) },
     protecao: { t: "+Proteção", s: "Apresentação comercial", imgs: ["img/capas/protecao.webp"] },
-    mlplaw: { t: "MLP Law", s: "Apresentação comercial · Bello Pimentel Advogados", imgs: ["img/capas/mlplaw.webp"] }
+    mlplaw: { t: "MLP Law", s: "Apresentação comercial · Bello Pimentel Advogados", imgs: ["img/capas/mlplaw.webp"] },
+    gdv: { t: "Mentoria GDV", s: "Apresentação · Mr. Feitoza e GDV Educação", imgs: ["img/capas/gdv.webp"] },
+    marco: { t: "Marco Castilhos", s: "Guia de identidade visual · campanha de deputado estadual", imgs: ["img/capas/marco.webp"] },
+    suysei: { t: "Suysei", s: "Proposta de logotipo e aplicações", imgs: ["img/capas/suysei.webp"] },
+    campanha: { t: "Máquina de percepção e vitória", s: "Dossiê de design, motion e jingles para campanhas", imgs: ["img/capas/campanha.webp"] }
   };
   var count = document.getElementById("st-count"), tEl = document.getElementById("td-t"), sEl = document.getElementById("td-s");
   var prev = document.getElementById("st-prev"), next = document.getElementById("st-next");

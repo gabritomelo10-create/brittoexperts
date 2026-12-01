@@ -24,6 +24,21 @@
     var u = (ph - 0.06) / 0.86;
     return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
   }
+  /* vídeo gravado da página real de cada marca: toca em loop só na janela da frente */
+  function playFor(w) {
+    wins.forEach(function (o) { var ov = o.querySelector("video"); if (ov && o !== w && !ov.paused) ov.pause(); });
+    var v = w.querySelector("video");
+    if (!v) return;
+    if (!v.src && v.dataset.src) v.src = v.dataset.src;
+    var box = v.parentNode;
+    if (!v._wired) {
+      v._wired = true;
+      v.addEventListener("playing", function () { box.classList.add("is-video"); });
+      v.addEventListener("error", function () { box.classList.remove("is-video"); });
+    }
+    try { v.currentTime = 0; } catch (e) {}
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
   function liveFor(w) {
     var v = w.querySelector(".im-view"), href = w.getAttribute("href");
     if (!href || !v) return null;
@@ -54,7 +69,7 @@
   function set(i) {
     if (i === cur) return;
     cur = i; loopT0 = performance.now();
-    if (wins[i]) liveFor(wins[i]);
+    if (wins[i]) playFor(wins[i]);
     chs.forEach(function (c, k) { c.classList.toggle("on", k === i); c.classList.toggle("past", k < i); });
     wins.forEach(function (w, k) { w.classList.toggle("on", k === i); if (w.tagName === "A") w.tabIndex = k === i ? 0 : -1; });
     rail.forEach(function (li, k) { li.classList.toggle("on", k === i); li.classList.toggle("done", k < i); });
@@ -88,6 +103,7 @@
     /* a página da marca da frente rola de cima a baixo enquanto ela está no palco */
     var wf = wins[i];
     if (wf) {
+      if (wf.querySelector(".im-view.is-video")) return;
       var fr = wf.querySelector("iframe");
       if (fr && wf.querySelector(".im-view.is-live")) {
         try {
