@@ -9,7 +9,7 @@
     anmar:    { mask: "img/logos/anmar.svg", bg: "#880D1B", fg: "#EAD7CF" },
     criteria: { mask: "img/logos/criteria.png", bg: "#141613", fg: "#FFFFFF", ratio: 3.4 },
     artesa:   { t: "Artesã", s: "Farmácia de manipulação", f: "art", bg: "#1E5A8C", fg: "#FFFFFF" },
-    yroayk:   { t: "YROAYK", s: "Supermercados", f: "yro", bg: "#11130F", fg: "#D7E44B" },
+    yroyak:   { mask: "img/logos/yroyak.png", img: true, bg: "#1E4FB4", fg: "#b9c4dc", ratio: 3.3 },
     pagotto:  { t: "Angelo Pagotto", s: "Dr. · Avaliação 360°", f: "pag", bg: "#0B6B66", fg: "#F3E6CC" },
     jampro:   { t: "JAM PRO", s: "Vanderlei Perdigão", f: "jam", bg: "#11130F", fg: "#F4F6F0" },
     medprev:  { mask: "img/logos/medprev.png", bg: "#0B6A43", fg: "#FFFFFF" },
@@ -25,8 +25,9 @@
     var face = b.mask
       ? '<i class="lg-m" style="-webkit-mask-image:url(' + b.mask + ');mask-image:url(' + b.mask + ')"></i>'
       : '<span class="lg-t lg-' + b.f + '"><b>' + esc(b.t) + "</b>" + (b.s ? "<small>" + esc(b.s) + "</small>" : "") + "</span>";
+    var front = b.img ? '<i class="lg-img" style="background-image:url(' + b.mask + ')"></i>' : face;
     var layers = "";
-    for (var i = 0; i < N; i++) layers += '<span class="lg-l' + (i === N - 1 ? " f" : "") + '" style="--k:' + (i / (N - 1)).toFixed(3) + ";--z:" + (i - N + 1) + '" aria-hidden="' + (i === N - 1 ? "false" : "true") + '">' + face + "</span>";
+    for (var i = 0; i < N; i++) layers += '<span class="lg-l' + (i === N - 1 ? " f" : "") + '" style="--k:' + (i / (N - 1)).toFixed(3) + ";--z:" + (i - N + 1) + '" aria-hidden="' + (i === N - 1 ? "false" : "true") + '">' + (i === N - 1 ? front : face) + "</span>";
     return '<span class="lg3d ' + (cls || "") + '" style="--bg:' + b.bg + ";--fg:" + b.fg + (b.dz ? ";--dz:" + b.dz : "") + '"><span class="lg-rig">' + layers + "</span></span>";
   }
   window.Logo3D = { html: html, brands: B };
