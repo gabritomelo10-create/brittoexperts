@@ -277,7 +277,7 @@
       var max = Math.max.apply(null, Object.keys(pts).map(function (k) { return pts[k]; }));
       var top = ordem.slice().reverse().filter(function (k) { return pts[k] === max; })[0];
       var z = zonas[top];
-      var msg = "Olá! Fiz a demonstração da Matriz de Genialidade no site da BRITTO* Experts e meu resultado foi " + z.nome + ". Quero fazer a Matriz completa.";
+      var msg = "Olá! Fiz a demonstração da Matriz de Genialidade no site da BRITTO* GROUP e meu resultado foi " + z.nome + ". Quero fazer a Matriz completa.";
       quiz.innerHTML = '<span class="q">Sua zona de genialidade</span><span class="res-zona">' + esc(z.nome) + '</span><p class="res-txt">' + esc(z.txt) + '</p><div class="res-sug">' + z.sug.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join("") + '</div><div class="btns" style="margin-top:auto"><a class="btn" target="_blank" rel="noopener" href="' + waLink(msg) + '">Fazer a Matriz completa <span class="arr">→</span></a><button type="button" class="btn ghost" id="refazer">Refazer</button></div>';
       document.getElementById("refazer").addEventListener("click", function () { idx = 0; pts = { E: 0, C: 0, T: 0, H: 0 }; ordem = []; render(); });
     }
