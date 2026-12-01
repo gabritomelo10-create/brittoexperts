@@ -29,16 +29,15 @@
   /* Para editar: "video" aceita um link do YouTube/Vimeo (embed) ou um .mp4; "onde" é o evento ou cidade. */
   var DATA = {
     branding: [
-      { t: "Suysei", k: "Restaurante japonês", logo: "img/logos/suysei.svg", bg: "#BC1621", fg: "#F2E9E4", gal: ["suysei-1", "suysei-2", "suysei-3", "suysei-4"], caps: ["Fachada", "Sacola take away", "Cardápio", "Dólmã"], d: "Do manifesto à lenda da carpa: uma travessia do Japão ao Brasil virou marca, com selo, paleta, pattern e todas as aplicações.", list: ["Conceito e manifesto", "Logotipo em 4 versões", "Paleta, tipografia e pattern", "Aplicações em 3D"], url: A + "Be13QYdzxBhyNq77YZWPmJ" },
-      { t: "AVRA", k: "Incorporadora · Boa Vista", logo: "img/logos/avra.svg", bg: "#263B32", fg: "#F2EBDD", gal: ["avra-1", "avra-2", "avra-3", "avra-4"], caps: ["Pavilhão de vendas", "Recepção", "Portfólio", "Placa de obra"], d: "Nome, conceito e assinatura de uma incorporadora de alto padrão, com o pattern BR20 e um guia de identidade interativo.", list: ["Nome e conceito", "Assinatura revisada", "Pattern BR20", "Aplicações físicas e digitais"], url: A + "8chGvoZNMAMJ2tT4Hkow6w" },
-      { t: "AnMar Lovers", k: "Love store", logo: "img/logos/anmar.svg", bg: "#880D1B", fg: "#EAD7CF", gal: ["anmar-1", "anmar-2", "anmar-3", "anmar-4"], caps: ["Letreiro", "Presente", "Loja", "Cartão"], d: "Do primeiro traço do coração à cereja que vira o “O” de LOVERS: brandbook, estúdio 3D e kit com 80 peças.", list: ["Construção do logo", "Símbolo em 3D", "Pattern e ícones", "Kit com 80 peças"], url: A + "VaAQndQ4W439EeGCAFvQdd" },
+      { t: "Suysei", k: "Restaurante japonês", logo: "img/logos/suysei.svg", brand: "suysei", bg: "#BC1621", fg: "#F2E9E4", gal: ["suysei-1", "suysei-2", "suysei-3", "suysei-4"], caps: ["Fachada", "Sacola take away", "Cardápio", "Dólmã"], d: "Do manifesto à lenda da carpa: uma travessia do Japão ao Brasil virou marca, com selo, paleta, pattern e todas as aplicações.", list: ["Conceito e manifesto", "Logotipo em 4 versões", "Paleta, tipografia e pattern", "Aplicações em 3D"], url: A + "Be13QYdzxBhyNq77YZWPmJ" },
+      { t: "AVRA", k: "Incorporadora · Boa Vista", logo: "img/logos/avra.svg", brand: "avra", bg: "#263B32", fg: "#F2EBDD", gal: ["avra-1", "avra-2", "avra-3", "avra-4"], caps: ["Pavilhão de vendas", "Recepção", "Portfólio", "Placa de obra"], d: "Nome, conceito e assinatura de uma incorporadora de alto padrão, com o pattern BR20 e um guia de identidade interativo.", list: ["Nome e conceito", "Assinatura revisada", "Pattern BR20", "Aplicações físicas e digitais"], url: A + "8chGvoZNMAMJ2tT4Hkow6w" },
+      { t: "AnMar Lovers", k: "Love store", logo: "img/logos/anmar.svg", brand: "anmar", bg: "#880D1B", fg: "#EAD7CF", gal: ["anmar-1", "anmar-2", "anmar-3", "anmar-4"], caps: ["Letreiro", "Presente", "Loja", "Cartão"], d: "Do primeiro traço do coração à cereja que vira o “O” de LOVERS: brandbook, estúdio 3D e kit com 80 peças.", list: ["Construção do logo", "Símbolo em 3D", "Pattern e ícones", "Kit com 80 peças"], url: A + "VaAQndQ4W439EeGCAFvQdd" },
       { t: "A sua marca", k: "Próximo case", cta: true, d: "Imersão, moodboard, identidade, desdobramentos e guia de marca, como nos cases ao lado.", wa: "Olá! Quero criar (ou renovar) a minha marca com a BRITTO*." }
     ],
     marketing: [
-      { t: "Artesã", k: "Farmácia de manipulação", tone: 0 },
-      { t: "Yroayk", k: "Supermercados", tone: 1 },
-      { t: "Clínica Anmar", k: "Clínica", tone: 2 },
-      { t: "Dr. Angelo Pagotto", k: "Saúde · médico", tone: 3 },
+      { t: "Artesã", k: "Farmácia de manipulação", brand: "artesa" },
+      { t: "Yroayk", k: "Supermercados", brand: "yroayk" },
+      { t: "Dr. Angelo Pagotto", k: "Saúde · médico", brand: "pagotto" },
       { t: "Você", k: "Próximo cliente", cta: true, wa: "Olá! Quero que a BRITTO* cuide do marketing da minha empresa." }
     ],
     sites: [
@@ -54,12 +53,23 @@
       { t: "Roberta Gaspar", k: "Mentora All In Club", img: "img/palestrantes/roberta-gaspar.jpg", speaker: true, talk: "", about: "Mentora do All In Club.", onde: "", video: "" },
       { t: "Luis Cunha", k: "CSO All In Consultoria · Mentor All In Club", img: "img/palestrantes/luis-cunha.jpg", speaker: true, talk: "", about: "CSO da All In Consultoria e mentor do All In Club.", onde: "", video: "" },
       { t: "Angel Davis", k: "Barbeiro · Método PDV", img: "img/palestrantes/angel.jpg", speaker: true, talk: "Método PDV: Performance de Verdade", about: "Barbeiro e mentor de barbeiros, criador do Método PDV e da Imersão G.A.P. Barbeiros.", onde: "", video: "" },
+      { t: "Ricardo Feitoza", k: "Mr. Feitoza Barbearia · Mentor GDV", img: "img/palestrantes/ricardo-feitoza.jpg", speaker: true, talk: "", about: "Founder da Mr. Feitoza Barbearia e mentor GDV, ao lado de Angel Davis na Imersão G.A.P. Barbeiros.", onde: "", video: "" },
+      { t: "Dra. Alana Oliveira", k: "Harmonização facial", img: "img/palestrantes/alana-oliveira.jpg", speaker: true, talk: "", about: "Especialista em harmonização facial, à frente da clínica Alana Oliveira.", onde: "", video: "" },
+      { t: "Morgana Leal", k: "Marca pessoal", img: "img/palestrantes/morgana-leal.jpg", speaker: true, talk: "", about: "Estrategista de marca pessoal.", onde: "", video: "" },
+      { t: "Djalma Neto", k: "Founder Sushi Ponta Negra", ini: "DN", speaker: true, talk: "História e bastidores do Sushi Ponta Negra", about: "Founder do Sushi Ponta Negra, Joya Sushi e Mori Izakaya.", onde: "", video: "" },
+      { t: "Marcus Evangelista", k: "CEO Exithus Consultoria", ini: "ME", speaker: true, talk: "Domine as redes sociais e venda mais", about: "CEO da Exithus Consultoria.", onde: "", video: "" },
+      { t: "Rafael Amorim", k: "CSO Pará Cabos · Host Wow Cast", ini: "RA", speaker: true, talk: "", about: "CSO da Pará Cabos e host do Wow Cast.", onde: "", video: "" },
       { t: "Luiz Eduardo Leal", k: "Co-founder RUMO MKT", ini: "LE", speaker: true, talk: "IA gera vendas e eu posso provar", about: "Co-founder da RUMO MKT, estratégias em marketing digital.", onde: "", video: "" },
-      { t: "Rodrigo Omena", k: "Advogado · tráfego para advogados", ini: "RO", speaker: true, talk: "O advogado que não vende está desaparecido", about: "Advogado e especialista em redes sociais e tráfego para advogados.", story: "A palestra inteira contada como um caso policial: o desaparecimento é anunciado como uma ocorrência, a plateia investiga as pistas e o caso é resolvido com o método de captação.", onde: "", video: "" }
+      { t: "Rodrigo Omena", k: "Advogado · tráfego para advogados", ini: "RO", speaker: true, talk: "O advogado que não vende está desaparecido", about: "Advogado e especialista em redes sociais e tráfego para advogados.", story: "A palestra inteira contada como um caso policial: o desaparecimento é anunciado como uma ocorrência, a plateia investiga as pistas e o caso é resolvido com o método de captação.", onde: "", video: "" },
+      { t: "+100 experts", k: "E o próximo pode ser você", cta: true, d: "Mais de 100 especialistas já subiram ao palco com a BRITTO*: conteúdo, narrativa, visual e ensaio até o dia da palestra.", wa: "Olá! Quero levar a minha palestra ao palco com a BRITTO*." }
     ],
     pitches: [
-      { t: "Medprev Manaus", k: "Pitch · Juan Campos", case: true, d: "Pitch para franqueado estruturado com as três mentorias do Método C.N.V.: os números certos, uma narrativa com virada e um visual à altura da marca.", list: ["Conteúdo", "Narrativa", "Visual"] },
-      { t: "Grupo Gerber · 25 anos", k: "Convenção", case: true, d: "Abertura com o tema De Volta para o Futuro: no vídeo, o carro do fundador vira um DeLorean, a viagem no tempo conta a história do grupo e ele entra ao vivo tocando guitarra.", list: ["Roteiro da abertura", "Vídeo", "Apresentação"] },
+      { t: "Jam Pro", k: "Vanderlei Perdigão", brand: "jampro", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "Critério Energia Solar", k: "Apresentação comercial", brand: "criteria", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "Medprev", k: "Pitch · franquia Manaus", brand: "medprev", d: "Pitch para franqueado estruturado com as três mentorias do Método C.N.V.: os números certos, uma narrativa com virada e um visual à altura da marca.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "Vestis Consultoria", k: "Fábio Castelo", brand: "vestis", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "Mary Kay", k: "Apresentação de venda", brand: "marykay", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "TT Ateliê Sucré", k: "Apresentação de venda", brand: "tt", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
       { t: "A sua apresentação", k: "Próximo pitch", cta: true, d: "Pitches, apresentações comerciais e convenções que convencem em poucos minutos.", wa: "Olá! Quero uma apresentação de venda ou pitch com a BRITTO*." }
     ]
   };
@@ -83,9 +93,10 @@
     (DATA[arm] || []).forEach(function (it, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "sat sat-" + arm + (it.cta ? " sat-cta" : "") + (it.speaker ? " sat-p" : "") + (it.case ? " sat-case" : "") + (it.logo ? " sat-brand" : "");
+      b.className = "sat sat-" + arm + (it.cta ? " sat-cta" : "") + (it.speaker ? " sat-p" : "") + (it.case ? " sat-case" : "") + (it.brand ? " sat-brand" : "");
       b.style.setProperty("--i", i);
-      var media = it.logo ? '<span class="sat-logo" style="--bg:' + it.bg + ';--fg:' + it.fg + '"><span class="sl-emb"><i style="-webkit-mask-image:url(' + it.logo + ');mask-image:url(' + it.logo + ')"></i></span></span>'
+      var lb = it.brand && window.Logo3D && window.Logo3D.brands[it.brand];
+      var media = lb ? '<span class="sat-logo" style="--bg:' + lb.bg + ';--fg:' + lb.fg + '">' + window.Logo3D.html(it.brand) + "</span>"
         : it.img ? '<span class="sat-img" style="background-image:url(' + it.img + ')"></span>'
         : it.ini ? '<span class="sat-ini">' + esc(it.ini) + '</span>'
         : it.ui ? uiMini(it.ui) : it.cta ? '<span class="sat-plus">+</span>'
@@ -116,7 +127,7 @@
     var list = it.list || (arm === "marketing" ? ["Estratégia de marketing", "Produção de conteúdo", "Design de alto nível", "Animações"] : []);
     document.getElementById("gal-list").innerHTML = list.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("");
     if (it.gal) {
-      gMedia.innerHTML = '<div class="gm-main gm-cover" style="--bg:' + it.bg + ';--fg:' + it.fg + '"><span class="sl-emb"><i style="-webkit-mask-image:url(' + it.logo + ');mask-image:url(' + it.logo + ')"></i></span><img src="img/marcas/' + it.gal[0] + '.webp" alt="' + esc(it.t + ": " + it.caps[0]) + '"></div><div class="gm-thumbs">' +
+      gMedia.innerHTML = '<div class="gm-main gm-cover gm-lg" style="--bg:' + it.bg + ';--fg:' + it.fg + '">' + (window.Logo3D ? window.Logo3D.html(it.brand) : "") + '<img src="img/marcas/' + it.gal[0] + '.webp" alt="' + esc(it.t + ": " + it.caps[0]) + '"></div><div class="gm-thumbs">' +
         it.gal.map(function (g, i) { return '<button type="button" class="' + (i ? "" : "on") + '" data-i="' + i + '"><img src="img/marcas/' + g + '.webp" alt="' + esc(it.caps[i]) + '"></button>'; }).join("") + "</div>";
       gMedia.querySelectorAll(".gm-thumbs button").forEach(function (tb) {
         tb.addEventListener("click", function () {
@@ -128,6 +139,7 @@
       });
     } else if (it.img) gMedia.innerHTML = '<div class="gm-main gm-p"><img src="' + it.img + '" alt="' + esc(it.t) + '"></div>';
     else if (it.ui) gMedia.innerHTML = '<div class="gm-main gm-ui">' + uiMini(it.ui) + "</div>";
+    else if (it.brand && window.Logo3D) gMedia.innerHTML = '<div class="gm-main gm-cover gm-lg" style="--bg:' + window.Logo3D.brands[it.brand].bg + '">' + window.Logo3D.html(it.brand) + "</div>";
     else gMedia.innerHTML = '<div class="gm-main gm-ast"><img src="img/brand/simbolo-limao.svg" alt=""></div>';
     var links = "";
     if (it.url) links += '<a class="btn magnet" href="' + it.url + '" target="_blank" rel="noopener">Ver a apresentação da marca <span class="arr">↗</span></a>';
@@ -201,23 +213,25 @@
       place(el, W / 2 - tot / 2 + j * (dw + gap) - (c.w - dw) / 2, H - c.h * ds - (mob ? 80 : 92) - (c.h - c.h * ds) / 2, ds, 0.85, 4);
     });
     // cases ao redor: em colunas dos dois lados do braço em foco (no celular, grade embaixo)
-    var n = sats.length, rowH = [];
-    sats.forEach(function (e, i) { var r = Math.floor(i / 2); rowH[r] = Math.max(rowH[r] || 0, e.offsetHeight); });
+    var n = sats.length, cps = mob ? 1 : n > 10 ? 3 : n > 6 ? 2 : 1;
+    satsEl.classList.toggle("dense", cps > 1); satsEl.classList.toggle("dense3", cps > 2);
     var fEl = sec.querySelector(".icard.focus"), fwid = fEl ? fEl.offsetWidth : c.w;
-    var nl = Math.ceil(n / 2), nr = n - nl, colH = [0, 0];
-    sats.forEach(function (e, i) { colH[i < nl ? 0 : 1] += e.offsetHeight + 14; });
-    var acc = [0, 0];
+    var nl = Math.ceil(n / 2), colH = [0, 0], rowH = [[], []];
+    sats.forEach(function (e, i) { var side = i < nl ? 0 : 1, j = side ? i - nl : i, r = Math.floor(j / cps); rowH[side][r] = Math.max(rowH[side][r] || 0, e.offsetHeight); });
+    [0, 1].forEach(function (sd) { rowH[sd].forEach(function (h) { colH[sd] += h + 14; }); });
     sats.forEach(function (el, i) {
-      var sw = el.offsetWidth, sh = el.offsetHeight, x, y;
+      var sw = el.offsetWidth, x, y;
       if (mob) {
         satsEl.style.setProperty("--sy", (H * 0.05 + focusH() + 14).toFixed(0) + "px");
         x = 0; y = 0;
       } else {
-        var side = i < nl ? 0 : 1, gapX = Math.min(70, W * 0.04);
-        var avail = H - 120 - 70, top = Math.max(70, 70 + (avail - colH[side]) / 2);
-        x = side ? W / 2 + fwid / 2 + gapX : W / 2 - fwid / 2 - gapX - sw;
-        x += (side ? 1 : -1) * (Math.sin((acc[side] / Math.max(colH[side], 1)) * Math.PI) * 26);
-        y = top + acc[side]; acc[side] += sh + 14;
+        var side = i < nl ? 0 : 1, j = side ? i - nl : i, col = j % cps, row = Math.floor(j / cps), gapX = Math.min(70, W * 0.04);
+        var avail = H - 120 - 70, top = Math.max(70, 70 + (avail - colH[side]) / 2), yy = 0;
+        for (var r = 0; r < row; r++) yy += rowH[side][r] + 14;
+        var off = col * (sw + 12);
+        x = side ? W / 2 + fwid / 2 + gapX + off : W / 2 - fwid / 2 - gapX - sw - off;
+        x += (side ? 1 : -1) * (Math.sin((yy / Math.max(colH[side], 1)) * Math.PI) * (cps > 1 ? 12 : 26));
+        y = top + yy;
       }
       el.style.setProperty("--x", x.toFixed(1) + "px"); el.style.setProperty("--y", y.toFixed(1) + "px");
     });

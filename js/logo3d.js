@@ -1,0 +1,67 @@
+/* Logos 3D flutuantes: o desenho da marca é empilhado em camadas (extrusão em CSS 3D),
+   balança sozinho, segue o mouse e dá uma volta no hover.
+   Marcas com arquivo vetorial usam "mask"; as demais são montadas em tipografia ("t"). */
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var B = {
+    suysei:   { mask: "img/logos/suysei.svg", bg: "#BC1621", fg: "#F2E9E4" },
+    avra:     { mask: "img/logos/avra.svg", bg: "#263B32", fg: "#F2EBDD" },
+    anmar:    { mask: "img/logos/anmar.svg", bg: "#880D1B", fg: "#EAD7CF" },
+    criteria: { mask: "img/logos/criteria.png", bg: "#141613", fg: "#FFFFFF", ratio: 3.4 },
+    artesa:   { t: "Artesã", s: "Farmácia de manipulação", f: "art", bg: "#1E5A8C", fg: "#FFFFFF" },
+    yroayk:   { t: "YROAYK", s: "Supermercados", f: "yro", bg: "#11130F", fg: "#D7E44B" },
+    pagotto:  { t: "Angelo Pagotto", s: "Dr. · Avaliação 360°", f: "pag", bg: "#0B6B66", fg: "#F3E6CC" },
+    jampro:   { t: "JAM PRO", s: "Vanderlei Perdigão", f: "jam", bg: "#11130F", fg: "#F4F6F0" },
+    medprev:  { t: "medprev", s: "Consultas e exames", f: "med", bg: "#F4F6F0", fg: "#0E4C92" },
+    vestis:   { t: "VESTIS", s: "Consultoria", f: "ves", bg: "#1B1B1B", fg: "#D9C7A3" },
+    marykay:  { t: "Mary Kay", s: "", f: "mk", bg: "#F6D9E1", fg: "#1A1A1A", dz: "0.5px" },
+    tt:       { t: "TT", s: "Ateliê Sucré", f: "tt", bg: "#7A0E14", fg: "#E8C66A", dz: "0.9px" }
+  };
+  var N = 9;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function html(key, cls) {
+    var b = B[key];
+    if (!b) return "";
+    var face = b.mask
+      ? '<i class="lg-m" style="-webkit-mask-image:url(' + b.mask + ');mask-image:url(' + b.mask + ')"></i>'
+      : '<span class="lg-t lg-' + b.f + '"><b>' + esc(b.t) + "</b>" + (b.s ? "<small>" + esc(b.s) + "</small>" : "") + "</span>";
+    var layers = "";
+    for (var i = 0; i < N; i++) layers += '<span class="lg-l' + (i === N - 1 ? " f" : "") + '" style="--k:' + (i / (N - 1)).toFixed(3) + ";--z:" + (i - N + 1) + '" aria-hidden="' + (i === N - 1 ? "false" : "true") + '">' + face + "</span>";
+    return '<span class="lg3d ' + (cls || "") + '" style="--bg:' + b.bg + ";--fg:" + b.fg + (b.dz ? ";--dz:" + b.dz : "") + '"><span class="lg-rig">' + layers + "</span></span>";
+  }
+  window.Logo3D = { html: html, brands: B };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-brand]"), function (el) {
+    var b = B[el.getAttribute("data-brand")];
+    if (!b) return;
+    el.style.setProperty("--bg", b.bg); el.style.setProperty("--fg", b.fg);
+    el.innerHTML = html(el.getAttribute("data-brand"));
+  });
+
+  /* movimento: um laço só para todos os logos visíveis */
+  var mx = innerWidth / 2, my = innerHeight / 2, t0 = performance.now();
+  window.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+  document.addEventListener("mouseover", function (e) {
+    var host = e.target.closest && e.target.closest("button, a, .pt-case");
+    if (!host) return;
+    var lg = host.querySelector(".lg3d");
+    if (!lg || host.contains(e.relatedTarget)) return;
+    lg.classList.remove("spin"); void lg.offsetWidth; lg.classList.add("spin");
+  });
+  function frame(now) {
+    requestAnimationFrame(frame);
+    var t = (now - t0) / 1000, els = document.querySelectorAll(".lg3d");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], r = el.getBoundingClientRect();
+      if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = Math.max(-1, Math.min(1, (mx - cx) / 600)), dy = Math.max(-1, Math.min(1, (my - cy) / 600));
+      var ry = (reduce ? 0 : Math.sin(t * 0.8 + i * 1.7) * 16) + dx * 26;
+      var rx = (reduce ? 0 : Math.cos(t * 0.6 + i) * 7) - dy * 20;
+      var fy = reduce ? 0 : Math.sin(t * 1.3 + i * 0.9) * 4;
+      el.style.setProperty("--ry", ry.toFixed(1) + "deg");
+      el.style.setProperty("--rx", rx.toFixed(1) + "deg");
+      el.style.setProperty("--fy", fy.toFixed(1) + "px");
+    }
+  }
+  requestAnimationFrame(frame);
+})();
