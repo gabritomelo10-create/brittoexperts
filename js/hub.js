@@ -46,7 +46,8 @@
       { t: "CRM", k: "Cada contato vira lead", ui: "crm" },
       { t: "Gestão", k: "Números do negócio ao vivo", ui: "gestao" },
       { t: "Plataforma de ensino", k: "Cursos e área de membros", ui: "ead" },
-      { t: "Pagamentos", k: "Pix, cartão e assinatura", ui: "pag" }
+      { t: "Pagamentos", k: "Pix, cartão e assinatura", ui: "pag" },
+      { t: "Realidade aumentada", k: "Livros, embalagens e eventos que ganham vida", ui: "ar" }
     ],
     palestras: [
       { t: "Ícaro Gaspar", k: "CEO All In Consultoria · Mentor All In Club", img: "img/palestrantes/icaro-gaspar.jpg", speaker: true, talk: "All In Faixa Preta", about: "Fundador e CEO do Grupo All In, advisor, mentor de negócios, palestrante e escritor.", onde: "", video: "" },
@@ -61,22 +62,29 @@
       { t: "Rafael Amorim", k: "CSO Pará Cabos · Host Wow Cast", ini: "RA", speaker: true, talk: "", about: "CSO da Pará Cabos e host do Wow Cast.", onde: "", video: "" },
       { t: "Luiz Eduardo Leal", k: "Co-founder RUMO MKT", ini: "LE", speaker: true, talk: "IA gera vendas e eu posso provar", about: "Co-founder da RUMO MKT, estratégias em marketing digital.", onde: "", video: "" },
       { t: "Rodrigo Omena", k: "Advogado · tráfego para advogados", ini: "RO", speaker: true, talk: "O advogado que não vende está desaparecido", about: "Advogado e especialista em redes sociais e tráfego para advogados.", story: "A palestra inteira contada como um caso policial: o desaparecimento é anunciado como uma ocorrência, a plateia investiga as pistas e o caso é resolvido com o método de captação.", onde: "", video: "" },
-      { t: "Javier Hernandez", k: "Barbeiro · G.A.P. Barbeiros", img: "img/palestrantes/javier-hernandez.jpg", speaker: true, talk: "Imersão G.A.P. Barbeiros", about: "Barbeiro e mentor, ao lado de Ricardo Feitoza e Angel Davis na Imersão G.A.P. Barbeiros.", onde: "", video: "" },
-      { t: "Jacqueline Guedes", k: "ENPOWER · Clube das CEOs", ini: "JG", speaker: true, talk: "", about: "Founder da ENPOWER Palestras de Sucesso e do Clube das CEOs.", onde: "", video: "" },
-      { t: "Juan Campos", k: "Franqueado Medprev Manaus", ini: "JC", speaker: true, talk: "Pitch Medprev Manaus", about: "Franqueado Medprev em Manaus.", onde: "", video: "" },
+      { t: "Jacqueline Guedes", k: "ENPOWER · Clube das CEOs", img: "img/palestrantes/jacqueline-guedes.jpg", speaker: true, talk: "", about: "Founder da ENPOWER Palestras de Sucesso e do Clube das CEOs.", onde: "", video: "" },
+      { t: "Alberto Martin", k: "Linguagem de Influência", img: "img/palestrantes/alberto-martin.jpg", speaker: true, talk: "", about: "Especialista em linguagem de influência e liderança.", onde: "", video: "" },
+      { t: "Blenda Abrahão", k: "Expert BRITTO*", img: "img/palestrantes/blenda-abrahao.jpg", speaker: true, talk: "", about: "Parceira estratégica da BRITTO*.", onde: "", video: "" },
       { t: "+100 experts", k: "Brasil · Japão · EUA · Portugal", cta: true, d: "Mais de 100 especialistas em 4 países (Brasil, Japão, Estados Unidos e Portugal) já subiram ao palco com a BRITTO*: conteúdo, narrativa, visual e ensaio até o dia da palestra.", wa: "Olá! Quero levar a minha palestra ao palco com a BRITTO*." }
     ],
     pitches: [
-      { t: "Jam Pro", k: "Vanderlei Perdigão", brand: "jampro", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "JAN PRO", k: "Vanderlei Perdigão", brand: "jampro", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
       { t: "Critério Energia Solar", k: "Apresentação comercial", brand: "criteria", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
-      { t: "Medprev", k: "Pitch · franquia Manaus", brand: "medprev", d: "Pitch para franqueado estruturado com as três mentorias do Método C.N.V.: os números certos, uma narrativa com virada e um visual à altura da marca.", list: ["Conteúdo", "Narrativa", "Visual"] },
-      { t: "Vestis Consultoria", k: "Fábio Castelo", brand: "vestis", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "Medprev", k: "Pitch · franquia Manaus", brand: "medprev", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "VX Consultoria", k: "Fábio Castello", brand: "vx", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
       { t: "Mary Kay", k: "Apresentação de venda", brand: "marykay", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
       { t: "TT Ateliê Sucré", k: "Apresentação de venda", brand: "tt", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "+Proteção", k: "Apresentação comercial", brand: "protecao", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "All In", k: "Apresentação comercial", brand: "allin", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "KNN Idiomas", k: "Proposta comercial", brand: "knn", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "MLP Law", k: "Apresentação comercial", brand: "mlplaw", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "Rumo MKT", k: "Apresentação comercial", brand: "rumo", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
+      { t: "Editora Waymaker", k: "Pitch", brand: "waymaker", d: "Apresentação de venda com roteiro, design dos slides e ensaio, construída com as três mentorias do Método C.N.V.", list: ["Conteúdo", "Narrativa", "Visual"] },
       { t: "A sua apresentação", k: "Próximo pitch", cta: true, d: "Pitches, apresentações comerciais e convenções que convencem em poucos minutos.", wa: "Olá! Quero uma apresentação de venda ou pitch com a BRITTO*." }
     ]
   };
   var SITE_D = {
+    ar: "Experiências em realidade aumentada: o celular aponta para o livro, a embalagem ou o palco e o conteúdo ganha vida em 3D.",
     site: "Design de alto nível que carrega rápido, funciona no celular e leva o visitante até o contato.",
     agenda: "O cliente escolhe o horário no site; a agenda confirma e avisa pelo WhatsApp.",
     crm: "Cada formulário e conversa vira um lead com histórico, etapa do funil e lembretes.",
@@ -85,7 +93,7 @@
     pag: "Pix, cartão e assinaturas direto no site, com recibo automático."
   };
   function uiMini(kind) {
-    var m = { site: '<i class="u-hero"></i><i class="u-btn"></i>', agenda: '<i class="u-cal">' + new Array(15).join("<b></b>") + "</i>", crm: '<i class="u-rows"><b></b><b></b><b></b></i>', gestao: '<i class="u-bars"><b></b><b></b><b></b><b></b><b></b></i>', ead: '<i class="u-course"><b></b><b></b><b></b></i><i class="u-prog"></i>', pag: '<i class="u-card"></i><i class="u-btn"></i>' };
+    var m = { site: '<i class="u-hero"></i><i class="u-btn"></i>', agenda: '<i class="u-cal">' + new Array(15).join("<b></b>") + "</i>", crm: '<i class="u-rows"><b></b><b></b><b></b></i>', gestao: '<i class="u-bars"><b></b><b></b><b></b><b></b><b></b></i>', ead: '<i class="u-course"><b></b><b></b><b></b></i><i class="u-prog"></i>', pag: '<i class="u-card"></i><i class="u-btn"></i>', ar: '<i class="u-phone"><b></b></i><i class="u-cube"></i>' };
     return '<span class="sat-ui">' + (m[kind] || "") + "</span>";
   }
 
@@ -283,7 +291,7 @@
           requestAnimationFrame(function () { sats.forEach(function (el) { el.classList.add("in"); }); });
         }, old.length ? 320 : 0);
       } else setTimeout(function () { if (state < 2) { satsEl.innerHTML = ""; sats = []; } }, 320);
-      var dest = { pitches: "pitches", palestras: "decolagem" }[arm];
+      var dest = { palestras: "decolagem" }[arm];
       more.setAttribute("href", "#" + (dest || "inicio"));
       more.textContent = dest ? (arm === "palestras" ? "Ver os +100 experts ↓" : "Ver tudo deste braço ↓") : "";
     }
