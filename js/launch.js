@@ -67,12 +67,12 @@
     if (kEl) kEl.style.display = "none";
 
     // subida: aceleração
-    var lift = map(p, 0.02, 0.66), ry = Math.pow(lift, 2.2) * (H + rocket.offsetHeight + 260);
+    var pext = -r.top / Math.max(1, r.height - innerHeight), lift = reduce ? 0.5 : map(pext, -0.55, 0.62), ry = Math.pow(lift, 2.2) * (H + rocket.offsetHeight + 260);
     var is3d = rocket.classList.contains("is-3d"), e = Math.pow(lift, 1.7);
     window.__lift = reduce ? 0 : lift;
     var vel = Math.max(0, ry - prevRy); prevRy = ry;
     var thrust = 1.1;
-    var pass = map(lift, 0.38, 0.55) * (1 - map(lift, 0.6, 0.78));
+    var pass = map(lift, 0.4, 0.5) * (1 - map(lift, 0.5, 0.62)) * 0.5;
     var shake = pass * 9 * (reduce ? 0 : 1);
     var sx = Math.sin(t * 61) * shake, sy = Math.cos(t * 47) * shake;
     if (is3d) { rocket.style.transform = ""; window.__shk = [sx, sy]; }
@@ -80,7 +80,7 @@
     flame.style.setProperty("--th", thrust.toFixed(3));
     pad.style.display = "none";
     pin.style.setProperty("--flash", (pass * 0.9).toFixed(3));
-    var op = map(p, 0.36, 0.62); window.__orbitP = reduce ? 1 : op; pin.style.setProperty("--op", op.toFixed(3));
+    var op = map(p, 0.22, 0.55); window.__orbitP = reduce ? 1 : op; pin.style.setProperty("--op", op.toFixed(3));
     pin.style.setProperty("--shake", shake.toFixed(2) + "px");
     pin.style.transform = shake ? "translate(" + (sx * 0.4).toFixed(1) + "px," + (sy * 0.4).toFixed(1) + "px)" : "";
 
@@ -102,11 +102,11 @@
     var nx, ny;
     if (is3d && window.__nozzle) { nx = window.__nozzle[0]; ny = window.__nozzle[1]; }
     else { var rr = rocket.getBoundingClientRect(), pr = pin.getBoundingClientRect(); nx = rr.left + rr.width / 2 - pr.left; ny = rr.bottom - pr.top; }
-    if (!reduce && thrust > 0.05 && lift < 0.8 && ny < H + 200) {
+    if (!reduce && lift > 0 && lift < 1 && nx > -200 && nx < W + 200 && ny > -200 && ny < H + 200) {
       var k = Math.round(2 + thrust * 4);
       for (var j = 0; j < k; j++) {
         var ground = ny > H - 30;
-        smoke.push({ x: nx + (Math.random() - 0.5) * 20, y: Math.min(ny, H - 20), vx: (Math.random() - 0.5) * (ground ? 7 : 1.2), vy: ground ? -Math.random() * 0.6 : 1 + Math.random() * 1.5, r: 10 + Math.random() * 16, a: 0.5 });
+        var ex = window.__exh || [0, 1], off = 40 + Math.random() * 60; smoke.push({ x: nx + ex[0] * off + (Math.random() - 0.5) * 20, y: ny + ex[1] * off + (Math.random() - 0.5) * 20, vx: ex[0] * (1.5 + Math.random() * 2) + (Math.random() - 0.5), vy: ex[1] * (1.5 + Math.random() * 2) + (Math.random() - 0.5), r: 12 + Math.random() * 18, a: 0.42 });
       }
     }
     if (smoke.length > 420) smoke.splice(0, smoke.length - 420);
