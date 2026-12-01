@@ -65,7 +65,7 @@
 
   /* ---------- cidades ---------- */
   var cid = ["Brasil", "Japão", "Estados Unidos", "Portugal"] /* 4 países com experts BRITTO* */, ct = document.getElementById("cidades");
-  for (var r = 0; r < 4; r++) cid.forEach(function (c) { var s = document.createElement("span"); s.textContent = c; ct.appendChild(s); });
+  if (ct) for (var r = 0; r < 4; r++) cid.forEach(function (c) { var s = document.createElement("span"); s.textContent = c; ct.appendChild(s); });
 
   /* ---------- títulos divididos em palavras ---------- */
   document.querySelectorAll("[data-split]").forEach(function (el) {

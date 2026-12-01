@@ -12,6 +12,8 @@
     // tela de apresentação com gráfico: pitches
     deck: "M2 3h20v2h-1v11H3V5H2ZM5 5v9h14V5ZM7 12h2V9H7ZM10.5 12h2V7h-2ZM14 12h2V10h-2ZM11 16h2v3.2l3.2 2.3-1.2 1.6-3-2.2-3 2.2-1.2-1.6L11 19.2Z",
     // microfone: palestras
+    // tela com play: design e motion
+    motion: "M1.5 3.5h21v14h-21ZM3.5 5.5v10h17v-10ZM9.6 7.6v5.8l5-2.9ZM6 19.5h12v1.8H6Z",
     mic: "M9 1.5h6v10.3a3 3 0 0 1-6 0ZM4.8 10.8h2.1a5.1 5.1 0 0 0 10.2 0h2.1a7.2 7.2 0 0 1-6.15 7.1V20.5h3.2v2H7.75v-2h3.2v-2.6a7.2 7.2 0 0 1-6.15-7.1Z"
   };
   var N = 12;

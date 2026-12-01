@@ -19,9 +19,29 @@
     dpr = Math.min(2, window.devicePixelRatio || 1);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    r = Math.min(W, H) * 0.44;
+    r = Math.min(W * (W < 700 ? 0.3 : 0.25), H * 0.36);
   }
   size(); window.addEventListener("resize", size);
+
+  /* experts em órbita: dois anéis girando em sentidos opostos, ligados a um ponto do Brasil */
+  var pinsEl = document.getElementById("gpins"), spk = (window.BRITTO && window.BRITTO.palestrantes) || [];
+  var br = []; for (var q = 0; q < D.length; q += 3) if (D[q + 2] === 1) br.push([D[q], D[q + 1]]);
+  function escH(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var pins = !pinsEl ? [] : spk.map(function (p, i) {
+    var el = document.createElement("button");
+    el.type = "button"; el.className = "gpin" + (p.foto ? "" : " no-photo");
+    var ini = p.nome.replace(/^(Dr|Dra)\.\s+/, "").split(" ").slice(0, 2).map(function (w) { return w[0]; }).join("");
+    el.innerHTML = '<span class="gpin-av">' + (p.foto ? '<img src="img/palestrantes/' + escH(p.foto) + '" alt="" loading="lazy" decoding="async">' : "<b>" + escH(ini) + "</b>") + '</span><span class="gpin-t"><b>' + escH(p.nome) + "</b><small>" + escH(p.papel.split(" · ")[0]) + "</small></span>";
+    el.setAttribute("aria-label", p.nome + ", " + p.papel);
+    pinsEl.appendChild(el);
+    var ring = i % 2, idx = Math.floor(i / 2), cnt = Math.ceil((spk.length - ring) / 2);
+    return { el: el, ring: ring, a: (idx / cnt) * Math.PI * 2 + ring * 0.4, anchor: br[(i * 37) % br.length], x: 0, y: 0, front: false };
+  });
+  var orbit = 0, hoverPins = false;
+  if (pinsEl) {
+    pinsEl.addEventListener("pointerover", function (e) { if (e.target.closest(".gpin")) hoverPins = true; });
+    pinsEl.addEventListener("pointerout", function (e) { if (!pinsEl.contains(e.relatedTarget) || !e.relatedTarget.closest(".gpin")) hoverPins = false; });
+  }
 
   // rotação: lon0 (centro) e lat0 (inclinação)
   var rot = { lon: -40, lat: 12 }, goal = null, focus = 0, last = 0, drag = false, px = 0, py = 0;
@@ -109,6 +129,32 @@
       ctx.stroke();
     });
     ctx.restore();
+    // experts em órbita
+    if (!reduce && !hoverPins) orbit += 0.0016;
+    var mob = W < 700;
+    pins.forEach(function (pn) {
+      var a = pn.a + (pn.ring ? -orbit * 1.3 : orbit);
+      var RX = pn.ring ? Math.min(W * 0.36, r * 1.75) : Math.min(W * (mob ? 0.44 : 0.46), r * 2.3);
+      var RY = pn.ring ? r * (mob ? 1.3 : 1.18) : r * (mob ? 0.95 : 0.7);
+      var tilt = pn.ring ? 0.35 : -0.12;
+      var cx = Math.cos(a) * RX, cy = Math.sin(a) * RY;
+      pn.x = W / 2 + cx * Math.cos(tilt) - cy * Math.sin(tilt) * 0.4;
+      pn.y = H / 2 + cy + cx * Math.sin(tilt) * 0.25;
+      var depth = Math.sin(a), front = depth > -0.15;
+      pn.front = front;
+      var sc = 0.72 + 0.28 * (depth + 1) / 2;
+      pn.el.style.transform = "translate(" + pn.x.toFixed(1) + "px," + pn.y.toFixed(1) + "px) translate(-50%,-50%) scale(" + sc.toFixed(3) + ")";
+      pn.el.style.zIndex = front ? 3 : 0;
+      pn.el.style.opacity = (front ? 1 : 0.5).toFixed(2);
+      if (front && pn.anchor) {
+        var ap = project(pn.anchor[0], pn.anchor[1]);
+        if (ap.z > 0.05) {
+          ctx.strokeStyle = "rgba(215,228,75," + (0.12 + 0.2 * depth).toFixed(3) + ")"; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(pn.x, pn.y); ctx.lineTo(ap.x, ap.y); ctx.stroke();
+          ctx.fillStyle = "rgba(228,238,122,.9)"; ctx.fillRect(ap.x - 1.5, ap.y - 1.5, 3, 3);
+        }
+      }
+    });
     // marcadores e nomes
     ctx.font = "600 " + Math.max(11, r / 16) + "px Manrope, sans-serif";
     C.forEach(function (c, j) {
