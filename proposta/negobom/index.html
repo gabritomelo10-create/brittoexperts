@@ -133,7 +133,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .hero .pic{position:absolute;right:max(0px,calc(50% - 760px));bottom:0;width:min(860px,56vw);height:min(calc(100vh - 96px),960px);margin:0;z-index:0;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
 .hero .pic .glow{position:absolute;left:50%;top:44%;width:125%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(217,145,63,.62) 0%,rgba(247,210,30,.22) 34%,transparent 64%);filter:blur(16px);animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.72;transform:translate(-50%,-50%) scale(.94)}}
-.hero .pic img{position:relative;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 22px rgba(217,145,63,.45)) drop-shadow(0 0 1.5px rgba(247,210,30,.55));-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 98%);mask-image:linear-gradient(to bottom,#000 72%,transparent 98%)}
+.hero .pic img{position:relative;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:bottom;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 98%);mask-image:linear-gradient(to bottom,#000 72%,transparent 98%)}
 .hero .pic.logo{top:50%;bottom:auto;transform:translateY(-50%);height:auto;width:min(440px,36vw);aspect-ratio:1;align-items:center}
 .hero .pic.logo{perspective:1000px}
 .hero .pic.logo .glow{top:50%;width:140%;background:radial-gradient(circle,rgba(217,145,63,.55) 0%,rgba(247,210,30,.18) 36%,transparent 64%)}
@@ -155,7 +155,7 @@ body.negobom{--limao:#F7D21E;--limao-2:#D9913F;--carvao:#1B110D;--profundo:#4A24
 .negobom .hero .ast{color:rgba(247,210,30,.07)}
 .negobom .hero h1 .pre{color:var(--limao)}
 .negobom .hero .pic .glow{background:radial-gradient(circle,rgba(247,210,30,.45) 0%,rgba(217,145,63,.25) 34%,transparent 64%)}
-.negobom .hero .pic img{filter:drop-shadow(0 24px 40px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(247,210,30,.25))}
+.negobom .hero .pic img{filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
 .negobom .hero .pic.logo{width:min(560px,44vw)}
 .negobom .price{box-shadow:0 24px 60px -24px rgba(217,145,63,.8)}
 .negobom .next{box-shadow:0 20px 60px rgba(217,145,63,.3);position:relative;overflow:visible}
@@ -195,6 +195,14 @@ body.negobom{--limao:#F7D21E;--limao-2:#D9913F;--carvao:#1B110D;--profundo:#4A24
 .nb-card strong{display:block;font-family:var(--f-title);font-size:1.05rem;color:#4A2419}.nb-card small{color:var(--mute-l);font-size:.9rem;line-height:1.45}
 .nb-cap{margin-top:12px;font-size:.8rem;color:var(--mute-l)}
 .nb-pal{display:flex;gap:8px;margin-top:6px}.nb-pal i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.negobom .final .wrap{position:relative}
+.nb-talk{position:absolute;right:0;bottom:40px;width:min(420px,34vw);display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+.nb-talk .bb{position:relative;background:#F7D21E;color:#4A2419;font-family:var(--f-title);font-weight:800;font-size:clamp(1.05rem,1.8vw,1.45rem);line-height:1.15;letter-spacing:-.01em;padding:18px 22px;border-radius:24px;margin-right:30%;box-shadow:0 18px 40px rgba(0,0,0,.35);transform-origin:80% 100%;animation:nbb 3.2s ease-in-out infinite}
+.nb-talk .bb:after{content:"";position:absolute;right:26px;bottom:-16px;border:10px solid transparent;border-top:16px solid #F7D21E;border-right-color:#F7D21E}
+@keyframes nbb{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1.5deg) scale(1.03)}}
+.nb-talk img{width:100%;margin-top:8px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.5));animation:nbw 4s ease-in-out infinite}
+@keyframes nbw{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+@media (max-width:900px){.nb-talk{position:relative;right:auto;bottom:auto;width:min(340px,90%);margin:34px auto 0;align-items:center}.nb-talk .bb{margin-right:0}}
 @media (max-width:860px){.nb-grid{grid-template-columns:1fr}.nb-phone{max-width:360px;margin-inline:auto}}
 @media (prefers-reduced-motion:reduce){.nb-band div,.nb-peek{animation:none}}
 </style></head><body class="negobom">
@@ -248,7 +256,7 @@ body.negobom{--limao:#F7D21E;--limao-2:#D9913F;--carvao:#1B110D;--profundo:#4A24
 <h2 class="closing" data-reveal>A NegoBom já é boa. <span class="lime">Agora todo mundo vai saber.</span></h2>
 <div class="btns" data-reveal><a class="btn" href="https://wa.me/5592991218255?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20proposta%20do%20marketing%20da%20NegoBom%20e%20quero%20come%C3%A7ar." target="_blank" rel="noopener">Quero começar pelo WhatsApp →</a></div>
 <p class="contact" data-reveal><a href="https://instagram.com/britto.group" target="_blank" rel="noopener">@britto.group</a> · <a href="https://wa.me/5592991218255" target="_blank" rel="noopener">92 99121-8255</a> · Edifício ZEN.WORK, Rua Rio Javari, 361 · Manaus</p>
-<img class="brand" src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP">
+<img class="brand" src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP"><div class="nb-talk" aria-label="Vamos fechar com a BRITTO*, Rodriguinho?"><div class="bb">Vamos fechar com a BRITTO*, Rodriguinho?</div><img src="logo.png" alt=""></div>
 </div></section>
 </main><script>
 (function(){var r=matchMedia("(prefers-reduced-motion: reduce)").matches;

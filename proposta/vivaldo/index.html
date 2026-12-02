@@ -133,7 +133,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .hero .pic{position:absolute;right:max(0px,calc(50% - 760px));bottom:0;width:min(860px,56vw);height:min(calc(100vh - 96px),960px);margin:0;z-index:0;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
 .hero .pic .glow{position:absolute;left:50%;top:44%;width:125%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(140,192,90,.62) 0%,rgba(215,228,75,.22) 34%,transparent 64%);filter:blur(16px);animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.72;transform:translate(-50%,-50%) scale(.94)}}
-.hero .pic img{position:relative;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 22px rgba(140,192,90,.45)) drop-shadow(0 0 1.5px rgba(215,228,75,.55));-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 98%);mask-image:linear-gradient(to bottom,#000 72%,transparent 98%)}
+.hero .pic img{position:relative;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:bottom;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 98%);mask-image:linear-gradient(to bottom,#000 72%,transparent 98%)}
 .hero .pic.logo{top:50%;bottom:auto;transform:translateY(-50%);height:auto;width:min(440px,36vw);aspect-ratio:1;align-items:center}
 .hero .pic.logo{perspective:1000px}
 .hero .pic.logo .glow{top:50%;width:140%;background:radial-gradient(circle,rgba(140,192,90,.55) 0%,rgba(215,228,75,.18) 36%,transparent 64%)}
@@ -147,6 +147,70 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .hero.centered{background:radial-gradient(60% 60% at 50% 45%,rgba(140,192,90,.2),transparent 70%),var(--carvao)}.hero.centered .wrap>div{margin-inline:auto;text-align:center}.hero.centered .brand{margin-inline:auto}.hero.centered .caption{margin-inline:auto}.hero.centered .btns{justify-content:center}.hero.centered .ast{right:50%;transform:translate(50%,-50%);opacity:.6}
 @media (max-width:960px){.hero.has-pic{flex-direction:column;justify-content:flex-start;padding-top:80px}.hero .pic{position:relative;right:auto;bottom:auto;width:100%;height:min(54vh,460px);margin:0 auto 8px}.hero .pic.logo{top:auto;transform:none;width:min(280px,70vw);height:auto;margin:10px auto 26px}.hero.has-pic .wrap>div{max-width:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
+
+.vprog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:200}
+.vdots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:150;display:grid;gap:12px}
+.vdots a{position:relative;display:block;width:11px;height:11px;border-radius:50%;background:rgba(150,160,140,.35);box-shadow:0 0 0 2px rgba(0,0,0,.25);transition:.25s}
+.vdots a.on{background:var(--limao);transform:scale(1.35)}
+.vdots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;font-size:.75rem;font-weight:700;padding:5px 10px;border-radius:99px;background:#11130f;color:#f4f6f0;opacity:0;pointer-events:none;transition:.2s}
+.vdots a:hover span,.vdots a.on span{opacity:1;transform:translateY(-50%)}
+.vdots a.on span{opacity:.0}.vdots:hover a.on span{opacity:1}
+@media (max-width:900px){.vdots{display:none}}
+.vchips{position:sticky;top:64px;z-index:60;display:none;gap:8px;overflow-x:auto;padding:10px 5vw;background:rgba(17,19,15,.92);backdrop-filter:blur(8px);scrollbar-width:none}
+.vchips a{flex:none;font-size:.8rem;font-weight:700;padding:7px 12px;border-radius:99px;border:1px solid rgba(242,244,236,.15);color:#f4f6f0;text-decoration:none}
+.vchips a.on{background:var(--grad);color:var(--carvao);border-color:transparent}
+@media (max-width:900px){.vchips{display:flex}}
+/* live responsive demo */
+.vsim{background:#0d0f0b;color:var(--porcelana);padding-block:clamp(70px,9vw,120px)}
+.vsim-bar{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}
+.vsim-bar button{font:inherit;font-weight:700;font-size:.88rem;padding:10px 16px;border-radius:99px;border:1px solid rgba(242,244,236,.16);background:rgba(242,244,236,.04);color:var(--porcelana);cursor:pointer;display:flex;gap:8px;align-items:center;transition:.2s}
+.vsim-bar button.on{background:var(--grad);color:var(--carvao);border-color:transparent}
+.vsim-stage{display:grid;place-items:center;padding:24px;border-radius:24px;background:radial-gradient(60% 80% at 50% 0%,rgba(140,192,90,.14),transparent 70%),#141712;border:1px solid rgba(242,244,236,.08);min-height:560px}
+.vsim-dev{width:100%;max-width:1040px;transition:max-width .7s cubic-bezier(.2,.7,.1,1),border-radius .7s,padding .7s;border-radius:16px;background:#22261f;padding:0;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);overflow:hidden}
+.vsim-dev[data-d="tab"]{max-width:620px;border-radius:30px;padding:16px}
+.vsim-dev[data-d="cel"]{max-width:340px;border-radius:40px;padding:12px}
+.vsim-dev .dm-bar{transition:.4s}.vsim-dev:not([data-d="pc"]) .dm-bar{display:none}
+.vsite{container-type:inline-size;background:#f6f4ef;color:#16181a;height:520px;overflow:auto;border-radius:0;scroll-behavior:smooth;font-size:.9rem}
+.vsim-dev:not([data-d="pc"]) .vsite{border-radius:20px}
+.vs-nav{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;background:rgba(246,244,239,.92);backdrop-filter:blur(6px);border-bottom:1px solid #e4dfd3}
+.vs-nav b{font-family:var(--f-title);letter-spacing:.04em}
+.vs-links{display:flex;gap:16px}.vs-links a{color:#55595c;text-decoration:none;font-size:.85rem;font-weight:600}.vs-links a:hover{color:#16181a}
+.vs-burger{display:none;width:34px;height:34px;border-radius:10px;border:1px solid #d9d3c5;background:#fff;cursor:pointer;font-size:1rem}
+.vs-wa{background:#1fa855;color:#fff;border-radius:99px;padding:8px 14px;font-weight:800;font-size:.8rem;text-decoration:none;border:0;cursor:pointer}
+.vs-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;padding:34px 22px}
+.vs-k{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#8a6a2e}
+.vs-hero h3{font-family:var(--f-title);font-size:clamp(1.6rem,6cqi,2.6rem);line-height:1;letter-spacing:-.03em;margin:8px 0 12px}
+.vs-hero p{color:#5b5f63;margin:0 0 16px}
+.vs-mono{aspect-ratio:5/4;max-height:300px;border-radius:20px;background:conic-gradient(from 200deg at 30% 30%,#d9c7a3,#8b7a62,#3c342b,#d9c7a3);display:grid;place-items:center;color:#f6f4ef;font-family:var(--f-title);font-weight:800;font-size:clamp(2.4rem,10cqi,4.5rem);letter-spacing:-.04em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.vs-sec{padding:26px 22px;border-top:1px solid #e4dfd3}.vs-sec h4{font-family:var(--f-title);font-size:1.25rem;margin:4px 0 14px}
+.vs-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vs-card{background:#fff;border:1px solid #e4dfd3;border-radius:14px;padding:14px;cursor:pointer;transition:.25s}
+.vs-card:hover,.vs-card.open{border-color:#16181a;transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.08)}
+.vs-card b{display:block;margin-bottom:4px}.vs-card small{color:#6b6f72}
+.vs-card .more{max-height:0;overflow:hidden;transition:max-height .35s;color:#3c4043;font-size:.82rem}.vs-card.open .more{max-height:120px;margin-top:8px}
+.vs-dep{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.vs-dep div{flex:0 0 min(78%,300px);scroll-snap-align:start;background:#fff;border:1px solid #e4dfd3;border-radius:14px;padding:14px;color:#55595c}
+.vs-dep div:before{content:"★★★★★";display:block;color:#d4a62a;letter-spacing:2px;margin-bottom:6px}
+.vs-faq details{background:#fff;border:1px solid #e4dfd3;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.vs-faq summary{cursor:pointer;font-weight:700;list-style:none}.vs-faq summary:after{content:"+";float:right;font-weight:800}.vs-faq details[open] summary:after{content:"–"}
+.vs-faq p{margin:8px 0 0;color:#5b5f63}
+.vs-end{padding:30px 22px 40px;text-align:center;background:#16181a;color:#f6f4ef}.vs-end h4{font-family:var(--f-title);font-size:1.4rem;margin:0 0 14px}
+.vs-fab{position:sticky;bottom:14px;margin-left:auto;margin-right:14px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#1fa855;color:#fff;font-size:1.3rem;border:0;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:vsp 2.4s ease-in-out infinite;z-index:4}
+@keyframes vsp{50%{transform:scale(1.08)}}
+.vs-chat{position:sticky;bottom:76px;margin:0 14px 0 auto;width:min(260px,85%);background:#fff;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.25);overflow:hidden;display:none;z-index:4}
+.vs-chat.on{display:block;animation:vsc .3s ease-out}
+@keyframes vsc{from{opacity:0;transform:translateY(10px)}}
+.vs-chat header{background:#1fa855;color:#fff;padding:10px 12px;font-weight:800;font-size:.85rem}
+.vs-chat p{margin:10px;background:#e9f7ee;border-radius:10px;padding:8px 10px;font-size:.8rem}
+.vs-chat a{display:block;margin:0 10px 10px;text-align:center;background:#1fa855;color:#fff;border-radius:99px;padding:8px;font-weight:800;font-size:.8rem;text-decoration:none}
+.vs-menu{display:none;position:sticky;top:59px;z-index:3;background:#fff;border-bottom:1px solid #e4dfd3;padding:8px 18px}
+.vs-menu a{display:block;padding:8px 0;color:#16181a;text-decoration:none;font-weight:700}
+.vs-menu.on{display:block}
+@container (max-width:640px){.vs-links,.vs-nav .vs-wa{display:none}.vs-burger{display:block}.vs-hero{grid-template-columns:1fr}.vs-mono{aspect-ratio:16/10;order:-1}.vs-cards{grid-template-columns:1fr}}
+.vsim-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:22px}
+.vsim-notes div{padding:14px 16px;border-radius:14px;border:1px solid rgba(242,244,236,.1);background:rgba(242,244,236,.03)}
+.vsim-notes b{display:block;color:var(--limao);font-family:var(--f-title)}.vsim-notes small{color:#aeb6a4}
+@media (max-width:700px){.vsim-stage{padding:10px;min-height:0}.vsite{height:480px}}
 </style></head><body>
 <header class="top" id="top"><div class="wrap"><a href="#inicio" aria-label="BRITTO* GROUP"><img src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP"></a><span class="top-mid">Proposta / Site de alto nível</span><a class="btn sm" href="#investimento">Investimento →</a></div></header>
 <div class="mbar" id="mbar"><div><small>Investimento do projeto</small><b>R$ 2.500</b></div><a class="btn" href="https://wa.me/5592991218255?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20proposta%20do%20seu%20site%20e%20quero%20come%C3%A7ar." target="_blank" rel="noopener">Quero começar</a></div>
@@ -193,7 +257,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .vv-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;padding:26px 18px;align-items:center;background:linear-gradient(120deg,#f5f3ee,#ebe6da)}
 .vv-hero h4{font-family:var(--f-title);font-size:1.7rem;line-height:1;margin:6px 0 8px;letter-spacing:-.02em}.vv-hero p{color:#5b5f63;margin:0 0 12px}
 .vv-ph{aspect-ratio:4/5;border-radius:14px;background:radial-gradient(60% 50% at 50% 35%,#c8b9a0,#8b7a62 70%);position:relative;overflow:hidden}
-.vv-ph:before{content:"";position:absolute;left:30%;top:16%;width:40%;aspect-ratio:1;border-radius:50%;background:#6f604c}.vv-ph:after{content:"";position:absolute;left:14%;right:14%;bottom:-10%;height:46%;border-radius:50% 50% 0 0;background:#3c342b}
+.vv-ph:before{content:none;position:absolute;left:30%;top:16%;width:40%;aspect-ratio:1;border-radius:50%;background:#6f604c}.vv-ph:after{content:none;position:absolute;left:14%;right:14%;bottom:-10%;height:46%;border-radius:50% 50% 0 0;background:#3c342b}
 .vv-tag{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#8a6a2e;font-weight:800}
 .vv-sec{padding:16px 18px;border-top:1px solid #e4e0d6}.vv-sec h5{margin:0 0 10px;font-family:var(--f-title);font-size:.95rem}
 .vv-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vv-cards div{background:#fff;border:1px solid #e4e0d6;border-radius:10px;padding:10px}.vv-cards b{display:block;margin-bottom:3px}
@@ -207,10 +271,85 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .vv-phone .s .p{height:90px;background:radial-gradient(60% 60% at 50% 40%,#c8b9a0,#8b7a62)}.vv-phone .s .w{margin:8px;border-radius:99px;background:#1fa855;color:#fff;text-align:center;padding:6px;font-weight:700}
 @media (max-width:860px){.vv-flow{grid-template-columns:1fr 1fr}.vv-f:nth-child(2):after{display:none}.vv-hero{grid-template-columns:1fr}.vv-ph{display:none}.vv-cards{grid-template-columns:1fr}.vv-phone{display:none}}
 @media (prefers-reduced-motion:reduce){.vv-float{animation:none}}
-</style><section class="demo" id="como-fica"><div class="wrap"><div class="head"><p class="kicker" data-reveal>Como vai funcionar</p><h2 class="title" data-reveal style="--d:1">Do primeiro clique até o seu WhatsApp.</h2><p class="lede" data-reveal style="--d:2">O caminho que o seu cliente faz, e uma prévia de como o site fica.</p></div><div class="vv-flow"><div class="vv-f"><span class="i">1</span><b>Encontra você</b><small>No Google, no Instagram ou por indicação.</small></div><div class="vv-f"><span class="i">2</span><b>Entra no site</b><small>Vê quem você é, o que faz e para quem.</small></div><div class="vv-f"><span class="i">3</span><b>Confia</b><small>Resultados e depoimentos de quem já contratou.</small></div><div class="vv-f"><span class="i">4</span><b>Chama no WhatsApp</b><small>Um toque, com a mensagem já escrita.</small></div></div><div class="dm-grid"><div><div class="vv-wrap"><div class="dm-frame"><div class="dm-bar"><i></i><i></i><i></i><span>vivaldoneto.com.br</span></div><div style="position:relative"><div class="vv-site"><div class="vv-nav"><b>VIVALDO NETO</b><span>Sobre · Serviços · Resultados</span><span class="vv-wa">WhatsApp</span></div>
-<div class="vv-hero"><div><span class="vv-tag">Apresentação</span><h4>Vivaldo Neto</h4><p>Uma frase clara sobre o que você faz e para quem.</p><span class="vv-wa">Falar no WhatsApp →</span></div><div class="vv-ph"></div></div>
+</style><section class="demo" id="como-fica"><div class="wrap"><div class="head"><p class="kicker" data-reveal>Como vai funcionar</p><h2 class="title" data-reveal style="--d:1">Do primeiro clique até o seu WhatsApp.</h2><p class="lede" data-reveal style="--d:2">O caminho que o seu cliente faz, e uma prévia de como o site fica.</p></div><div class="vv-flow"><div class="vv-f"><span class="i">1</span><b>Encontra você</b><small>No Google, no Instagram ou por indicação.</small></div><div class="vv-f"><span class="i">2</span><b>Entra no site</b><small>Vê quem você é, o que faz e para quem.</small></div><div class="vv-f"><span class="i">3</span><b>Confia</b><small>Resultados e depoimentos de quem já contratou.</small></div><div class="vv-f"><span class="i">4</span><b>Chama no WhatsApp</b><small>Um toque, com a mensagem já escrita.</small></div></div><div class="dm-grid"><div><style>
+.ly{position:relative;aspect-ratio:2.05;margin-top:10px;perspective:1800px;--rx:0deg;--ry:0deg;--py:0}
+.ly-st{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(7deg + var(--rx))) rotateY(calc(-13deg + var(--ry)));transition:transform .4s ease-out}
+.ly-c{position:absolute;left:24%;top:6%;width:56%;aspect-ratio:1.55;border-radius:14px;overflow:hidden;background:#1a1d17;border:1px solid rgba(242,244,236,.12);box-shadow:0 50px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.2);transition:transform .9s cubic-bezier(.2,.7,.1,1),filter .9s,opacity .9s;cursor:pointer;will-change:transform}
+.ly-c .ly-b{height:calc(100% - 33px);overflow:hidden;position:relative}
+.ly-c .ly-b>*{min-height:100%}
+.ly-c.p0{transform:translate3d(6%,calc(14% + var(--py)*-18px),80px);z-index:4;filter:none}
+.ly-c.p1{transform:translate3d(-14%,calc(3% + var(--py)*-6px),0) scale(.96);z-index:3;filter:brightness(.72)}
+.ly-c.p2{transform:translate3d(-33%,calc(-8% + var(--py)*6px),-80px) scale(.92);z-index:2;filter:brightness(.55)}
+.ly-c.p3{transform:translate3d(-50%,calc(-18% + var(--py)*14px),-160px) scale(.88);z-index:1;filter:brightness(.42);opacity:.85}
+.ly-c .ly-tag{position:absolute;right:10px;top:6px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--limao);opacity:0;transition:opacity .5s}
+.ly-c.p0 .ly-tag{opacity:1}
+.ly-ph{position:absolute;right:4%;bottom:-4%;width:16%;z-index:6;transform:translateZ(150px) translateY(calc(var(--py)*-30px));animation:lyf 6s ease-in-out infinite}
+@keyframes lyf{50%{margin-bottom:10px}}
+.ly-ph .fr{border-radius:26px;padding:7px;background:#0b0c0a;box-shadow:0 40px 70px -20px rgba(0,0,0,.8),inset 0 0 0 2px #2a2d27}
+.ly-ph .sc{border-radius:20px;overflow:hidden;aspect-ratio:.5;background:#fff;color:#161816;font-size:.66rem;position:relative}
+.pg{background:var(--pb,#f6f4ef);color:var(--pt,#16181a);font-size:.74rem;line-height:1.35;height:100%}
+.pg-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid rgba(0,0,0,.08)}.pg-nav b{font-family:var(--f-title);letter-spacing:.02em}.pg-nav span{color:rgba(0,0,0,.55);display:flex;gap:12px}
+.pg-btn{display:inline-block;background:var(--pa,#1b1d1a);color:var(--pac,#fff);border-radius:99px;padding:7px 13px;font-weight:800;font-size:.72rem}
+.pg-btn.o{background:transparent;color:var(--pt,#16181a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.pg-hero{padding:20px 16px 16px;background:var(--ph,linear-gradient(120deg,#f6f4ef,#ece6d8))}
+.pg-hero h4{font-family:var(--f-title);font-size:1.5rem;line-height:1.02;margin:6px 0 8px;letter-spacing:-.02em}.pg-hero p{margin:0 0 12px;opacity:.7;max-width:36ch}
+.pg-k{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--pk,#8a6a2e)}
+.pg-row{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;padding:12px 16px}
+.pg-card{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:10px}.pg-card b{display:block;font-size:.8rem;margin-bottom:3px}.pg-card small{opacity:.65}
+.pg-card.hl{background:var(--pa,#1b1d1a);color:var(--pac,#fff);border-color:transparent}.pg-card .pr{font-family:var(--f-title);font-size:1.15rem;font-weight:800;margin:6px 0}
+.pg-li{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}.pg-li li:before{content:"✓ ";color:var(--pk,#8a6a2e);font-weight:800}
+.pg-in{display:block;border:1px solid rgba(0,0,0,.15);border-radius:8px;padding:7px 9px;margin:6px 0;background:#fff;color:rgba(0,0,0,.45)}
+.pg-two{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;padding:14px 16px;align-items:start}
+.pg-img{border-radius:10px;background:var(--pi,linear-gradient(135deg,#cbbda4,#8b7a62));aspect-ratio:var(--ar,4/3)}
+.pg-h5{font-family:var(--f-title);font-size:.9rem;margin:0 0 6px}
+.pg-tag{display:inline-block;font-size:.6rem;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.07);margin:0 4px 4px 0}
+.pg-wa{background:#e9f7ee;border-radius:10px;padding:10px;margin:8px;font-size:.66rem}.pg-wa b{display:block;color:#1f8a4c;margin-bottom:4px}
+.pg-bub{background:#fff;border-radius:10px;padding:8px;margin:6px 0;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.dm-grid:has(.ly){grid-template-columns:1fr}.dm-grid:has(.ly) .dm-steps{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.ly-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:7}
+.ly-tabs button{font:inherit;font-size:.82rem;font-weight:700;padding:8px 14px;border-radius:99px;border:1px solid rgba(242,244,236,.16);background:rgba(242,244,236,.04);color:var(--porcelana);cursor:pointer;transition:.25s}
+.ly-tabs button.on{background:var(--grad);color:var(--carvao);border-color:transparent}
+.ly-glow{position:absolute;left:10%;right:10%;bottom:-6%;height:30%;background:radial-gradient(closest-side,rgba(140,192,90,.28),transparent);filter:blur(20px);z-index:0;pointer-events:none}
+@media (max-width:760px){.ly{aspect-ratio:.9}.ly-st{transform:rotateX(4deg) rotateY(-5deg)}.ly-c{left:8%;width:88%;top:22%;aspect-ratio:1.15!important}.ly-c.p0{transform:translate3d(0,6%,40px)}.ly-c.p1{transform:translate3d(-3%,-6%,0) scale(.96)}.ly-c.p2{transform:translate3d(-6%,-12%,-40px) scale(.92)}.ly-c.p3{transform:translate3d(-9%,-18%,-80px) scale(.88)}.ly-ph{width:30%!important;right:-2%;bottom:-6%}.ly-c .ly-b{font-size:.9em}}
+@media (prefers-reduced-motion:reduce){.ly-c,.ly-st{transition:none}.ly-ph{animation:none}}
+</style><div class="ly" data-ly><div class="ly-glow"></div><div class="ly-st"><div class="ly-c"><div class="dm-bar"><i></i><i></i><i></i><span>vivaldoneto.com.br</span></div><span class="ly-tag">Página inicial</span><div class="ly-b"><div class="vv-site"><div class="vv-nav"><b>VIVALDO NETO</b><span>Sobre · Serviços · Resultados</span><span class="vv-wa">WhatsApp</span></div>
+<div class="vv-hero"><div><span class="vv-tag">Apresentação</span><h4>Vivaldo Neto</h4><p>Uma frase clara sobre o que você faz e para quem.</p><span class="vv-wa">Falar no WhatsApp →</span></div><div class="vv-ph" style="display:grid;place-items:center;font:800 3.2rem var(--f-title);color:#f6f4ef;letter-spacing:-.04em;background:conic-gradient(from 200deg at 30% 30%,#d9c7a3,#8b7a62,#3c342b,#d9c7a3)">VN</div></div>
 <div class="vv-sec"><h5>Serviços</h5><div class="vv-cards"><div><b>Serviço 1</b>O que é e para quem.</div><div><b>Serviço 2</b>O que é e para quem.</div><div><b>Serviço 3</b>O que é e para quem.</div></div></div>
-<div class="vv-sec"><h5>Quem já confia</h5><div class="vv-dep"><div>Depoimento de cliente com resultado real.</div><div>Depoimento de cliente com resultado real.</div></div></div></div><span class="vv-float">✆</span></div></div><div class="vv-phone"><div class="s"><div class="t"><span class="vv-tag">Apresentação</span><b>Vivaldo Neto</b></div><div class="p"></div><div class="w">WhatsApp</div></div></div></div><p class="dm-cap">Ilustração. Textos, fotos e cores entram a partir do seu briefing.</p></div><ul class="dm-steps"><li><b>01</b><div><strong>Página inicial</strong><small>Quem você é, numa frase, com foto e botão de WhatsApp.</small></div></li><li><b>02</b><div><strong>Serviços</strong><small>Cada serviço explicado: o que é, para quem e como funciona.</small></div></li><li><b>03</b><div><strong>História e diferenciais</strong><small>Por que escolher você e não outro.</small></div></li><li><b>04</b><div><strong>Resultados e depoimentos</strong><small>A prova de quem já contratou.</small></div></li><li><b>05</b><div><strong>Celular e Google</strong><small>Rápido no celular e configurado para aparecer nas buscas.</small></div></li></ul></div></div></section><section class="light" id="entrega"><div class="wrap">
+<div class="vv-sec"><h5>Quem já confia</h5><div class="vv-dep"><div>Depoimento de cliente com resultado real.</div><div>Depoimento de cliente com resultado real.</div></div></div></div></div></div><div class="ly-c"><div class="dm-bar"><i></i><i></i><i></i><span>vivaldoneto.com.br/servicos</span></div><span class="ly-tag">Serviços</span><div class="ly-b"><div class="pg" style="--pa:#1fa855"><div class="pg-nav"><b>VIVALDO NETO</b><span>Sobre · Serviços · Resultados</span></div><div style="padding:14px 16px 4px"><span class="pg-k">Serviços</span><p class="pg-h5" style="font-size:1.1rem;margin-top:4px">Como eu posso te ajudar</p></div><div class="pg-row"><div class="pg-card"><b>Serviço 1</b><small>O que é, para quem e o resultado esperado.</small><p style="margin-top:8px"><span class="pg-btn">Quero esse</span></p></div><div class="pg-card"><b>Serviço 2</b><small>O que é, para quem e o resultado esperado.</small><p style="margin-top:8px"><span class="pg-btn">Quero esse</span></p></div><div class="pg-card"><b>Serviço 3</b><small>O que é, para quem e o resultado esperado.</small><p style="margin-top:8px"><span class="pg-btn">Quero esse</span></p></div></div><div style="padding:4px 16px"><div class="pg-card"><b>Como funciona</b><small>1. Conversa no WhatsApp · 2. Diagnóstico · 3. Proposta · 4. Entrega</small></div></div></div></div></div><div class="ly-c"><div class="dm-bar"><i></i><i></i><i></i><span>vivaldoneto.com.br/sobre</span></div><span class="ly-tag">Sobre e resultados</span><div class="ly-b"><div class="pg"><div class="pg-nav"><b>VIVALDO NETO</b><span>Sobre · Serviços · Resultados</span></div><div class="pg-two"><div><span class="pg-k">Minha história</span><p class="pg-h5" style="font-size:1.05rem;margin-top:4px">Por que escolher quem já fez</p><p style="opacity:.7">Trajetória, diferenciais e números que mostram o seu nível.</p><div style="display:flex;gap:14px;margin-top:10px"><div><b style="font-family:var(--f-title);font-size:1.3rem">+10</b><br><small>anos</small></div><div><b style="font-family:var(--f-title);font-size:1.3rem">+300</b><br><small>clientes</small></div></div></div><div class="pg-img" style="--ar:4/5"></div></div><div class="pg-row" style="--n:2"><div class="pg-card">★★★★★<br><small>Depoimento de cliente com resultado real.</small></div><div class="pg-card">★★★★★<br><small>Depoimento de cliente com resultado real.</small></div></div></div></div></div></div><div class="ly-ph"><div class="fr"><div class="sc"><div class="pg"><div style="padding:12px 10px;background:linear-gradient(160deg,#f5f3ee,#e6dfcf)"><span class="pg-k">Apresentação</span><b style="display:block;font-family:var(--f-title);font-size:1rem">Vivaldo Neto</b></div><div class="pg-img" style="border-radius:0;--ar:1"></div><div style="padding:10px"><span class="pg-btn" style="background:#1fa855;display:block;text-align:center">Falar no WhatsApp</span></div></div></div></div></div></div><div class="ly-tabs" data-ly-tabs><button type="button">Página inicial</button><button type="button">Serviços</button><button type="button">Sobre e resultados</button></div><p class="dm-cap">Ilustração. Toque nas abas para ver cada tela. Textos, fotos e cores entram a partir do seu briefing.</p><script>
+document.querySelectorAll('[data-ly]').forEach(function(L){var cs=[].slice.call(L.querySelectorAll('.ly-c')),bs=[].slice.call(L.querySelectorAll('.ly-tabs button')),n=cs.length,f=0,t;
+function set(k){f=k;cs.forEach(function(c,i){c.className='ly-c p'+((i-f+n)%n)});bs.forEach(function(b,i){b.classList.toggle('on',i==f)})}
+function auto(){clearInterval(t);t=setInterval(function(){set((f+1)%n)},4200)}
+cs.forEach(function(c,i){c.addEventListener('click',function(){set(i);auto()})});bs.forEach(function(b,i){b.addEventListener('click',function(){set(i);auto()})});
+set(0);auto();
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)auto();else clearInterval(t)})});io.observe(L);
+function sc(){var r=L.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight;L.style.setProperty('--py',Math.max(-1,Math.min(1,p)).toFixed(3))}
+addEventListener('scroll',sc,{passive:true});sc();
+if(matchMedia('(hover:hover)').matches){L.addEventListener('mousemove',function(e){var r=L.getBoundingClientRect();L.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*8+'deg');L.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*6+'deg')});L.addEventListener('mouseleave',function(){L.style.setProperty('--ry','0deg');L.style.setProperty('--rx','0deg')})}
+});
+</script></div><ul class="dm-steps"><li><b>01</b><div><strong>Página inicial</strong><small>Quem você é, numa frase, com foto e botão de WhatsApp.</small></div></li><li><b>02</b><div><strong>Serviços</strong><small>Cada serviço explicado: o que é, para quem e como funciona.</small></div></li><li><b>03</b><div><strong>História e diferenciais</strong><small>Por que escolher você e não outro.</small></div></li><li><b>04</b><div><strong>Resultados e depoimentos</strong><small>A prova de quem já contratou.</small></div></li><li><b>05</b><div><strong>Celular e Google</strong><small>Rápido no celular e configurado para aparecer nas buscas.</small></div></li></ul></div></div></section><section class="vsim" id="teste"><div class="wrap">
+<div class="head"><p class="kicker" data-reveal>Teste agora</p><h2 class="title" data-reveal style="--d:1">Mexa no seu futuro site.</h2>
+<p class="lede" data-reveal style="--d:2">Troque o aparelho, abra os serviços, role os depoimentos e toque no WhatsApp. É assim que o seu cliente vai navegar.</p></div>
+<div class="vsim-bar" role="tablist"><button type="button" class="on" data-d="pc">🖥 Computador</button><button type="button" data-d="tab">▭ Tablet</button><button type="button" data-d="cel">📱 Celular</button></div>
+<div class="vsim-stage"><div class="vsim-dev" data-d="pc"><div class="dm-bar"><i></i><i></i><i></i><span>vivaldoneto.com.br</span></div>
+<div class="vsite" id="vsite">
+<nav class="vs-nav"><b>VIVALDO NETO</b><div class="vs-links"><a href="#vs-serv">Serviços</a><a href="#vs-dep">Resultados</a><a href="#vs-faq">Dúvidas</a></div><button class="vs-wa" type="button" data-chat>WhatsApp</button><button class="vs-burger" type="button" aria-label="Menu">☰</button></nav>
+<div class="vs-menu"><a href="#vs-serv">Serviços</a><a href="#vs-dep">Resultados</a><a href="#vs-faq">Dúvidas</a></div>
+<div class="vs-hero"><div><span class="vs-k">Apresentação</span><h3>Vivaldo Neto</h3><p>Uma frase clara sobre o que você faz, para quem e o resultado que entrega.</p><button class="vs-wa" type="button" data-chat>Falar no WhatsApp →</button></div><div class="vs-mono">VN</div></div>
+<div class="vs-sec" id="vs-serv"><span class="vs-k">Serviços</span><h4>Como eu posso te ajudar</h4><div class="vs-cards">
+<div class="vs-card"><b>Serviço 1</b><small>Toque para ver detalhes</small><div class="more">O que é, para quem e como funciona, em poucas linhas. Com botão direto para pedir.</div></div>
+<div class="vs-card"><b>Serviço 2</b><small>Toque para ver detalhes</small><div class="more">O que é, para quem e como funciona, em poucas linhas. Com botão direto para pedir.</div></div>
+<div class="vs-card"><b>Serviço 3</b><small>Toque para ver detalhes</small><div class="more">O que é, para quem e como funciona, em poucas linhas. Com botão direto para pedir.</div></div></div></div>
+<div class="vs-sec" id="vs-dep"><span class="vs-k">Resultados</span><h4>Quem já confia · arraste para o lado</h4><div class="vs-dep"><div>Depoimento de cliente com o resultado que você entregou.</div><div>Depoimento de cliente com o resultado que você entregou.</div><div>Depoimento de cliente com o resultado que você entregou.</div><div>Depoimento de cliente com o resultado que você entregou.</div></div></div>
+<div class="vs-sec vs-faq" id="vs-faq"><span class="vs-k">Dúvidas</span><h4>Perguntas frequentes</h4>
+<details><summary>Como funciona o primeiro contato?</summary><p>Pelo WhatsApp, com a mensagem já escrita. Você responde e agenda.</p></details>
+<details><summary>Atende fora de Manaus?</summary><p>A resposta certa entra aqui, para o cliente não precisar perguntar.</p></details>
+<details><summary>Quanto tempo leva?</summary><p>Prazo e etapas explicados de forma simples.</p></details></div>
+<div class="vs-end"><h4>Vamos conversar?</h4><button class="vs-wa" type="button" data-chat>Chamar no WhatsApp</button></div>
+<div class="vs-chat" role="dialog" aria-label="WhatsApp"><header>Vivaldo Neto · online</header><p>Olá! Vi o seu site e quero saber mais sobre os seus serviços.</p><a href="#" onclick="return false">Enviar mensagem</a></div>
+<button class="vs-fab" type="button" data-chat aria-label="WhatsApp">✆</button>
+</div></div></div>
+<div class="vsim-notes"><div><b>Responsivo</b><small>Troque o aparelho: o layout se ajusta sozinho.</small></div><div><b>Navegação clara</b><small>Menu fixo e atalhos para cada parte.</small></div><div><b>Interativo</b><small>Serviços que abrem, depoimentos que deslizam, dúvidas que expandem.</small></div><div><b>WhatsApp em 1 toque</b><small>Mensagem já escrita, de qualquer ponto do site.</small></div></div>
+</div></section><section class="light" id="entrega"><div class="wrap">
 <div class="head"><p class="kicker" data-reveal>O que está incluso</p><h2 class="title" data-reveal style="--d:1">O que vem no seu site.</h2></div>
 <ul class="checks incl"><li data-reveal style="--d:0"><span class="ck">✓</span>Página inicial com a sua apresentação</li><li data-reveal style="--d:1"><span class="ck">✓</span>Seção de serviços</li><li data-reveal style="--d:2"><span class="ck">✓</span>Sua história e diferenciais</li><li data-reveal style="--d:3"><span class="ck">✓</span>Depoimentos e resultados</li><li data-reveal style="--d:0"><span class="ck">✓</span>Botão de WhatsApp em todo o site</li><li data-reveal style="--d:1"><span class="ck">✓</span>Versão para celular</li><li data-reveal style="--d:2"><span class="ck">✓</span>Configuração para aparecer no Google</li><li data-reveal style="--d:3"><span class="ck">✓</span>Domínio e publicação</li></ul>
 </div></section>
@@ -244,5 +383,26 @@ var top=document.getElementById("top"),mbar=document.getElementById("mbar"),hero
 function on(){top.classList.toggle("solid",scrollY>40);if(mbar)mbar.classList.toggle("show",hero.getBoundingClientRect().bottom<innerHeight*.4&&fin.getBoundingClientRect().top>innerHeight*.6);}
 addEventListener("scroll",on,{passive:true});on();
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var t=a.getAttribute("href").length>1&&document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();scrollTo({top:t.getBoundingClientRect().top+scrollY-64,behavior:r?"auto":"smooth"});});});
+})();
+</script><script>
+(function(){
+var p=document.createElement('div');p.className='vprog';document.body.appendChild(p);
+var secs=[['inicio','Início'],['virada','Hoje × com a BRITTO*'],['como-fica','Como vai funcionar'],['teste','Teste agora'],['entrega','O que vem'],['investimento','Investimento'],['comecar','Começar']].filter(function(s){return document.getElementById(s[0])});
+var d=document.createElement('nav');d.className='vdots';d.setAttribute('aria-label','Seções');
+var c=document.createElement('nav');c.className='vchips';
+secs.forEach(function(s){d.insertAdjacentHTML('beforeend','<a href="#'+s[0]+'"><span>'+s[1]+'</span></a>');c.insertAdjacentHTML('beforeend','<a href="#'+s[0]+'">'+s[1]+'</a>')});
+document.body.appendChild(d);var top=document.getElementById('top');if(top)top.insertAdjacentElement('afterend',c);
+var da=d.querySelectorAll('a'),ca=c.querySelectorAll('a');
+function u(){var h=document.documentElement,t=h.scrollTop/(h.scrollHeight-innerHeight||1);p.style.transform='scaleX('+t+')';var k=0;secs.forEach(function(s,i){var e=document.getElementById(s[0]);if(e.getBoundingClientRect().top<innerHeight*.4)k=i});
+da.forEach(function(a,i){a.classList.toggle('on',i==k)});ca.forEach(function(a,i){var on=i==k;if(on&&!a.classList.contains('on'))a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});a.classList.toggle('on',on)})}
+addEventListener('scroll',u,{passive:true});u();
+var dev=document.querySelector('.vsim-dev'),bs=document.querySelectorAll('.vsim-bar button');
+bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x==b)});dev.setAttribute('data-d',b.getAttribute('data-d'))})});
+if(innerWidth<700){dev.setAttribute('data-d','cel');bs.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-d')=='cel')})}
+var site=document.getElementById('vsite');
+site.querySelectorAll('a[href^="#vs-"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=site.querySelector(a.getAttribute('href'));site.scrollTo({top:t.offsetTop-60,behavior:'smooth'});site.querySelector('.vs-menu').classList.remove('on')})});
+site.querySelector('.vs-burger').addEventListener('click',function(){site.querySelector('.vs-menu').classList.toggle('on')});
+site.querySelectorAll('.vs-card').forEach(function(k){k.addEventListener('click',function(){k.classList.toggle('open')})});
+var chat=site.querySelector('.vs-chat');site.querySelectorAll('[data-chat]').forEach(function(b){b.addEventListener('click',function(){chat.classList.toggle('on')})});
 })();
 </script></body></html>
