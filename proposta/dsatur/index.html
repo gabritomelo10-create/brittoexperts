@@ -148,54 +148,54 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 @media (max-width:960px){.hero.has-pic{flex-direction:column;justify-content:flex-start;padding-top:80px}.hero .pic{position:relative;right:auto;bottom:auto;width:100%;height:min(54vh,460px);margin:0 auto 8px}.hero .pic.logo{top:auto;transform:none;width:min(280px,70vw);height:auto;margin:10px auto 26px}.hero.has-pic .wrap>div{max-width:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
 
-.fly{position:relative;height:260vh;background:#0b1220;overflow:visible!important;padding:0!important}
-.fly-stick{position:sticky;top:0;height:100vh;overflow:hidden}
-.sky{position:absolute;inset:0;background:linear-gradient(180deg,#5aa8e6 0%,#9fd0f2 45%,#f6d7a8 100%)}
-.cl{position:absolute;inset:0;pointer-events:none}
-.cl i{position:absolute;aspect-ratio:3/1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,var(--o)),rgba(255,255,255,0));filter:blur(6px);animation:drift var(--d) linear infinite}
-.cl i:before,.cl i:after{content:"";position:absolute;border-radius:50%;background:inherit}
-.cl i:before{width:55%;height:120%;left:12%;top:-45%}.cl i:after{width:45%;height:100%;left:45%;top:-30%}
-@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(120vw)}}
-.cabin{position:absolute;inset:0;background:radial-gradient(70% 90% at 70% 50%,#2a3038,#151a20 70%),#151a20;transform-origin:var(--ox,72%) 50%;will-change:transform}
-.cabin:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 140px)}
-.win{position:absolute;left:var(--ox,72%);top:50%;width:min(360px,30vw);aspect-ratio:.68;transform:translate(-50%,-50%);border-radius:46%/34%;padding:clamp(14px,1.6vw,22px);background:linear-gradient(145deg,#e9edf1,#b9c0c8 55%,#8c949d);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 2px 6px rgba(255,255,255,.8),inset 0 -6px 14px rgba(0,0,0,.25)}
-.win-in{position:relative;width:100%;height:100%;border-radius:46%/34%;overflow:hidden;box-shadow:inset 0 0 0 6px #6d757e,inset 0 10px 30px rgba(0,0,0,.45);background:linear-gradient(180deg,#4f9fe0,#a9d6f4 55%,#fde2b5)}
-.win-in .cl i{filter:blur(4px)}
-.win-logo{position:absolute;left:50%;top:50%;width:64%;transform:translate(-50%,-50%) rotateY(-14deg);filter:drop-shadow(0 18px 20px rgba(0,30,70,.45));animation:bob 6s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translate(-50%,-50%) rotateY(-14deg)}50%{transform:translate(-50%,-56%) rotateY(-4deg)}}
-.win-shade{position:absolute;left:0;right:0;top:0;height:16%;border-radius:46% 46% 0 0/34% 34% 0 0;background:linear-gradient(180deg,#cfd5db,#aab2ba);box-shadow:0 4px 10px rgba(0,0,0,.25)}
-.win-glare{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.35),transparent 40%);pointer-events:none}
-.fly-copy{position:absolute;left:max(5vw,calc(50% - 640px));top:50%;transform:translateY(-50%);max-width:min(600px,52vw);color:var(--porcelana);z-index:2}
+.fly{position:relative;height:280vh;background:#06070a;overflow:visible!important;padding:0!important}
+.fly-stick{position:sticky;top:0;height:100vh;overflow:hidden;background:#06070a}
+.lyr{position:absolute;inset:-6%;will-change:transform;pointer-events:none}
+.l-sky{background:url(sky.jpg) center 40%/cover no-repeat}
+.l-cl{inset:auto -6% -14% -6%;height:62vh;background:url(clouds.webp) 0 100%/auto 100% repeat-x;animation:cl 70s linear infinite}
+.l-wisp{inset:auto -10% -30% -10%;height:70vh;background:url(wisp.webp) 0 100%/auto 100% repeat-x;opacity:.55;animation:cl 26s linear infinite;mix-blend-mode:screen}
+@keyframes cl{to{background-position-x:-186vh}}
+.l-wisp{animation-name:cl2}@keyframes cl2{to{background-position-x:-210vh}}
+.l-sun{background:radial-gradient(28vmax 22vmax at 50% 52%,rgba(255,214,150,.55),rgba(255,180,90,.12) 45%,transparent 70%);mix-blend-mode:screen}
+.cabin{position:absolute;inset:0;transform-origin:var(--ox,68%) var(--oy,46%);will-change:transform}
+.cabin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 46%}
+.cabin:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at var(--ox,68%) var(--oy,46%),transparent 30%,rgba(0,0,0,.35));pointer-events:none}
+.arrive{position:absolute;left:50%;top:50%;width:min(520px,70vw);transform:translate(-50%,-50%) scale(.85);opacity:0;text-align:center;z-index:4;pointer-events:none}
+.arrive img{width:100%;filter:drop-shadow(0 30px 40px rgba(60,20,0,.45))}
+.arrive p{margin-top:10px;color:#0f2a4a;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:clamp(.7rem,1.4vw,.9rem);text-shadow:0 0 18px rgba(255,255,255,.9)}
+.fly-copy{position:absolute;left:max(5vw,calc(50% - 640px));top:50%;transform:translateY(-50%);max-width:min(560px,46vw);color:var(--porcelana);z-index:3}
 .fly-copy .brand{width:clamp(130px,16vw,190px)}
 .fly-copy .edition{margin-top:22px}
 .fly-copy h1{margin-top:clamp(18px,4vw,40px);line-height:.98;letter-spacing:-.035em}
-.fly-copy h1 .pre{display:block;font-size:clamp(1.1rem,2.2vw,1.7rem);color:#8fd0ff;font-weight:600;margin-bottom:8px}
+.fly-copy h1 .pre{display:block;font-size:clamp(1.1rem,2.2vw,1.7rem);color:#ffc98a;font-weight:600;margin-bottom:8px}
 .fly-copy h1 .n1,.fly-copy h1 .n2{display:block;font-size:clamp(2.6rem,7.6vw,5.6rem)}
-.fly-copy .caption{background:rgba(20,28,38,.7);border-color:rgba(143,208,255,.25)}
-.fly-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#cfe7ff;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;z-index:3;animation:hint 2s ease-in-out infinite}
-@keyframes hint{50%{transform:translate(-50%,6px);opacity:.6}}
-.sky-out{position:relative;height:38vh;overflow:hidden;margin-top:-1px;background:linear-gradient(180deg,#f6d7a8,#f4f6f0 80%);overflow:hidden}
-.sky-out .cl i{animation-duration:calc(var(--d)*1.4)}
+.fly-copy .caption{background:rgba(12,14,18,.72);border-color:rgba(255,201,138,.25);backdrop-filter:blur(6px)}
+.fly-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#ffe2bf;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;z-index:4;animation:hint 2s ease-in-out infinite}
+@keyframes hint{50%{transform:translate(-50%,6px)}}
+.land{position:absolute;left:0;right:0;bottom:0;height:70vh;background:linear-gradient(180deg,rgba(244,246,240,0),rgba(244,246,240,.85) 70%,#f4f6f0);opacity:0;z-index:3;pointer-events:none}
+.sky-out{position:relative;height:42vh;overflow:hidden;margin-top:-1px;background:linear-gradient(180deg,rgba(0,0,0,0),#f4f6f0 92%),url(sky.jpg) center 100%/cover}
+.sky-out .so-cl{position:absolute;inset:auto -10% -10% -10%;height:46vh;background:url(clouds.webp) 0 100%/auto 100% repeat-x;animation:cl 90s linear infinite;will-change:transform}
+.sky-out:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#f4f6f0 96%)}
 .dsatur #investimento .price{position:relative;border-radius:22px;-webkit-mask:radial-gradient(circle 16px at 0 72%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 72%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 16px at 0 72%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 72%,#0000 98%,#000) right/51% 100% no-repeat}
 .dsatur #investimento .price .k:before{content:"✈  BRITTO* AIRLINES · ";opacity:.75}
-@media (max-width:960px){.fly{height:220vh}.win{left:50%;top:24%;width:min(170px,38vw)}.fly-copy .edition{display:none}.cabin{--ox:50%;transform-origin:50% 24%}.fly-copy{left:5vw;right:5vw;top:auto;bottom:6vh;transform:none;max-width:none}.fly-copy h1 .n1,.fly-copy h1 .n2{font-size:clamp(2.2rem,11vw,3.4rem)}.fly-copy .caption small{display:none}.fly-copy .brand{display:none}}
-@media (prefers-reduced-motion:reduce){.cl i,.win-logo{animation:none}}
+@media (max-width:960px){.fly{height:230vh}.fly-copy .edition{display:none}.fly-copy{left:5vw;right:5vw;top:auto;bottom:7vh;transform:none;max-width:none}.fly-copy h1 .n1,.fly-copy h1 .n2{font-size:clamp(2.2rem,11vw,3.4rem)}.fly-copy .caption small{display:none}.fly-copy .brand{display:none}.cabin img{object-position:64% 30%}}
+@media (prefers-reduced-motion:reduce){.l-cl,.l-wisp,.so-cl{animation:none}}
 </style></head><body class="dsatur">
 <header class="top" id="top"><div class="wrap"><a href="#inicio" aria-label="BRITTO* GROUP"><img src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP"></a><span class="top-mid">Proposta / Site + apresentação comercial</span><a class="btn sm" href="#investimento">Investimento →</a></div></header>
 <div class="mbar" id="mbar"><div><small>Investimento do projeto</small><b>R$ 5.500</b></div><a class="btn" href="https://wa.me/5592991218255?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20proposta%20da%20DSATUR%20e%20quero%20come%C3%A7ar." target="_blank" rel="noopener">Quero começar</a></div>
 <main>
 <section class="fly" id="inicio"><div class="fly-stick">
-<div class="sky"></div><div class="cl"><i style="left:33%;top:41%;width:44%;--d:72s;--o:0.89;animation-delay:-32.0s"></i><i style="left:47%;top:61%;width:47%;--d:80s;--o:0.72;animation-delay:-18.0s"></i><i style="left:93%;top:76%;width:55%;--d:56s;--o:0.63;animation-delay:-26.5s"></i><i style="left:68%;top:10%;width:42%;--d:47s;--o:0.61;animation-delay:-34.6s"></i><i style="left:-3%;top:20%;width:34%;--d:84s;--o:0.69;animation-delay:-48.5s"></i><i style="left:26%;top:84%;width:40%;--d:80s;--o:0.64;animation-delay:-36.0s"></i><i style="left:-14%;top:24%;width:27%;--d:89s;--o:0.90;animation-delay:-22.3s"></i><i style="left:20%;top:39%;width:26%;--d:51s;--o:0.84;animation-delay:-3.7s"></i><i style="left:92%;top:75%;width:26%;--d:51s;--o:0.88;animation-delay:-8.3s"></i></div>
-<div class="cabin"><div class="win"><div class="win-in"><div class="cl"><i style="left:32%;top:71%;width:60%;--d:84s;--o:0.89;animation-delay:-14.8s"></i><i style="left:8%;top:42%;width:27%;--d:54s;--o:0.60;animation-delay:-0.5s"></i><i style="left:0%;top:70%;width:45%;--d:84s;--o:0.80;animation-delay:-49.6s"></i><i style="left:78%;top:46%;width:48%;--d:44s;--o:0.69;animation-delay:-12.4s"></i><i style="left:0%;top:19%;width:58%;--d:44s;--o:0.79;animation-delay:-11.9s"></i><i style="left:20%;top:18%;width:44%;--d:42s;--o:0.69;animation-delay:-4.0s"></i></div><img class="win-logo" src="logo.png" alt="DSATUR Viagens"><div class="win-shade"></div><div class="win-glare"></div></div></div></div>
+<div class="lyr l-sky"></div><div class="lyr l-sun"></div><div class="lyr l-cl"></div><div class="lyr l-wisp"></div>
+<div class="arrive"><img src="logo.png" alt="DSATUR Viagens"><p>Embarque confirmado</p></div>
+<div class="cabin"><img src="cabin.webp" alt="" fetchpriority="high"></div>
 <div class="fly-copy"><img class="brand" src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP" data-reveal>
 <p class="edition" data-reveal style="--d:1">Proposta / Site + apresentação comercial / Dezembro 2026</p>
 <h1 data-reveal style="--d:2"><span class="pre">DSATUR Viagens</span><span class="n1">David</span><span class="n2 lime">Siqueira</span></h1>
 <div class="caption" data-reveal style="--d:3"><p>A DSATUR vendendo viagens com a mesma qualidade com que você as organiza.</p><small>Um site de alto nível com os seus roteiros e uma apresentação comercial para fechar grupos e empresas.</small></div>
 <div class="btns" data-reveal style="--d:4"><a class="btn" href="#virada">Ver a proposta ↓</a><a class="btn ghost" href="#investimento">Investimento</a></div>
 </div>
-<p class="fly-hint">Role para decolar ↓</p>
+<div class="land"></div><p class="fly-hint">Role para decolar ↓</p>
 </div></section>
-<div class="sky-out" aria-hidden="true"><div class="cl"><i style="left:11%;top:69%;width:36%;--d:55s;--o:0.88;animation-delay:-12.7s"></i><i style="left:50%;top:37%;width:51%;--d:75s;--o:0.94;animation-delay:-54.9s"></i><i style="left:50%;top:72%;width:47%;--d:77s;--o:0.81;animation-delay:-29.8s"></i><i style="left:15%;top:56%;width:26%;--d:47s;--o:0.56;animation-delay:-12.1s"></i><i style="left:41%;top:27%;width:48%;--d:79s;--o:0.67;animation-delay:-35.5s"></i><i style="left:81%;top:29%;width:27%;--d:68s;--o:0.93;animation-delay:-11.4s"></i><i style="left:-19%;top:12%;width:32%;--d:90s;--o:0.88;animation-delay:-73.7s"></i></div></div>
 <section class="light" id="virada"><div class="wrap">
 <div class="head"><p class="kicker" data-reveal>Hoje × com a BRITTO*</p><h2 class="title" data-reveal style="--d:1">Site para atrair, apresentação para fechar.</h2><p class="lede" data-reveal style="--d:2">Hoje cada venda começa do zero, explicando a agência.</p></div>
 <div class="split" data-reveal><div class="col l"><p class="lado">Hoje</p><ul class="checks"><li><span class="ck x">–</span>Roteiros enviados por mensagem</li><li><span class="ck x">–</span>Sem site que passe confiança</li><li><span class="ck x">–</span>Apresentação refeita a cada cliente</li><li><span class="ck x">–</span>Venda depende da conversa</li></ul></div><div class="col d"><p class="lado">Com a BRITTO*</p><ul class="checks"><li><span class="ck">✓</span>Site com roteiros e diferenciais</li><li><span class="ck">✓</span>Pedido de orçamento direto</li><li><span class="ck">✓</span>Apresentação comercial de alto nível</li><li><span class="ck">✓</span>Roteiro de venda testado</li></ul></div></div>
@@ -240,7 +240,20 @@ addEventListener("scroll",on,{passive:true});on();
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var t=a.getAttribute("href").length>1&&document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();scrollTo({top:t.getBoundingClientRect().top+scrollY-64,behavior:r?"auto":"smooth"});});});
 })();
 </script><script>
-(function(){var f=document.querySelector('.fly');if(!f)return;var cab=f.querySelector('.cabin'),cp=f.querySelector('.fly-copy'),h=f.querySelector('.fly-hint'),sky=f.querySelector('.sky');
-function u(){var r=f.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(f.offsetHeight-innerHeight)));var s=1+Math.pow(t,2.2)*14;cab.style.transform='scale('+s+')';cab.style.opacity=t>.82?String(1-(t-.82)/.18):'1';cp.style.opacity=String(Math.max(0,1-t*3));cp.style.pointerEvents=t>.2?'none':'';h.style.opacity=String(Math.max(0,1-t*5))}
-addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
+(function(){var f=document.querySelector('.fly');if(!f)return;var q=function(s){return f.querySelector(s)};
+var cab=q('.cabin'),img=cab.querySelector('img'),cp=q('.fly-copy'),h=q('.fly-hint'),sky=q('.l-sky'),cl=q('.l-cl'),wi=q('.l-wisp'),sun=q('.l-sun'),ar=q('.arrive'),ld=q('.land'),so=document.querySelector('.so-cl');
+var mx=0,my=0,tx=0,ty=0,IW=2640,IH=1800,HX=.68,HY=.46;
+function origin(){var W=innerWidth,H=innerHeight,s=Math.max(W/IW,H/IH),w=IW*s,hh=IH*s;var px=getComputedStyle(img).objectPosition.split(' ');var fx=parseFloat(px[0])/100,fy=parseFloat(px[1])/100;var ox=(W-w)*fx+HX*w,oy=(H-hh)*fy+HY*hh;cab.style.setProperty('--ox',ox+'px');cab.style.setProperty('--oy',oy+'px');sun.style.backgroundPosition='0 0';}
+function u(){var r=f.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(f.offsetHeight-innerHeight)));tx+=(mx-tx)*.08;ty+=(my-ty)*.08;
+var s=1+Math.pow(t,2.2)*16;cab.style.transform='translate('+(tx*-6)+'px,'+(ty*-4)+'px) scale('+s+')';cab.style.opacity=t>.8?String(Math.max(0,1-(t-.8)/.12)):'1';
+sky.style.transform='translate('+(tx*8)+'px,'+(ty*6-t*40)+'px) scale('+(1.08+t*.22)+')';
+cl.style.transform='translate('+(tx*18)+'px,'+(ty*10+(1-t)*14-t*22)+'vh) scale('+(1+t*.5)+')';
+wi.style.transform='translate('+(tx*34)+'px,'+(ty*18+(1-t)*30-t*70)+'vh) scale('+(1+t*1.4)+')';wi.style.opacity=String(.25+t*.6);
+sun.style.transform='translate('+(tx*4)+'px,'+(ty*3)+'px) scale('+(1+t*.4)+')';
+var a=Math.min(1,Math.max(0,(t-.6)/.2));ar.style.opacity=String(a);ar.style.transform='translate(-50%,-50%) scale('+(.85+a*.15)+')';
+ld.style.opacity=String(Math.min(1,Math.max(0,(t-.86)/.14)));ld.style.transform='translateY('+(1-Math.min(1,Math.max(0,(t-.86)/.14)))*20+'vh)';cp.style.opacity=String(Math.max(0,1-t*3));cp.style.pointerEvents=t>.2?'none':'';h.style.opacity=String(Math.max(0,1-t*5));
+if(so){var rr=so.parentNode.getBoundingClientRect();so.style.transform='translateY('+(rr.top*-.25)+'px)'}}
+function loop(){u();requestAnimationFrame(loop)}
+addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+addEventListener('resize',origin);origin();loop()})();
 </script></body></html>
