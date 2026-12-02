@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Djalma Neto · Site do grupo · Proposta BRITTO* GROUP</title>
+<meta name="description" content="As casas do grupo num só endereço, com o nível que elas têm."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#11130F">
+<link rel="icon" href="../../img/brand/simbolo-limao.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--limao:#D7E44B;--limao-2:#8CC05A;--carvao:#11130F;--porcelana:#F4F6F0;--profundo:#26392B;--nevoa:#E3EBCB;--mute-d:#b9c3b0;--mute-l:#4c5a4c;--line-d:rgba(215,228,75,.22);--line-l:rgba(38,57,43,.18);--grad:linear-gradient(90deg,var(--limao-2),var(--limao));--deep:linear-gradient(160deg,#2f4a36,var(--profundo));--f-title:"Sora","Helvetica Neue",Arial,sans-serif;--f-text:"Manrope","Helvetica Neue",Arial,system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.1,1);--r:16px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--carvao);color:var(--porcelana);font-family:var(--f-text);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--f-title);font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+:focus-visible{outline:2px solid var(--limao);outline-offset:3px;border-radius:6px}
+::selection{background:var(--limao);color:var(--carvao)}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
+.dark{background:radial-gradient(60% 55% at 85% 0%,rgba(140,192,90,.13),transparent 70%),var(--carvao);color:var(--porcelana)}
+.light{background:radial-gradient(60% 55% at 85% 0%,rgba(215,228,75,.18),transparent 70%),var(--porcelana);color:var(--carvao)}
+.head{margin-bottom:clamp(30px,5vw,56px)}
+.kicker{font-weight:500;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;padding-bottom:16px;border-bottom:1px solid var(--line-d)}
+.light .kicker{border-color:var(--line-l);color:var(--profundo)}
+.title{font-size:clamp(1.85rem,4.6vw,3.4rem);margin-top:clamp(22px,4vw,44px);max-width:22ch}
+.lede{margin-top:14px;font-size:clamp(1.02rem,1.6vw,1.22rem);color:var(--mute-d);max-width:62ch}
+.light .lede{color:var(--mute-l)}
+.lime{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{margin-top:22px;font-size:.92rem;color:var(--mute-d)}.light .note{color:var(--mute-l)}
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+[data-reveal].in{opacity:1;transform:none}
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(17,19,15,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(215,228,75,.12)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.top img{width:86px;opacity:0;transition:opacity .4s}.top.solid img{opacity:1}
+.top-mid{font-size:.75rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mute-d);display:none}
+@media (min-width:820px){.top-mid{display:block}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;border:0;background:var(--grad);color:var(--carvao);text-decoration:none;font-family:var(--f-title);font-weight:600;font-size:.95rem;min-height:50px;padding:13px 22px;border-radius:12px;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px -10px rgba(215,228,75,.65)}
+.btn.sm{min-height:42px;padding:9px 16px;font-size:.875rem;border-radius:10px}
+.btn.ghost{background:rgba(244,246,240,.06);color:var(--porcelana);border:1px solid rgba(244,246,240,.28)}
+@media (max-width:760px){.top .btn.sm{display:none}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media (max-width:520px){.btns .btn{flex:1 1 100%}}
+.hero{min-height:100svh;display:flex;align-items:center;padding-block:100px 110px;background:radial-gradient(70% 70% at 100% 20%,rgba(140,192,90,.22),transparent 65%),var(--carvao)}
+.hero>.wrap{width:100%}
+.hero .ast{position:absolute;right:-8%;top:50%;width:clamp(300px,46vw,680px);aspect-ratio:1;color:rgba(215,228,75,.06);transform:translateY(-50%);animation:spin 80s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+.hero .brand{width:clamp(130px,18vw,210px);display:block}
+.edition{margin-top:clamp(20px,3vw,34px);font-size:.78rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mute-d)}
+.hero h1{margin-top:clamp(30px,6vw,64px);letter-spacing:-.035em;line-height:.98;position:relative}
+.hero h1 .pre{display:block;font-size:clamp(1.2rem,2.6vw,2rem);color:var(--limao-2);font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
+.hero h1 .n1,.hero h1 .n2{display:block;font-size:clamp(2.8rem,8.4vw,6rem)}
+.hero h1 .n2{padding-bottom:.06em}
+.caption{margin-top:26px;max-width:620px;padding:16px 20px;border-radius:12px;background:rgba(38,57,43,.55);border:1px solid rgba(215,228,75,.14)}
+.caption p{font-family:var(--f-title);font-weight:600;font-size:clamp(1.05rem,1.8vw,1.3rem)}
+.caption small{display:block;margin-top:6px;color:var(--mute-d);font-size:.95rem}
+.split{display:grid;gap:14px;align-items:stretch}
+@media (min-width:860px){.split{grid-template-columns:1fr 1.2fr}}
+.col{padding:clamp(22px,3.5vw,32px);border-radius:var(--r)}
+.col.l{background:linear-gradient(160deg,rgba(227,235,203,.94),rgba(207,222,176,.8));border:1px solid rgba(255,255,255,.7);color:var(--carvao)}
+.col.d{background:var(--deep);color:var(--porcelana);border:1px solid rgba(215,228,75,.3)}
+.lado{margin:0 0 16px;font-family:var(--f-title);font-weight:600;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--profundo)}
+.col.d .lado{color:var(--limao)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.checks li{display:flex;gap:12px;align-items:center;line-height:1.35}
+.ck{flex:none;width:30px;height:30px;border-radius:50%;background:var(--profundo);color:var(--limao);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.col.d .ck,.dark .ck{background:var(--grad);color:var(--carvao)}
+.x{background:rgba(17,19,15,.12);color:var(--profundo)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media (min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1080px){.steps.n4{grid-template-columns:repeat(4,1fr)}.steps.n3{grid-template-columns:repeat(3,1fr)}.steps.n5{grid-template-columns:repeat(5,1fr)}}
+.steps li{padding:18px;border-radius:14px;background:rgba(244,246,240,.06);border:1px solid rgba(215,228,75,.18)}
+.steps b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--grad);color:var(--carvao);font-family:var(--f-title);margin-bottom:12px}
+.steps h3{font-size:1.05rem;margin-bottom:6px}
+.steps p{font-size:.9rem;color:var(--mute-d)}
+.incl{display:grid;gap:10px}
+@media (min-width:860px){.incl{grid-template-columns:1fr 1fr}}
+.incl li{background:#fff;border:1px solid var(--line-l);border-radius:12px;padding:14px 16px}
+#autoridade{background:radial-gradient(60% 80% at 100% 0%,rgba(255,255,255,.35),transparent 60%),linear-gradient(120deg,#8CC05A 0%,#D7E44B 70%);color:var(--carvao)}
+#autoridade .kicker{color:var(--carvao);border-color:rgba(17,19,15,.22)}
+#autoridade .lede{color:var(--profundo)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px);margin-bottom:clamp(26px,4.5vw,44px);border-top:2px solid var(--carvao);padding-top:20px}
+.nums b{display:block;font-family:var(--f-title);font-size:clamp(2.2rem,7vw,4.6rem);letter-spacing:-.05em;line-height:.95}
+.nums span{display:block;margin-top:8px;font-size:clamp(.78rem,1.5vw,.95rem);font-weight:600;color:var(--profundo)}
+.clients{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:900px){.clients{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.clients li{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:96px;padding:18px;border-radius:var(--r);background:rgba(255,255,255,.42);border:1px solid rgba(17,19,15,.1);font-family:var(--f-title);font-weight:600;line-height:1.25}
+.clients li small{font-family:var(--f-text);font-weight:700;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--profundo)}
+.clients li.more{background:var(--carvao);color:var(--porcelana);border:0}
+.clients li.more small{color:var(--limao)}
+.inv{display:grid;gap:14px}
+@media (min-width:960px){.inv{grid-template-columns:1.1fr 1fr;gap:18px}}
+.price{position:relative;overflow:hidden;padding:clamp(24px,4vw,40px);border-radius:20px;background:var(--grad);color:var(--carvao);box-shadow:0 24px 60px -24px rgba(170,205,75,.75)}
+.price .k,.box .k{font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.price .k{color:var(--profundo)}
+.price .now{margin-top:10px;font-family:var(--f-title);display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.price .now strong{font-size:clamp(2.8rem,10vw,5.4rem);font-weight:700;letter-spacing:-.05em;line-height:.9}
+.price .now small{font-size:1.15rem;font-weight:600}
+.price .sub{margin-top:12px;font-family:var(--f-title);font-weight:600}
+.lines{margin-top:16px;padding-top:14px;border-top:1px solid rgba(17,19,15,.18);display:flex;flex-direction:column;gap:8px}
+.lines div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}
+.lines b{font-family:var(--f-title);white-space:nowrap}
+.minis{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.minis span{background:var(--carvao);color:var(--porcelana);border-radius:999px;padding:7px 13px;font-size:.84rem}
+.box{padding:clamp(22px,3.5vw,32px);border-radius:var(--r);background:linear-gradient(160deg,rgba(38,57,43,.8),rgba(28,43,32,.64));border:1px solid rgba(215,228,75,.14)}
+.box .k{color:var(--limao);margin-bottom:16px}
+.up{margin-top:20px;padding:16px;border-radius:12px;border:1px dashed rgba(215,228,75,.5)}
+.up p{font-size:.92rem}.up b{font-family:var(--f-title);color:var(--limao)}
+.go{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;max-width:640px}
+.go li{display:flex;align-items:baseline;gap:18px;padding-bottom:12px;border-bottom:1px solid rgba(215,228,75,.16)}
+.go .n{font-family:var(--f-title);font-size:1.7rem;font-weight:700;min-width:2.2ch;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.go b{font-family:var(--f-title);font-size:1.1rem}.go span{display:block;color:var(--mute-d);font-size:.93rem}
+.closing{margin-top:34px;font-size:clamp(1.7rem,4.6vw,3.2rem);line-height:1.08;letter-spacing:-.03em;max-width:20ch}
+.contact{margin-top:26px;font-size:.92rem;color:var(--mute-d)}.contact a{text-decoration:none}
+.final .brand{width:130px;margin-top:30px;display:block}
+.mbar{display:none}
+@media (max-width:760px){section{padding-block:64px}
+.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(17,19,15,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(215,228,75,.14);transform:translateY(110%);transition:transform .45s var(--ease)}
+.mbar.show{transform:none}.mbar small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-d)}
+.mbar b{font-family:var(--f-title);font-size:1.1rem}.mbar .btn{min-height:46px;padding:10px 16px}
+.final{padding-bottom:120px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
+</style></head><body>
+<header class="top" id="top"><div class="wrap"><a href="#inicio" aria-label="BRITTO* GROUP"><img src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP"></a><span class="top-mid">Proposta / Site de alto nível</span><a class="btn sm" href="#investimento">Investimento →</a></div></header>
+<div class="mbar" id="mbar"><div><small>Investimento</small><b>R$ 2.500</b></div><a class="btn" href="https://wa.me/5592991218255?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20proposta%20do%20site%20do%20grupo%20e%20quero%20come%C3%A7ar." target="_blank" rel="noopener">Quero começar</a></div>
+<main>
+<section class="hero" id="inicio"><svg class="ast" viewBox="-50 -50 100 100" fill="currentColor" aria-hidden="true"><rect x="-10" y="-50" width="20" height="100"/><rect x="-10" y="-50" width="20" height="100" transform="rotate(60)"/><rect x="-10" y="-50" width="20" height="100" transform="rotate(120)"/></svg><div class="wrap"><div style="max-width:780px;position:relative">
+<img class="brand" src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP" data-reveal>
+<p class="edition" data-reveal style="--d:1">Proposta / Site de alto nível / Dezembro 2026</p>
+<h1 data-reveal style="--d:2"><span class="pre">Sushi Ponta Negra · Joya · Mori Izakaya</span><span class="n1">Djalma</span><span class="n2 lime">Neto</span></h1>
+<div class="caption" data-reveal style="--d:3"><p>As casas do grupo num só endereço, com o nível que elas têm.</p><small>Um site de alto nível que apresenta o grupo e cada casa, com cardápio, reservas e delivery a um toque.</small></div>
+<div class="btns" data-reveal style="--d:4"><a class="btn" href="#virada">Ver a proposta ↓</a><a class="btn ghost" href="#investimento">Investimento</a></div>
+</div></div></section>
+<section class="light" id="virada"><div class="wrap">
+<div class="head"><p class="kicker" data-reveal>Hoje × com a BRITTO*</p><h2 class="title" data-reveal style="--d:1">Um grupo forte merece uma vitrine à altura.</h2><p class="lede" data-reveal style="--d:2">Hoje cada casa vive só no Instagram e nos aplicativos.</p></div>
+<div class="split" data-reveal><div class="col l"><p class="lado">Hoje</p><ul class="checks"><li><span class="ck x">–</span>Casas apresentadas separadas</li><li><span class="ck x">–</span>Cardápios em PDF ou só nos apps</li><li><span class="ck x">–</span>Reserva por mensagem</li><li><span class="ck x">–</span>História do grupo pouco contada</li></ul></div><div class="col d"><p class="lado">Com a BRITTO*</p><ul class="checks"><li><span class="ck">✓</span>Site do grupo com a sua história</li><li><span class="ck">✓</span>Página de cada casa</li><li><span class="ck">✓</span>Cardápio e reservas a um toque</li><li><span class="ck">✓</span>Integração com delivery e WhatsApp</li></ul></div></div>
+</div></section>
+<section class="dark" id="plano"><div class="wrap">
+<div class="head"><p class="kicker" data-reveal>O caminho</p><h2 class="title" data-reveal style="--d:1">Do grupo para a tela.</h2></div>
+<ol class="steps n4"><li data-reveal style="--d:0"><b>01</b><h3>Imersão</h3><p>História do grupo e de cada casa.</p></li><li data-reveal style="--d:1"><b>02</b><h3>Design</h3><p>Visual de alto nível, com fotos dos pratos.</p></li><li data-reveal style="--d:2"><b>03</b><h3>Desenvolvimento</h3><p>Páginas, cardápios e integrações.</p></li><li data-reveal style="--d:3"><b>04</b><h3>Lançamento</h3><p>Site no ar e gestão mensal.</p></li></ol>
+</div></section>
+<section class="light" id="entrega"><div class="wrap">
+<div class="head"><p class="kicker" data-reveal>O que está incluso</p><h2 class="title" data-reveal style="--d:1">Seu grupo inteiro num só lugar.</h2></div>
+<ul class="checks incl"><li data-reveal style="--d:0"><span class="ck">✓</span>Design exclusivo</li><li data-reveal style="--d:1"><span class="ck">✓</span>Página do grupo e de cada casa</li><li data-reveal style="--d:2"><span class="ck">✓</span>Cardápios online</li><li data-reveal style="--d:3"><span class="ck">✓</span>Reservas e delivery integrados</li><li data-reveal style="--d:0"><span class="ck">✓</span>Feito para o celular</li><li data-reveal style="--d:1"><span class="ck">✓</span>Gestão e manutenção mensal</li></ul>
+</div></section>
+<section id="autoridade"><div class="wrap">
+<div class="head"><p class="kicker" data-reveal>Quem confia na BRITTO*</p><h2 class="title" data-reveal style="--d:1">Marcas e especialistas que já decolaram com a gente.</h2></div>
+<div class="nums" data-reveal><div><b>+50</b><span>experts levados ao palco</span></div><div><b>4</b><span>países com experts BRITTO*</span></div><div><b>6</b><span>frentes no grupo</span></div></div>
+<ul class="clients"><li data-reveal style="--d:0"><small>Saúde</small>Clínica AnMar</li><li data-reveal style="--d:1"><small>Saúde</small>Artesã Farmácia de Manipulação</li><li data-reveal style="--d:2"><small>Varejo</small>Supermercados Yroyak</li><li data-reveal style="--d:3"><small>Gastronomia</small>Suysei</li><li data-reveal style="--d:0"><small>Empresários</small>All In Club</li><li data-reveal style="--d:1"><small>Experts</small>Mr. Feitoza Barbearia</li><li data-reveal style="--d:2"><small>Incorporadora</small>AVRA</li><li class="more" data-reveal><small>E o próximo</small>Grupo Sushi Ponta Negra</li></ul>
+</div></section>
+<section class="dark" id="investimento"><div class="wrap">
+<div class="head"><p class="kicker" data-reveal>Investimento</p><h2 class="title" data-reveal style="--d:1">O site do grupo.</h2></div>
+<div class="inv"><div class="price" data-reveal><p class="k">Investimento</p><p class="now"><strong>R$ 2.500</strong><small></small></p><p class="sub">Site de alto nível do grupo</p><div class="lines"><div><span>Site do grupo</span><b>R$ 2.500</b></div><div><span>Gestão e manutenção</span><b>R$ 350/mês</b></div></div><div class="minis"><span>cardápio online</span><span>reservas a um toque</span></div></div>
+<div class="box" data-reveal style="--d:1"><p class="k">Condições</p><ul class="checks"><li><span class="ck">✓</span>Projeto: 50% na assinatura e 50% na entrega</li><li><span class="ck">✓</span>Gestão e manutenção mensal a partir do lançamento</li><li><span class="ck">✓</span>Domínio e hospedagem em nome do cliente</li></ul>
+<div class="up"><p style="margin-bottom:6px"><b>Para ir além (opcional)</b></p><p>Site individual para cada casa: <b>+ R$ 2.500 por casa</b></p></div></div></div>
+</div></section>
+<section class="dark final" id="comecar"><div class="wrap">
+<p class="kicker" data-reveal>Para começar</p>
+<ol class="go"><li data-reveal><span class="n">01</span><p><b>Aprovação e assinatura</b><span>contrato digital e envio dos materiais</span></p></li><li data-reveal style="--d:1"><span class="n">02</span><p><b>Imersão</b><span>o grupo e as casas</span></p></li><li data-reveal style="--d:2"><span class="n">03</span><p><b>Site no ar</b><span>com cardápios e reservas</span></p></li></ol>
+<h2 class="closing" data-reveal>Suas casas já lotam. <span class="lime">Agora o grupo inteiro aparece.</span></h2>
+<div class="btns" data-reveal><a class="btn" href="https://wa.me/5592991218255?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20proposta%20do%20site%20do%20grupo%20e%20quero%20come%C3%A7ar." target="_blank" rel="noopener">Quero começar pelo WhatsApp →</a></div>
+<p class="contact" data-reveal><a href="https://instagram.com/britto.group" target="_blank" rel="noopener">@britto.group</a> · <a href="https://wa.me/5592991218255" target="_blank" rel="noopener">92 99121-8255</a> · Edifício ZEN.WORK, Rua Rio Javari, 361 · Manaus</p>
+<img class="brand" src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP">
+</div></section>
+</main><script>
+(function(){var r=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.15});
+document.querySelectorAll("[data-reveal]").forEach(function(el){io.observe(el);});
+var top=document.getElementById("top"),mbar=document.getElementById("mbar"),hero=document.getElementById("inicio"),fin=document.getElementById("comecar");
+function on(){top.classList.toggle("solid",scrollY>40);if(mbar)mbar.classList.toggle("show",hero.getBoundingClientRect().bottom<innerHeight*.4&&fin.getBoundingClientRect().top>innerHeight*.6);}
+addEventListener("scroll",on,{passive:true});on();
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var t=a.getAttribute("href").length>1&&document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();scrollTo({top:t.getBoundingClientRect().top+scrollY-64,behavior:r?"auto":"smooth"});});});
+})();
+</script></body></html>
