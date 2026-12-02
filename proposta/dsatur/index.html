@@ -133,7 +133,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .hero .pic{position:absolute;right:max(0px,calc(50% - 760px));bottom:0;width:min(860px,56vw);height:min(calc(100vh - 96px),960px);margin:0;z-index:0;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
 .hero .pic .glow{position:absolute;left:50%;top:44%;width:125%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(140,192,90,.62) 0%,rgba(215,228,75,.22) 34%,transparent 64%);filter:blur(16px);animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.72;transform:translate(-50%,-50%) scale(.94)}}
-.hero .pic img{position:relative;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 22px rgba(140,192,90,.45)) drop-shadow(0 0 1.5px rgba(215,228,75,.55));-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 98%);mask-image:linear-gradient(to bottom,#000 72%,transparent 98%)}
+.hero .pic img{position:relative;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:bottom;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 98%);mask-image:linear-gradient(to bottom,#000 72%,transparent 98%)}
 .hero .pic.logo{top:50%;bottom:auto;transform:translateY(-50%);height:auto;width:min(440px,36vw);aspect-ratio:1;align-items:center}
 .hero .pic.logo{perspective:1000px}
 .hero .pic.logo .glow{top:50%;width:140%;background:radial-gradient(circle,rgba(140,192,90,.55) 0%,rgba(215,228,75,.18) 36%,transparent 64%)}
@@ -148,15 +148,16 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 @media (max-width:960px){.hero.has-pic{flex-direction:column;justify-content:flex-start;padding-top:80px}.hero .pic{position:relative;right:auto;bottom:auto;width:100%;height:min(54vh,460px);margin:0 auto 8px}.hero .pic.logo{top:auto;transform:none;width:min(280px,70vw);height:auto;margin:10px auto 26px}.hero.has-pic .wrap>div{max-width:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
 
+.fly.off .l-cl,.fly.off .l-wisp{animation-play-state:paused}
 .fly{position:relative;height:280vh;background:#06070a;overflow:visible!important;padding:0!important}
 .fly-stick{position:sticky;top:0;height:100vh;overflow:hidden;background:#06070a}
 .lyr{position:absolute;inset:-6%;will-change:transform;pointer-events:none}
-.l-sky{background:url(sky.jpg) center 40%/cover no-repeat}
-.l-cl{inset:auto -6% -14% -6%;height:62vh;background:url(clouds.webp) 0 100%/auto 100% repeat-x;animation:cl 70s linear infinite}
-.l-wisp{inset:auto -10% -30% -10%;height:70vh;background:url(wisp.webp) 0 100%/auto 100% repeat-x;opacity:.55;animation:cl 26s linear infinite;mix-blend-mode:screen}
+.l-sky{background:url(sky.webp) center 40%/cover no-repeat}
+.l-cl{inset:auto -6% -14% -6%;height:62vh;background-image:var(--clouds,none);background-position:0 100%;background-size:auto 100%;background-repeat:repeat-x;animation:cl 70s linear infinite}
+.l-wisp{inset:auto -10% -30% -10%;height:70vh;background-image:var(--wisp,none);background-position:0 100%;background-size:auto 100%;background-repeat:repeat-x;opacity:.55;animation:cl 26s linear infinite}
 @keyframes cl{to{background-position-x:-186vh}}
 .l-wisp{animation-name:cl2}@keyframes cl2{to{background-position-x:-210vh}}
-.l-sun{background:radial-gradient(28vmax 22vmax at 50% 52%,rgba(255,214,150,.55),rgba(255,180,90,.12) 45%,transparent 70%);mix-blend-mode:screen}
+.l-sun{background:radial-gradient(28vmax 22vmax at 50% 52%,rgba(255,214,150,.55),rgba(255,180,90,.12) 45%,transparent 70%)}
 .cabin{position:absolute;inset:0;transform-origin:var(--ox,68%) var(--oy,46%);will-change:transform}
 .cabin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 46%}
 .cabin:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at var(--ox,68%) var(--oy,46%),transparent 30%,rgba(0,0,0,.35));pointer-events:none}
@@ -173,12 +174,13 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .fly-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#ffe2bf;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;z-index:4;animation:hint 2s ease-in-out infinite}
 @keyframes hint{50%{transform:translate(-50%,6px)}}
 .land{position:absolute;left:0;right:0;bottom:0;height:70vh;background:linear-gradient(180deg,rgba(244,246,240,0),rgba(244,246,240,.85) 70%,#f4f6f0);opacity:0;z-index:3;pointer-events:none}
-.sky-out{position:relative;height:42vh;overflow:hidden;margin-top:-1px;background:linear-gradient(180deg,rgba(0,0,0,0),#f4f6f0 92%),url(sky.jpg) center 100%/cover}
-.sky-out .so-cl{position:absolute;inset:auto -10% -10% -10%;height:46vh;background:url(clouds.webp) 0 100%/auto 100% repeat-x;animation:cl 90s linear infinite;will-change:transform}
+.sky-out{position:relative;height:42vh;overflow:hidden;margin-top:-1px;background:linear-gradient(180deg,rgba(0,0,0,0),#f4f6f0 92%),url(sky.webp) center 100%/cover}
+.sky-out .so-cl{position:absolute;inset:auto -10% -10% -10%;height:46vh;background-image:var(--clouds,none);background-position:0 100%;background-size:auto 100%;background-repeat:repeat-x;animation:cl 90s linear infinite;will-change:transform}
 .sky-out:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#f4f6f0 96%)}
 .dsatur #investimento .price{position:relative;border-radius:22px;-webkit-mask:radial-gradient(circle 16px at 0 72%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 72%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 16px at 0 72%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 72%,#0000 98%,#000) right/51% 100% no-repeat}
 .dsatur #investimento .price .k:before{content:"✈  BRITTO* AIRLINES · ";opacity:.75}
 @media (max-width:960px){.fly{height:230vh}.fly-copy .edition{display:none}.fly-copy{left:5vw;right:5vw;top:auto;bottom:7vh;transform:none;max-width:none}.fly-copy h1 .n1,.fly-copy h1 .n2{font-size:clamp(2.2rem,11vw,3.4rem)}.fly-copy .caption small{display:none}.fly-copy .brand{display:none}.cabin img{object-position:64% 30%}}
+@media (max-width:760px){.l-wisp{display:none}}
 @media (prefers-reduced-motion:reduce){.l-cl,.l-wisp,.so-cl{animation:none}}
 </style></head><body class="dsatur">
 <header class="top" id="top"><div class="wrap"><a href="#inicio" aria-label="BRITTO* GROUP"><img src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP"></a><span class="top-mid">Proposta / Site + apresentação comercial</span><a class="btn sm" href="#investimento">Investimento →</a></div></header>
@@ -186,8 +188,8 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 <main>
 <section class="fly" id="inicio"><div class="fly-stick">
 <div class="lyr l-sky"></div><div class="lyr l-sun"></div><div class="lyr l-cl"></div><div class="lyr l-wisp"></div>
-<div class="arrive"><img src="logo.png" alt="DSATUR Viagens"><p>Embarque confirmado</p></div>
-<div class="cabin"><img src="cabin.webp" alt="" fetchpriority="high"></div>
+<div class="arrive"><img src="logo.webp" loading="lazy" decoding="async" width="900" height="924" alt="DSATUR Viagens"><p>Embarque confirmado</p></div>
+<div class="cabin"><img src="cabin.webp" alt="" fetchpriority="high" decoding="async" width="2640" height="1800"></div>
 <div class="fly-copy"><img class="brand" src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP" data-reveal>
 <p class="edition" data-reveal style="--d:1">Proposta / Site + apresentação comercial / Dezembro 2026</p>
 <h1 data-reveal style="--d:2"><span class="pre">DSATUR Viagens</span><span class="n1">David</span><span class="n2 lime">Siqueira</span></h1>
@@ -253,7 +255,11 @@ sun.style.transform='translate('+(tx*4)+'px,'+(ty*3)+'px) scale('+(1+t*.4)+')';
 var a=Math.min(1,Math.max(0,(t-.6)/.2));ar.style.opacity=String(a);ar.style.transform='translate(-50%,-50%) scale('+(.85+a*.15)+')';
 ld.style.opacity=String(Math.min(1,Math.max(0,(t-.86)/.14)));ld.style.transform='translateY('+(1-Math.min(1,Math.max(0,(t-.86)/.14)))*20+'vh)';cp.style.opacity=String(Math.max(0,1-t*3));cp.style.pointerEvents=t>.2?'none':'';h.style.opacity=String(Math.max(0,1-t*5));
 if(so){var rr=so.parentNode.getBoundingClientRect();so.style.transform='translateY('+(rr.top*-.25)+'px)'}}
-function loop(){u();requestAnimationFrame(loop)}
-addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
-addEventListener('resize',origin);origin();loop()})();
+var raf=0,vis=true;function req(){if(!raf)raf=requestAnimationFrame(function(){raf=0;u();if(Math.abs(mx-tx)>.002||Math.abs(my-ty)>.002)req()})}
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;f.classList.toggle('off',!vis)}).observe(f);
+addEventListener('scroll',function(){if(vis)req()},{passive:true});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('mousemove',function(e){if(!vis)return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;req()},{passive:true});
+addEventListener('resize',function(){origin();req()});origin();req();
+function lazy(){f.style.setProperty('--clouds','url(clouds.webp)');f.style.setProperty('--wisp','url(wisp.webp)')}
+if(document.readyState=='complete')setTimeout(lazy,50);else addEventListener('load',function(){setTimeout(lazy,50)})})();
 </script></body></html>
