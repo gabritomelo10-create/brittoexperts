@@ -940,7 +940,7 @@ header.top{transition:transform .5s var(--ease),opacity .4s,background .3s}
 .icard{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:clamp(230px,19vw,280px);cursor:pointer;color:var(--paper);opacity:0;pointer-events:auto;transform-origin:50% 50%;perspective:900px;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .7s;transition-delay:calc(var(--i) * .07s)}
 .intro[data-state="0"] .icard{pointer-events:none}
 .icard:focus-visible .icard-in{outline:2px solid var(--limao);outline-offset:3px}
-.icard-in{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center;padding:20px;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,rgba(38,57,43,.8),rgba(13,16,12,.88));border:1px solid rgba(215,228,75,.2);box-shadow:0 40px 60px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(215,228,75,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:rotateY(calc(var(--by,0deg) + var(--ty,0deg))) rotateX(var(--tx,0deg));transform-style:preserve-3d;transition:transform .9s var(--ease),border-color .3s,box-shadow .4s;animation:icFloat 7s ease-in-out infinite;animation-delay:calc(var(--i) * -1.7s)}
+.icard-in{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center;padding:20px;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,rgba(38,57,43,.8),rgba(13,16,12,.88));border:1px solid rgba(215,228,75,.2);box-shadow:0 40px 60px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(215,228,75,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:rotateY(calc(var(--by,0deg) + var(--ty,0deg))) rotateX(calc(var(--bx,0deg) + var(--tx,0deg)));transition:transform .9s var(--ease),border-color .3s,box-shadow .4s}
 @keyframes icFloat{50%{translate:0 -10px}}
 .icard.on .icard-in{transition:transform .12s linear,border-color .3s;border-color:rgba(215,228,75,.65)}
 .icard.focus .icard-in{border-color:rgba(215,228,75,.55);box-shadow:0 60px 90px -40px rgba(0,0,0,.95),0 0 90px -20px rgba(215,228,75,.45);animation:none}
@@ -1995,3 +1995,12 @@ html.dlg-open{overflow:hidden}
 .intro[data-state="1"] .icard-in{box-shadow:0 60px 90px -40px rgba(0,0,0,.95),0 0 70px -30px rgba(215,228,75,.4),inset 0 1px 0 rgba(215,228,75,.25);border-color:rgba(215,228,75,.32)}
 @media (min-width:901px){.intro[data-state="1"] .icard{width:clamp(250px,21vw,320px)}}
 @media (max-width:900px){.intro[data-state="1"] .intro-fig{transform:translateX(-50%) translateY(6svh) scale(.8);filter:blur(4px) brightness(.45) saturate(.6)}}
+
+/* boxes com espessura: camadas atrás do card, mesma rotação, empurradas para o fundo */
+.icard{animation:icFloat 7s ease-in-out infinite;animation-delay:calc(var(--i) * -1.7s)}
+.icard.focus,.icard.dock{animation:none}
+.icard-x{position:absolute;inset:0;border-radius:20px;pointer-events:none;background:linear-gradient(160deg,#3c5a2c,#151a12);border:1px solid rgba(215,228,75,calc(.34 - var(--z) * .03));transform:rotateY(calc(var(--by,0deg) + var(--ty,0deg))) rotateX(calc(var(--bx,0deg) + var(--tx,0deg))) translateZ(calc(var(--z) * -2.4px));transition:transform .9s var(--ease)}
+.icard-x:first-child{box-shadow:0 50px 80px -30px rgba(0,0,0,.95)}
+.icard.on .icard-x{transition:transform .12s linear}
+.icard-in{background:linear-gradient(160deg,rgba(38,57,43,.97),rgba(13,16,12,.98))}
+.intro[data-state="1"] .intro-cards{perspective:none}

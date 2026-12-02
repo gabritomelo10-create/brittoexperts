@@ -209,6 +209,11 @@
   }
   gal.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) closeGal(); });
 
+  /* extrusão: camadas de espessura atrás de cada box, giradas junto com ele */
+  cards.forEach(function (c) {
+    var inn = c.querySelector(".icard-in");
+    for (var k = 8; k >= 1; k--) { var sl = document.createElement("i"); sl.className = "icard-x"; sl.setAttribute("aria-hidden", "true"); sl.style.setProperty("--z", k); c.insertBefore(sl, inn); }
+  });
   /* ================= estados ================= */
   var state = -1, W = 0, H = 0;
   function cardSize() { var c0 = cards.filter(function (c) { return !c.classList.contains("focus"); })[0] || cards[0]; var d = c0.classList.contains("dock"); if (d) c0.classList.remove("dock"); var r = { w: c0.offsetWidth, h: c0.offsetHeight }; if (d) c0.classList.add("dock"); return r; }
@@ -245,19 +250,23 @@
       el.classList.toggle("focus", i === focus);
       el.classList.toggle("dock", focus >= 0 && i !== focus);
       el.tabIndex = state === 0 ? -1 : 0;
-      if (state <= 0) { el.style.setProperty("--by", "0deg"); place(el, cx, cy, 0.4, 0); return; }
+      if (state <= 0) { el.style.setProperty("--by", "0deg"); el.style.setProperty("--bx", "0deg"); place(el, cx, cy, 0.4, 0); return; }
       if (state === 1) {
         var left = i % 2 === 0, row = Math.floor(i / 2), x, y;
-        if (mob) { x = left ? g : W - g - c.w; y = H * 0.07 + row * (c.h + 8); }
-        else {
-          var ys = left ? [0.12, 0.41, 0.70] : [0.18, 0.47, 0.76];
-          x = left ? g + (row === 1 ? 24 : 0) : W - g - c.w - (row === 1 ? 24 : 0); y = H * ys[row] - (row === 2 ? c.h * 0.15 : 0);
+        if (mob) {
+          x = left ? g : W - g - c.w; y = H * 0.07 + row * (c.h + 8);
+          el.style.setProperty("--by", (left ? 7 : -7) + "deg"); el.style.setProperty("--bx", "0deg");
+        } else {
+          /* em roda ao redor do Gabriel: cada box numa elipse e virado para o centro (dentro de uma esfera) */
+          var A = [[-128, 180, 128], [-52, 0, 52]][left ? 0 : 1][row] * Math.PI / 180;
+          var ecx = W / 2, ecy = H * 0.46, rx = W / 2 - g - c.w / 2, ry = Math.min(H * 0.36, (H - 150) / 2 - c.h / 2 + 40);
+          x = ecx + rx * Math.cos(A) - c.w / 2; y = ecy + ry * Math.sin(A) - c.h / 2;
+          el.style.setProperty("--by", (-Math.cos(A) * 34).toFixed(1) + "deg");
+          el.style.setProperty("--bx", (-Math.sin(A) * 20).toFixed(1) + "deg");
         }
-        /* leve perspectiva: cada box gira para o centro, como paredes de um espaço 3D */
-        el.style.setProperty("--by", ((left ? 1 : -1) * (mob ? 7 : 21 - (row === 1 ? 6 : 0))) + "deg");
         place(el, x, y, 1, 1); return;
       }
-      el.style.setProperty("--by", "0deg");
+      el.style.setProperty("--by", "0deg"); el.style.setProperty("--bx", "0deg");
       if (i === focus) {
         var fw = el.offsetWidth, fh = el.offsetHeight;
         if (mob) { var mp0 = mobPlan(W, H, fh); place(el, W / 2 - fw / 2, sats.length ? mp0.cTop : Math.max(64, (H - 80) / 2 - fh / 2), 1, 1, 5); return; }
