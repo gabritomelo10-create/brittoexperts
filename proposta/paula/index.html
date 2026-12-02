@@ -119,15 +119,16 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .mbar b{font-family:var(--f-title);font-size:1.1rem}.mbar .btn{min-height:46px;padding:10px 16px}
 .final{padding-bottom:120px}}
 
-.hero .pic{position:absolute;right:max(2vw,calc(50% - 620px));bottom:0;height:min(90vh,840px);margin:0;z-index:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
-.hero .pic img{position:relative;height:100%;width:auto;max-width:46vw;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 26px rgba(140,192,90,.5)) drop-shadow(0 0 2px rgba(215,228,75,.7));-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 82%,transparent),linear-gradient(to right,transparent,#000 9%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 82%,transparent),linear-gradient(to right,transparent,#000 9%,#000 94%,transparent);mask-composite:intersect}
-.hero .pic .glow{position:absolute;left:50%;top:52%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(140,192,90,.6),rgba(215,228,75,.2) 38%,transparent 66%);filter:blur(12px);animation:breathe 6s ease-in-out infinite}
-@keyframes breathe{50%{opacity:.75;transform:translate(-50%,-50%) scale(.94)}}
+.hero .pic{position:absolute;right:max(3vw,calc(50% - 600px));top:50%;transform:translateY(-46%);width:min(440px,34vw);aspect-ratio:4/5;margin:0;z-index:0;pointer-events:none}
+.hero .pic .glow{position:absolute;inset:-22%;background:radial-gradient(circle,rgba(140,192,90,.55),rgba(215,228,75,.16) 42%,transparent 68%);filter:blur(14px);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.7;transform:scale(.95)}}
+.hero .pic .frame{position:absolute;inset:0;border-radius:999px 999px 28px 28px;overflow:hidden;background:radial-gradient(80% 70% at 50% 35%,#3f6a3a 0%,#1f3324 55%,#141a12 100%);border:1.5px solid rgba(215,228,75,.65);box-shadow:0 0 0 6px rgba(140,192,90,.12),0 0 60px -6px rgba(140,192,90,.6),inset 0 0 50px rgba(0,0,0,.35)}
+.hero .pic .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero .pic .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,19,15,.55),transparent 28%)}
 .hero.has-pic .wrap>div{max-width:600px}
 .hero.has-pic .ast{opacity:.5}
-@media (max-width:960px){.hero.has-pic{flex-direction:column;justify-content:flex-start;padding-top:72px}
-.hero .pic{position:relative;right:auto;height:min(52vh,460px);margin:0 auto -36px;width:100%}
-.hero .pic img{max-width:88vw}.hero.has-pic .wrap>div{max-width:none}}
+@media (max-width:960px){.hero.has-pic{flex-direction:column;justify-content:flex-start;padding-top:84px}
+.hero .pic{position:relative;right:auto;top:auto;transform:none;width:min(300px,72vw);margin:0 auto 18px}.hero.has-pic .wrap>div{max-width:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
 </style></head><body>
 <header class="top" id="top"><div class="wrap"><a href="#inicio" aria-label="BRITTO* GROUP"><img src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP"></a><span class="top-mid">Proposta / Loja virtual de joias</span><a class="btn sm" href="#investimento">Investimento →</a></div></header>
