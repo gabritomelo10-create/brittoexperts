@@ -245,7 +245,7 @@
       el.classList.toggle("focus", i === focus);
       el.classList.toggle("dock", focus >= 0 && i !== focus);
       el.tabIndex = state === 0 ? -1 : 0;
-      if (state <= 0) { place(el, cx, cy, 0.4, 0); return; }
+      if (state <= 0) { el.style.setProperty("--by", "0deg"); place(el, cx, cy, 0.4, 0); return; }
       if (state === 1) {
         var left = i % 2 === 0, row = Math.floor(i / 2), x, y;
         if (mob) { x = left ? g : W - g - c.w; y = H * 0.07 + row * (c.h + 8); }
@@ -253,8 +253,11 @@
           var ys = left ? [0.12, 0.41, 0.70] : [0.18, 0.47, 0.76];
           x = left ? g + (row === 1 ? 24 : 0) : W - g - c.w - (row === 1 ? 24 : 0); y = H * ys[row] - (row === 2 ? c.h * 0.15 : 0);
         }
+        /* leve perspectiva: cada box gira para o centro, como paredes de um espaço 3D */
+        el.style.setProperty("--by", ((left ? 1 : -1) * (mob ? 7 : 21 - (row === 1 ? 6 : 0))) + "deg");
         place(el, x, y, 1, 1); return;
       }
+      el.style.setProperty("--by", "0deg");
       if (i === focus) {
         var fw = el.offsetWidth, fh = el.offsetHeight;
         if (mob) { var mp0 = mobPlan(W, H, fh); place(el, W / 2 - fw / 2, sats.length ? mp0.cTop : Math.max(64, (H - 80) / 2 - fh / 2), 1, 1, 5); return; }
