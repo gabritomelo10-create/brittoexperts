@@ -4,7 +4,7 @@
 <meta name="description" content="Um site que apresenta você e leva o cliente direto para o WhatsApp."><meta property="og:type" content="website"><meta property="og:site_name" content="BRITTO* GROUP"><meta property="og:title" content="Vivaldo Neto · Site · Proposta BRITTO* GROUP"><meta property="og:description" content="Um site que apresenta você e leva o cliente direto para o WhatsApp."><meta property="og:url" content="https://gabritomelo10-create.github.io/brittoexperts/proposta/vivaldo/"><meta property="og:image" content="https://gabritomelo10-create.github.io/brittoexperts/proposta/vivaldo/og.jpg?v=2"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#11130F">
 <link rel="icon" href="../../img/brand/simbolo-limao.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{--limao:#D7E44B;--limao-2:#8CC05A;--carvao:#11130F;--porcelana:#F4F6F0;--profundo:#26392B;--nevoa:#E3EBCB;--mute-d:#b9c3b0;--mute-l:#4c5a4c;--line-d:rgba(215,228,75,.22);--line-l:rgba(38,57,43,.18);--grad:linear-gradient(90deg,var(--limao-2),var(--limao));--deep:linear-gradient(160deg,#2f4a36,var(--profundo));--f-title:"Sora","Helvetica Neue",Arial,sans-serif;--f-text:"Manrope","Helvetica Neue",Arial,system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.1,1);--r:16px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -76,7 +76,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 @media (min-width:860px){.incl{grid-template-columns:1fr 1fr}}
 .incl li{background:#fff;border:1px solid var(--line-l);border-radius:12px;padding:14px 16px}
 #autoridade{position:relative;overflow:hidden;background:#0d0f0b;color:var(--porcelana);isolation:isolate}
-#autoridade:before{content:"";position:absolute;inset:0;z-index:-2;background:url(../../img/brand/asterisco-pedestal.jpg) 85% 50%/cover no-repeat;opacity:.9}
+#autoridade:before{content:"";position:absolute;inset:0;z-index:-2;background:url(../../img/brand/asterisco-pedestal.webp) 85% 50%/cover no-repeat;opacity:.9}
 #autoridade:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d0f0b 30%,rgba(13,15,11,.78) 58%,rgba(13,15,11,.25) 100%),linear-gradient(0deg,#0d0f0b 4%,transparent 40%)}
 .tr-eye{display:flex;gap:.6em;align-items:center;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--limao-2);font-weight:600}
 .tr-eye:before{content:"*";font-family:var(--f-title);font-weight:800;font-size:1.5em;line-height:1;color:var(--limao-2)}
@@ -131,7 +131,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .final{padding-bottom:120px}}
 
 .hero .pic{position:absolute;right:max(0px,calc(50% - 760px));bottom:0;width:min(860px,56vw);height:min(calc(100vh - 96px),960px);margin:0;z-index:0;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
-.hero .pic .glow{position:absolute;left:50%;top:44%;width:125%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(140,192,90,.62) 0%,rgba(215,228,75,.22) 34%,transparent 64%);filter:blur(16px);animation:breathe 6s ease-in-out infinite}
+.hero .pic .glow{position:absolute;left:50%;top:44%;width:125%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(140,192,90,.62) 0%,rgba(215,228,75,.22) 34%,transparent 64%);animation:breathe 6s ease-in-out infinite;will-change:transform,opacity}
 @keyframes breathe{50%{opacity:.72;transform:translate(-50%,-50%) scale(.94)}}
 .hero .pic img{position:relative;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:bottom;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 98%);mask-image:linear-gradient(to bottom,#000 72%,transparent 98%)}
 .hero .pic.logo{top:50%;bottom:auto;transform:translateY(-50%);height:auto;width:min(440px,36vw);aspect-ratio:1;align-items:center}
@@ -160,57 +160,44 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .vchips a{flex:none;font-size:.8rem;font-weight:700;padding:7px 12px;border-radius:99px;border:1px solid rgba(242,244,236,.15);color:#f4f6f0;text-decoration:none}
 .vchips a.on{background:var(--grad);color:var(--carvao);border-color:transparent}
 @media (max-width:900px){.vchips{display:flex}}
-/* live responsive demo */
-.vsim{background:#0d0f0b;color:var(--porcelana);padding-block:clamp(70px,9vw,120px)}
-.vsim-bar{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}
-.vsim-bar button{font:inherit;font-weight:700;font-size:.88rem;padding:10px 16px;border-radius:99px;border:1px solid rgba(242,244,236,.16);background:rgba(242,244,236,.04);color:var(--porcelana);cursor:pointer;display:flex;gap:8px;align-items:center;transition:.2s}
-.vsim-bar button.on{background:var(--grad);color:var(--carvao);border-color:transparent}
-.vsim-stage{display:grid;place-items:center;padding:24px;border-radius:24px;background:radial-gradient(60% 80% at 50% 0%,rgba(140,192,90,.14),transparent 70%),#141712;border:1px solid rgba(242,244,236,.08);min-height:560px}
-.vsim-dev{width:100%;max-width:1040px;transition:max-width .7s cubic-bezier(.2,.7,.1,1),border-radius .7s,padding .7s;border-radius:16px;background:#22261f;padding:0;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);overflow:hidden}
-.vsim-dev[data-d="tab"]{max-width:620px;border-radius:30px;padding:16px}
-.vsim-dev[data-d="cel"]{max-width:340px;border-radius:40px;padding:12px}
-.vsim-dev .dm-bar{transition:.4s}.vsim-dev:not([data-d="pc"]) .dm-bar{display:none}
-.vsite{container-type:inline-size;background:#f6f4ef;color:#16181a;height:520px;overflow:auto;border-radius:0;scroll-behavior:smooth;font-size:.9rem}
-.vsim-dev:not([data-d="pc"]) .vsite{border-radius:20px}
-.vs-nav{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;background:rgba(246,244,239,.92);backdrop-filter:blur(6px);border-bottom:1px solid #e4dfd3}
-.vs-nav b{font-family:var(--f-title);letter-spacing:.04em}
-.vs-links{display:flex;gap:16px}.vs-links a{color:#55595c;text-decoration:none;font-size:.85rem;font-weight:600}.vs-links a:hover{color:#16181a}
-.vs-burger{display:none;width:34px;height:34px;border-radius:10px;border:1px solid #d9d3c5;background:#fff;cursor:pointer;font-size:1rem}
-.vs-wa{background:#1fa855;color:#fff;border-radius:99px;padding:8px 14px;font-weight:800;font-size:.8rem;text-decoration:none;border:0;cursor:pointer}
-.vs-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;padding:34px 22px}
-.vs-k{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#8a6a2e}
-.vs-hero h3{font-family:var(--f-title);font-size:clamp(1.6rem,6cqi,2.6rem);line-height:1;letter-spacing:-.03em;margin:8px 0 12px}
-.vs-hero p{color:#5b5f63;margin:0 0 16px}
-.vs-mono{aspect-ratio:5/4;max-height:300px;border-radius:20px;background:conic-gradient(from 200deg at 30% 30%,#d9c7a3,#8b7a62,#3c342b,#d9c7a3);display:grid;place-items:center;color:#f6f4ef;font-family:var(--f-title);font-weight:800;font-size:clamp(2.4rem,10cqi,4.5rem);letter-spacing:-.04em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.vs-sec{padding:26px 22px;border-top:1px solid #e4dfd3}.vs-sec h4{font-family:var(--f-title);font-size:1.25rem;margin:4px 0 14px}
-.vs-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.vs-card{background:#fff;border:1px solid #e4dfd3;border-radius:14px;padding:14px;cursor:pointer;transition:.25s}
-.vs-card:hover,.vs-card.open{border-color:#16181a;transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.08)}
-.vs-card b{display:block;margin-bottom:4px}.vs-card small{color:#6b6f72}
-.vs-card .more{max-height:0;overflow:hidden;transition:max-height .35s;color:#3c4043;font-size:.82rem}.vs-card.open .more{max-height:120px;margin-top:8px}
-.vs-dep{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.vs-dep div{flex:0 0 min(78%,300px);scroll-snap-align:start;background:#fff;border:1px solid #e4dfd3;border-radius:14px;padding:14px;color:#55595c}
-.vs-dep div:before{content:"★★★★★";display:block;color:#d4a62a;letter-spacing:2px;margin-bottom:6px}
-.vs-faq details{background:#fff;border:1px solid #e4dfd3;border-radius:12px;padding:12px 14px;margin-bottom:8px}
-.vs-faq summary{cursor:pointer;font-weight:700;list-style:none}.vs-faq summary:after{content:"+";float:right;font-weight:800}.vs-faq details[open] summary:after{content:"–"}
-.vs-faq p{margin:8px 0 0;color:#5b5f63}
-.vs-end{padding:30px 22px 40px;text-align:center;background:#16181a;color:#f6f4ef}.vs-end h4{font-family:var(--f-title);font-size:1.4rem;margin:0 0 14px}
-.vs-fab{position:sticky;bottom:14px;margin-left:auto;margin-right:14px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#1fa855;color:#fff;font-size:1.3rem;border:0;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:vsp 2.4s ease-in-out infinite;z-index:4}
-@keyframes vsp{50%{transform:scale(1.08)}}
-.vs-chat{position:sticky;bottom:76px;margin:0 14px 0 auto;width:min(260px,85%);background:#fff;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.25);overflow:hidden;display:none;z-index:4}
-.vs-chat.on{display:block;animation:vsc .3s ease-out}
-@keyframes vsc{from{opacity:0;transform:translateY(10px)}}
-.vs-chat header{background:#1fa855;color:#fff;padding:10px 12px;font-weight:800;font-size:.85rem}
-.vs-chat p{margin:10px;background:#e9f7ee;border-radius:10px;padding:8px 10px;font-size:.8rem}
-.vs-chat a{display:block;margin:0 10px 10px;text-align:center;background:#1fa855;color:#fff;border-radius:99px;padding:8px;font-weight:800;font-size:.8rem;text-decoration:none}
-.vs-menu{display:none;position:sticky;top:59px;z-index:3;background:#fff;border-bottom:1px solid #e4dfd3;padding:8px 18px}
-.vs-menu a{display:block;padding:8px 0;color:#16181a;text-decoration:none;font-weight:700}
-.vs-menu.on{display:block}
-@container (max-width:640px){.vs-links,.vs-nav .vs-wa{display:none}.vs-burger{display:block}.vs-hero{grid-template-columns:1fr}.vs-mono{aspect-ratio:16/10;order:-1}.vs-cards{grid-template-columns:1fr}}
-.vsim-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:22px}
-.vsim-notes div{padding:14px 16px;border-radius:14px;border:1px solid rgba(242,244,236,.1);background:rgba(242,244,236,.03)}
-.vsim-notes b{display:block;color:var(--limao);font-family:var(--f-title)}.vsim-notes small{color:#aeb6a4}
-@media (max-width:700px){.vsim-stage{padding:10px;min-height:0}.vsite{height:480px}}
+
+.vband{display:flex;overflow:hidden;white-space:nowrap;background:var(--grad);color:var(--carvao);padding:16px 0;font-family:var(--f-title);font-weight:800;font-size:clamp(1rem,2.4vw,1.6rem);letter-spacing:.01em}
+.vband div{display:flex;gap:26px;padding-right:26px;animation:vbm 28s linear infinite;flex:none}
+@keyframes vbm{to{transform:translateX(-100%)}}
+.vab{background:var(--limao);color:var(--carvao);padding-block:clamp(80px,10vw,130px);position:relative;overflow:hidden}
+.vab .kicker{color:var(--carvao);opacity:.7}.vab .head .title{color:var(--carvao)}.vab .lede{color:rgba(17,19,15,.75)}
+.vab-wrap{position:relative;margin-top:clamp(28px,4vw,48px);border-radius:24px;overflow:hidden;aspect-ratio:16/8.5;box-shadow:0 40px 80px -30px rgba(17,19,15,.6);user-select:none;touch-action:pan-y;cursor:ew-resize;background:#11130f}
+.vab-side{position:absolute;inset:0;display:grid;place-items:center;padding:4%}
+.vab-old{background:repeating-linear-gradient(45deg,#e9e6dd 0 14px,#e3dfd4 14px 28px)}
+.vab-new{background:radial-gradient(60% 80% at 70% 20%,rgba(140,192,90,.35),transparent 60%),#11130f;clip-path:inset(0 0 0 var(--x,50%))}
+.vab-tag{position:absolute;top:16px;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:99px}
+.vab-old .vab-tag{left:16px;background:#11130f;color:#f4f6f0}.vab-new .vab-tag{right:16px;background:var(--limao);color:#11130f}
+.vab-h{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#f4f6f0;z-index:3;box-shadow:0 0 20px rgba(0,0,0,.4)}
+.vab-h:after{content:"⟷";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#f4f6f0;color:#11130f;display:grid;place-items:center;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.old-ui{width:min(520px,80%);display:grid;gap:10px;font-size:.85rem;color:#3c3f3a}
+.old-ui .ph{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 0 rgba(0,0,0,.05);transform:rotate(var(--r,0deg))}
+.old-ui b{display:block;color:#11130f}
+.new-ui{width:min(620px,86%);border-radius:16px;overflow:hidden;background:#f6f4ef;color:#16181a;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.new-ui nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e4dfd3;font-weight:800;font-size:.85rem}
+.new-ui nav span{background:#1fa855;color:#fff;border-radius:99px;padding:6px 12px;font-size:.72rem}
+.new-ui .hb{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;padding:20px 16px;align-items:center}
+.new-ui h5{font-family:var(--f-title);font-size:clamp(1.1rem,2.6vw,1.8rem);line-height:1;margin:6px 0 8px;letter-spacing:-.02em}
+.new-ui .mono{aspect-ratio:1;border-radius:14px;background:conic-gradient(from 200deg at 30% 30%,#d9c7a3,#8b7a62,#3c342b,#d9c7a3);display:grid;place-items:center;color:#f6f4ef;font:800 clamp(1.4rem,4vw,2.4rem) var(--f-title)}
+.new-ui .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 16px}.new-ui .row div{background:#fff;border:1px solid #e4dfd3;border-radius:10px;padding:10px;font-size:.75rem}
+.vab-legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;font-weight:600}
+.vab-legend div{padding:14px 16px;border-radius:14px;background:rgba(17,19,15,.08)}.vab-legend div:last-child{background:#11130f;color:#f4f6f0}
+@media (max-width:700px){.vab-wrap{aspect-ratio:3/4}.new-ui .hb{grid-template-columns:1fr}.new-ui .mono{display:none}.vab-legend{grid-template-columns:1fr}}
+.vstat{background:#0b0d09;color:var(--porcelana);padding-block:clamp(70px,9vw,120px);position:relative;overflow:hidden}
+.vstat-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(26px,4vw,44px)}
+.vstat-c{position:relative;padding:26px 22px;border-radius:22px;background:linear-gradient(160deg,rgba(140,192,90,.12),rgba(255,255,255,.02));border:1px solid rgba(215,228,75,.18);overflow:hidden}
+.vstat-c svg{width:64px;height:64px;transform:rotate(-90deg)}.vstat-c circle{fill:none;stroke-width:6}.vstat-c .bg{stroke:rgba(255,255,255,.08)}.vstat-c .fg{stroke:url(#vg);stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.1,1)}
+.vstat-c.in .fg{stroke-dashoffset:var(--o,0)}
+.vstat-c b{display:block;font-family:var(--f-title);font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;margin-top:14px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vstat-c span{color:var(--mute-d);font-size:.92rem}
+@media (max-width:900px){.vstat-g{grid-template-columns:1fr 1fr}}
+.vfloat{position:absolute;font-family:var(--f-title);font-weight:800;color:var(--limao);opacity:.08;pointer-events:none;font-size:var(--s,140px);line-height:1;will-change:transform}
+.wsplit .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--i)*55ms)}
+.wsplit.on .w{opacity:1;transform:none}
 </style></head><body>
 <header class="top" id="top"><div class="wrap"><a href="#inicio" aria-label="BRITTO* GROUP"><img src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP"></a><span class="top-mid">Proposta / Site de alto nível</span><a class="btn sm" href="#investimento">Investimento →</a></div></header>
 <div class="mbar" id="mbar"><div><small>Investimento do projeto</small><b>R$ 2.500</b></div><a class="btn" href="https://wa.me/5592991218255?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20proposta%20do%20seu%20site%20e%20quero%20come%C3%A7ar." target="_blank" rel="noopener">Quero começar</a></div>
@@ -221,12 +208,20 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 <h1 data-reveal style="--d:2"><span class="pre">Site de alto nível</span><span class="n1">Vivaldo</span><span class="n2 lime">Neto</span></h1>
 <div class="caption" data-reveal style="--d:3"><p>Um site que apresenta você e leva o cliente direto para o WhatsApp.</p><small>Um site novo, de alto nível, com a sua história, os seus serviços, a prova de quem já confia em você e um caminho curto até a conversa.</small></div>
 <div class="btns" data-reveal style="--d:4"><a class="btn" href="#virada">Ver a proposta ↓</a><a class="btn ghost" href="#investimento">Investimento</a></div>
-</div></div></section>
+</div></div></section><div class="vband" aria-hidden="true"><div><span>SITE DE ALTO NÍVEL</span><span>✦</span><span>RÁPIDO</span><span>✦</span><span>FEITO PARA O CELULAR</span><span>✦</span><span>WHATSAPP EM 1 TOQUE</span><span>✦</span><span>PRONTO PARA O GOOGLE</span><span>✦</span><span>SITE DE ALTO NÍVEL</span><span>✦</span><span>RÁPIDO</span><span>✦</span><span>FEITO PARA O CELULAR</span><span>✦</span><span>WHATSAPP EM 1 TOQUE</span><span>✦</span><span>PRONTO PARA O GOOGLE</span><span>✦</span></div><div><span>SITE DE ALTO NÍVEL</span><span>✦</span><span>RÁPIDO</span><span>✦</span><span>FEITO PARA O CELULAR</span><span>✦</span><span>WHATSAPP EM 1 TOQUE</span><span>✦</span><span>PRONTO PARA O GOOGLE</span><span>✦</span><span>SITE DE ALTO NÍVEL</span><span>✦</span><span>RÁPIDO</span><span>✦</span><span>FEITO PARA O CELULAR</span><span>✦</span><span>WHATSAPP EM 1 TOQUE</span><span>✦</span><span>PRONTO PARA O GOOGLE</span><span>✦</span></div></div>
 <section class="light" id="virada"><div class="wrap">
 <div class="head"><p class="kicker" data-reveal>Hoje × com a BRITTO*</p><h2 class="title" data-reveal style="--d:1">Quem te encontra precisa confiar em segundos.</h2><p class="lede" data-reveal style="--d:2">Hoje quem te pesquisa não encontra um lugar que mostre tudo o que você faz.</p></div>
 <div class="split" data-reveal><div class="col l"><p class="lado">Hoje</p><ul class="checks"><li><span class="ck x">–</span>Sem um site que mostre o seu nível</li><li><span class="ck x">–</span>Informações espalhadas no Instagram</li><li><span class="ck x">–</span>Cliente pergunta o básico no WhatsApp</li><li><span class="ck x">–</span>Difícil de achar no Google</li></ul></div><div class="col d"><p class="lado">Com a BRITTO*</p><ul class="checks"><li><span class="ck">✓</span>Site novo, rápido e bonito no celular</li><li><span class="ck">✓</span>História, serviços e resultados num só lugar</li><li><span class="ck">✓</span>Botão de WhatsApp em cada seção</li><li><span class="ck">✓</span>Pronto para aparecer no Google</li></ul></div></div>
 </div></section>
-<section class="dark" id="plano"><div class="wrap">
+<section class="vab" id="antes"><span class="vfloat" style="right:-2%;top:6%;--s:220px;color:#11130f">*</span><div class="wrap">
+<div class="head"><p class="kicker" data-reveal>Antes × depois</p><h2 class="title wsplit" data-reveal style="--d:1">Arraste e veja a diferença.</h2>
+<p class="lede" data-reveal style="--d:2">De informações soltas no Instagram para um site que apresenta você e leva direto à conversa.</p></div>
+<div class="vab-wrap" data-reveal style="--d:3">
+<div class="vab-side vab-old"><span class="vab-tag">Hoje</span><div class="old-ui"><div class="ph" style="--r:-1.5deg"><b>Link na bio</b>Leva para um perfil com tudo misturado.</div><div class="ph" style="--r:1deg"><b>“Quanto custa? Como funciona?”</b>Cada cliente pergunta o básico no direct.</div><div class="ph" style="--r:-.5deg"><b>Pesquisa no Google</b>Nada que mostre o seu nível.</div></div></div>
+<div class="vab-side vab-new"><span class="vab-tag">Com o site</span><div class="new-ui"><nav>VIVALDO NETO<span>WhatsApp</span></nav><div class="hb"><div><small style="letter-spacing:.16em;font-weight:800;color:#8a6a2e;font-size:.62rem">APRESENTAÇÃO</small><h5>Quem você é, numa frase.</h5><span style="display:inline-block;background:#1fa855;color:#fff;border-radius:99px;padding:7px 12px;font-weight:800;font-size:.72rem">Falar no WhatsApp →</span></div><div class="mono">VN</div></div><div class="row"><div><b>Serviços</b><br>explicados</div><div><b>Resultados</b><br>e depoimentos</div><div><b>Dúvidas</b><br>respondidas</div></div></div></div>
+<div class="vab-h"></div></div>
+<div class="vab-legend" data-reveal style="--d:4"><div>Hoje: o cliente pergunta, espera e às vezes desiste.</div><div>Com o site: ele entende, confia e já chega pronto para fechar.</div></div>
+</div></section><section class="dark" id="plano"><div class="wrap">
 <div class="head"><p class="kicker" data-reveal>O caminho</p><h2 class="title" data-reveal style="--d:1">Do briefing ao site no ar.</h2></div>
 <ol class="steps n4"><li data-reveal style="--d:0"><b>01</b><h3>Briefing</h3><p>Sua história, serviços e o que o cliente precisa ver.</p></li><li data-reveal style="--d:1"><b>02</b><h3>Estrutura e texto</h3><p>As seções do site e os textos que vendem.</p></li><li data-reveal style="--d:2"><b>03</b><h3>Design</h3><p>Visual de alto nível, aprovado com você.</p></li><li data-reveal style="--d:3"><b>04</b><h3>No ar</h3><p>Site publicado, com domínio, WhatsApp e Google.</p></li></ol>
 </div></section>
@@ -326,30 +321,15 @@ function sc(){var r=L.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)
 addEventListener('scroll',sc,{passive:true});sc();
 if(matchMedia('(hover:hover)').matches){L.addEventListener('mousemove',function(e){var r=L.getBoundingClientRect();L.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*8+'deg');L.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*6+'deg')});L.addEventListener('mouseleave',function(){L.style.setProperty('--ry','0deg');L.style.setProperty('--rx','0deg')})}
 });
-</script></div><ul class="dm-steps"><li><b>01</b><div><strong>Página inicial</strong><small>Quem você é, numa frase, com foto e botão de WhatsApp.</small></div></li><li><b>02</b><div><strong>Serviços</strong><small>Cada serviço explicado: o que é, para quem e como funciona.</small></div></li><li><b>03</b><div><strong>História e diferenciais</strong><small>Por que escolher você e não outro.</small></div></li><li><b>04</b><div><strong>Resultados e depoimentos</strong><small>A prova de quem já contratou.</small></div></li><li><b>05</b><div><strong>Celular e Google</strong><small>Rápido no celular e configurado para aparecer nas buscas.</small></div></li></ul></div></div></section><section class="vsim" id="teste"><div class="wrap">
-<div class="head"><p class="kicker" data-reveal>Teste agora</p><h2 class="title" data-reveal style="--d:1">Mexa no seu futuro site.</h2>
-<p class="lede" data-reveal style="--d:2">Troque o aparelho, abra os serviços, role os depoimentos e toque no WhatsApp. É assim que o seu cliente vai navegar.</p></div>
-<div class="vsim-bar" role="tablist"><button type="button" class="on" data-d="pc">🖥 Computador</button><button type="button" data-d="tab">▭ Tablet</button><button type="button" data-d="cel">📱 Celular</button></div>
-<div class="vsim-stage"><div class="vsim-dev" data-d="pc"><div class="dm-bar"><i></i><i></i><i></i><span>vivaldoneto.com.br</span></div>
-<div class="vsite" id="vsite">
-<nav class="vs-nav"><b>VIVALDO NETO</b><div class="vs-links"><a href="#vs-serv">Serviços</a><a href="#vs-dep">Resultados</a><a href="#vs-faq">Dúvidas</a></div><button class="vs-wa" type="button" data-chat>WhatsApp</button><button class="vs-burger" type="button" aria-label="Menu">☰</button></nav>
-<div class="vs-menu"><a href="#vs-serv">Serviços</a><a href="#vs-dep">Resultados</a><a href="#vs-faq">Dúvidas</a></div>
-<div class="vs-hero"><div><span class="vs-k">Apresentação</span><h3>Vivaldo Neto</h3><p>Uma frase clara sobre o que você faz, para quem e o resultado que entrega.</p><button class="vs-wa" type="button" data-chat>Falar no WhatsApp →</button></div><div class="vs-mono">VN</div></div>
-<div class="vs-sec" id="vs-serv"><span class="vs-k">Serviços</span><h4>Como eu posso te ajudar</h4><div class="vs-cards">
-<div class="vs-card"><b>Serviço 1</b><small>Toque para ver detalhes</small><div class="more">O que é, para quem e como funciona, em poucas linhas. Com botão direto para pedir.</div></div>
-<div class="vs-card"><b>Serviço 2</b><small>Toque para ver detalhes</small><div class="more">O que é, para quem e como funciona, em poucas linhas. Com botão direto para pedir.</div></div>
-<div class="vs-card"><b>Serviço 3</b><small>Toque para ver detalhes</small><div class="more">O que é, para quem e como funciona, em poucas linhas. Com botão direto para pedir.</div></div></div></div>
-<div class="vs-sec" id="vs-dep"><span class="vs-k">Resultados</span><h4>Quem já confia · arraste para o lado</h4><div class="vs-dep"><div>Depoimento de cliente com o resultado que você entregou.</div><div>Depoimento de cliente com o resultado que você entregou.</div><div>Depoimento de cliente com o resultado que você entregou.</div><div>Depoimento de cliente com o resultado que você entregou.</div></div></div>
-<div class="vs-sec vs-faq" id="vs-faq"><span class="vs-k">Dúvidas</span><h4>Perguntas frequentes</h4>
-<details><summary>Como funciona o primeiro contato?</summary><p>Pelo WhatsApp, com a mensagem já escrita. Você responde e agenda.</p></details>
-<details><summary>Atende fora de Manaus?</summary><p>A resposta certa entra aqui, para o cliente não precisar perguntar.</p></details>
-<details><summary>Quanto tempo leva?</summary><p>Prazo e etapas explicados de forma simples.</p></details></div>
-<div class="vs-end"><h4>Vamos conversar?</h4><button class="vs-wa" type="button" data-chat>Chamar no WhatsApp</button></div>
-<div class="vs-chat" role="dialog" aria-label="WhatsApp"><header>Vivaldo Neto · online</header><p>Olá! Vi o seu site e quero saber mais sobre os seus serviços.</p><a href="#" onclick="return false">Enviar mensagem</a></div>
-<button class="vs-fab" type="button" data-chat aria-label="WhatsApp">✆</button>
-</div></div></div>
-<div class="vsim-notes"><div><b>Responsivo</b><small>Troque o aparelho: o layout se ajusta sozinho.</small></div><div><b>Navegação clara</b><small>Menu fixo e atalhos para cada parte.</small></div><div><b>Interativo</b><small>Serviços que abrem, depoimentos que deslizam, dúvidas que expandem.</small></div><div><b>WhatsApp em 1 toque</b><small>Mensagem já escrita, de qualquer ponto do site.</small></div></div>
-</div></section><section class="light" id="entrega"><div class="wrap">
+</script></div><ul class="dm-steps"><li><b>01</b><div><strong>Página inicial</strong><small>Quem você é, numa frase, com foto e botão de WhatsApp.</small></div></li><li><b>02</b><div><strong>Serviços</strong><small>Cada serviço explicado: o que é, para quem e como funciona.</small></div></li><li><b>03</b><div><strong>História e diferenciais</strong><small>Por que escolher você e não outro.</small></div></li><li><b>04</b><div><strong>Resultados e depoimentos</strong><small>A prova de quem já contratou.</small></div></li><li><b>05</b><div><strong>Celular e Google</strong><small>Rápido no celular e configurado para aparecer nas buscas.</small></div></li></ul></div></div></section><section class="vstat" id="numeros"><span class="vfloat" data-par="-.15" style="left:-3%;top:10%;--s:260px">*</span><span class="vfloat" data-par=".2" style="right:4%;bottom:-6%;--s:180px">*</span><div class="wrap">
+<div class="head"><p class="kicker" data-reveal>Feito para converter</p><h2 class="title wsplit" data-reveal style="--d:1">Um site que trabalha enquanto você atende.</h2></div>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="vg"><stop offset="0" stop-color="#8CC05A"/><stop offset="1" stop-color="#D7E44B"/></linearGradient></defs></svg>
+<div class="vstat-g">
+<div class="vstat-c" style="--o:0"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28"/></svg><b data-count="24" data-suf="h">0</b><span>no ar, todos os dias</span></div>
+<div class="vstat-c" style="--o:120"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28"/></svg><b data-count="1" data-suf=" toque">0</b><span>até o seu WhatsApp</span></div>
+<div class="vstat-c" style="--o:60"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28"/></svg><b data-count="3" data-pre="&lt;" data-suf="s">0</b><span>para abrir no celular</span></div>
+<div class="vstat-c" style="--o:0"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" cx="32" cy="32" r="28"/></svg><b data-count="100" data-suf="%">0</b><span>pensado para o celular</span></div>
+</div></div></section><section class="light" id="entrega"><div class="wrap">
 <div class="head"><p class="kicker" data-reveal>O que está incluso</p><h2 class="title" data-reveal style="--d:1">O que vem no seu site.</h2></div>
 <ul class="checks incl"><li data-reveal style="--d:0"><span class="ck">✓</span>Página inicial com a sua apresentação</li><li data-reveal style="--d:1"><span class="ck">✓</span>Seção de serviços</li><li data-reveal style="--d:2"><span class="ck">✓</span>Sua história e diferenciais</li><li data-reveal style="--d:3"><span class="ck">✓</span>Depoimentos e resultados</li><li data-reveal style="--d:0"><span class="ck">✓</span>Botão de WhatsApp em todo o site</li><li data-reveal style="--d:1"><span class="ck">✓</span>Versão para celular</li><li data-reveal style="--d:2"><span class="ck">✓</span>Configuração para aparecer no Google</li><li data-reveal style="--d:3"><span class="ck">✓</span>Domínio e publicação</li></ul>
 </div></section>
@@ -387,7 +367,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener
 </script><script>
 (function(){
 var p=document.createElement('div');p.className='vprog';document.body.appendChild(p);
-var secs=[['inicio','Início'],['virada','Hoje × com a BRITTO*'],['como-fica','Como vai funcionar'],['teste','Teste agora'],['entrega','O que vem'],['investimento','Investimento'],['comecar','Começar']].filter(function(s){return document.getElementById(s[0])});
+var secs=[['inicio','Início'],['virada','Hoje × com a BRITTO*'],['como-fica','Como vai funcionar'],['antes','Antes × depois'],['numeros','Números'],['entrega','O que vem'],['investimento','Investimento'],['comecar','Começar']].filter(function(s){return document.getElementById(s[0])});
 var d=document.createElement('nav');d.className='vdots';d.setAttribute('aria-label','Seções');
 var c=document.createElement('nav');c.className='vchips';
 secs.forEach(function(s){d.insertAdjacentHTML('beforeend','<a href="#'+s[0]+'"><span>'+s[1]+'</span></a>');c.insertAdjacentHTML('beforeend','<a href="#'+s[0]+'">'+s[1]+'</a>')});
@@ -396,13 +376,13 @@ var da=d.querySelectorAll('a'),ca=c.querySelectorAll('a');
 function u(){var h=document.documentElement,t=h.scrollTop/(h.scrollHeight-innerHeight||1);p.style.transform='scaleX('+t+')';var k=0;secs.forEach(function(s,i){var e=document.getElementById(s[0]);if(e.getBoundingClientRect().top<innerHeight*.4)k=i});
 da.forEach(function(a,i){a.classList.toggle('on',i==k)});ca.forEach(function(a,i){var on=i==k;if(on&&!a.classList.contains('on'))a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});a.classList.toggle('on',on)})}
 addEventListener('scroll',u,{passive:true});u();
-var dev=document.querySelector('.vsim-dev'),bs=document.querySelectorAll('.vsim-bar button');
-bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x==b)});dev.setAttribute('data-d',b.getAttribute('data-d'))})});
-if(innerWidth<700){dev.setAttribute('data-d','cel');bs.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-d')=='cel')})}
-var site=document.getElementById('vsite');
-site.querySelectorAll('a[href^="#vs-"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=site.querySelector(a.getAttribute('href'));site.scrollTo({top:t.offsetTop-60,behavior:'smooth'});site.querySelector('.vs-menu').classList.remove('on')})});
-site.querySelector('.vs-burger').addEventListener('click',function(){site.querySelector('.vs-menu').classList.toggle('on')});
-site.querySelectorAll('.vs-card').forEach(function(k){k.addEventListener('click',function(){k.classList.toggle('open')})});
-var chat=site.querySelector('.vs-chat');site.querySelectorAll('[data-chat]').forEach(function(b){b.addEventListener('click',function(){chat.classList.toggle('on')})});
+
+document.querySelectorAll('.wsplit').forEach(function(h){var i=0;h.innerHTML=h.textContent.split(' ').map(function(w){return '<span class="w" style="--i:'+(i++)+'">'+w+'</span>'}).join(' ');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){h.classList.add('on');o.disconnect()}},{threshold:.3}).observe(h)});
+document.querySelectorAll('.vstat-c').forEach(function(c){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){c.classList.add('in');o.disconnect()}},{threshold:.4}).observe(c)});
+document.querySelectorAll('[data-count]').forEach(function(el){var t=+el.getAttribute('data-count'),pre=el.getAttribute('data-pre')||'',suf=el.getAttribute('data-suf')||'';new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();var s0=performance.now();(function f(n){var k=Math.min(1,(n-s0)/1300);k=1-Math.pow(1-k,3);el.textContent=pre+Math.round(t*k)+suf;if(k<1)requestAnimationFrame(f)})(s0)}).observe(el)});
+var ab=document.querySelector('.vab-wrap');if(ab){var drag=false;function setx(cx){var r=ab.getBoundingClientRect();ab.style.setProperty('--x',Math.max(4,Math.min(96,(cx-r.left)/r.width*100))+'%')}
+ab.addEventListener('pointerdown',function(e){drag=true;setx(e.clientX)});addEventListener('pointerup',function(){drag=false});ab.addEventListener('pointermove',function(e){if(drag||e.pointerType=='mouse')setx(e.clientX)});
+var demo=true;new IntersectionObserver(function(e,o){if(e[0].isIntersecting&&demo){demo=false;o.disconnect();var s0=performance.now();(function f(n){var k=(n-s0)/1800;if(k>1){ab.style.setProperty('--x','50%');return}ab.style.setProperty('--x',(50+Math.sin(k*Math.PI*2)*30)+'%');requestAnimationFrame(f)})(s0)}},{threshold:.5}).observe(ab)}
+var fl=document.querySelectorAll('.vfloat[data-par]'),tk=0;addEventListener('scroll',function(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;fl.forEach(function(x){var r=x.parentNode.getBoundingClientRect();x.style.transform='translateY('+(r.top*+x.getAttribute('data-par'))+'px) rotate('+(r.top*.05)+'deg)'})})},{passive:true});
 })();
 </script></body></html>
