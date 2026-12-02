@@ -572,32 +572,6 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
   </div>
 </section>
 
-<!-- 06 · SIMULADOR -->
-<section class="dark plain" id="simulador" data-theme="dark">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker" data-reveal>Simule o seu mês</p>
-      <h2 class="title" data-reveal style="--d:1">Quantos pacientes novos entram no programa?</h2>
-      <p class="lede" data-reveal style="--d:2">Arraste e veja quanto você investe, quanto fatura e o que sobra. Já com a verba da Meta.</p>
-    </div>
-    <div class="sim glass" data-reveal>
-      <div class="sim-top">
-        <div class="sim-n"><span id="sN">2</span><small id="sNl">pacientes no mês</small></div>
-        <p>Programa considerado: R$ 3.600 (valor de entrada)</p>
-      </div>
-      <input type="range" id="sR" min="0" max="10" step="1" value="2" aria-label="Pacientes novos no mês">
-      <div class="sim-ticks"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div>
-      <div class="sim-out">
-        <div><small>BRITTO*</small><b id="sB">R$ 4.000</b></div>
-        <div><small>Meta (seu cartão)</small><b>R$ 1.500</b></div>
-        <div><small>Faturamento novo</small><b id="sF">R$ 7.200</b></div>
-        <div class="res" id="sRbox"><small>Resultado no mês</small><b id="sRes">+ R$ 1.700</b></div>
-      </div>
-      <p class="sim-note" id="sCmp">No formato antigo, este mesmo mês custaria R$ 7.000.</p>
-    </div>
-  </div>
-</section>
-
 <!-- 07 · 3 MESES -->
 <section class="light plain" id="tres-meses" data-theme="light">
   <div class="wrap">
@@ -705,25 +679,6 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
   var msg = "Olá, Gabriel! Vi a proposta do novo formato (R$ 3.000 fixo + R$ 500 por paciente novo no programa) e quero seguir.";
   var link = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
   $("#approve").href = link; $("#mbarBtn").href = link;
-
-  /* simulador */
-  var FIX = 3000, VAR = 500, META = 1500, TICKET = 3600, OLD = 5500;
-  var R = $("#sR");
-  function sim() {
-    var n = +R.value, b = FIX + VAR * n, f = TICKET * n, res = f - b - META;
-    $("#sN").textContent = n;
-    $("#sNl").textContent = n === 1 ? "paciente no mês" : "pacientes no mês";
-    $("#sB").textContent = brl(b);
-    $("#sF").textContent = brl(f);
-    $("#sRes").textContent = (res >= 0 ? "+ " : "– ") + brl(res);
-    $("#sRbox").classList.toggle("neg", res < 0);
-    var diff = OLD - b;
-    $("#sCmp").textContent = diff > 0
-      ? "No formato antigo, este mesmo mês custaria " + brl(OLD + META) + ". Você economiza " + brl(diff) + "."
-      : diff === 0 ? "Mesmo valor do formato antigo, mas agora com " + n + " pacientes novos pagando a conta."
-      : "Você paga " + brl(-diff) + " a mais que no formato antigo, com " + brl(f) + " a mais de faturamento.";
-  }
-  R.addEventListener("input", sim); sim();
 
   var top = $("#top"), foot = $("#foot"), footN = $("#footN"), mbar = $("#mbar");
   var secs = $$("main > section"), pars = $$("[data-par] img"), hero = $("#inicio"), fin = $("#comecar");

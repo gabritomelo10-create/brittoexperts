@@ -41,7 +41,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 @media (max-width:520px){.btns .btn{flex:1 1 100%}}
 .hero{min-height:100svh;display:flex;align-items:center;padding-block:100px 110px;background:radial-gradient(70% 70% at 100% 20%,rgba(140,192,90,.22),transparent 65%),var(--carvao)}
-.hero>.wrap{width:100%}
+.hero>.wrap{width:100%;position:relative;z-index:1}
 .hero .ast{position:absolute;right:-8%;top:50%;width:clamp(300px,46vw,680px);aspect-ratio:1;color:rgba(215,228,75,.06);transform:translateY(-50%);animation:spin 80s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
 .hero .brand{width:clamp(130px,18vw,210px);display:block}
@@ -130,7 +130,7 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .mbar b{font-family:var(--f-title);font-size:1.1rem}.mbar .btn{min-height:46px;padding:10px 16px}
 .final{padding-bottom:120px}}
 
-.hero .pic{position:absolute;right:max(1vw,calc(50% - 640px));bottom:0;width:min(560px,44vw);height:min(92vh,860px);margin:0;z-index:0;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
+.hero .pic{position:absolute;right:max(0px,calc(50% - 760px));bottom:0;width:min(860px,56vw);height:min(calc(100vh - 96px),960px);margin:0;z-index:0;pointer-events:none;display:flex;align-items:flex-end;justify-content:center}
 .hero .pic .glow{position:absolute;left:50%;top:44%;width:125%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(140,192,90,.62) 0%,rgba(215,228,75,.22) 34%,transparent 64%);filter:blur(16px);animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.72;transform:translate(-50%,-50%) scale(.94)}}
 .hero .pic img{position:relative;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 22px rgba(140,192,90,.45)) drop-shadow(0 0 1.5px rgba(215,228,75,.55));-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 98%);mask-image:linear-gradient(to bottom,#000 72%,transparent 98%)}
@@ -141,20 +141,61 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 @keyframes float3d{0%,100%{transform:rotateY(-16deg) rotateX(7deg) translateY(0)}50%{transform:rotateY(-8deg) rotateX(3deg) translateY(-14px)}}
 .hero.has-pic .wrap>div{max-width:600px}
 .hero.has-pic .ast{opacity:.5}
+.f2{margin-top:22px;padding:18px 20px;border-radius:14px;background:rgba(17,19,15,.9);color:var(--porcelana)}.f2 .k{color:var(--limao)!important;margin:0}.f2v{font-family:var(--f-title);font-weight:800;font-size:clamp(1.5rem,3vw,2rem);margin:6px 0 2px;letter-spacing:-.03em}.f2n{margin:0;font-size:.9rem;color:#c9cfbd}
+.hero .pic .badge{position:absolute;right:6%;bottom:8%;width:30%;max-width:210px;height:auto;-webkit-mask-image:none;mask-image:none;transform:perspective(900px) rotateY(18deg) rotateX(6deg);filter:drop-shadow(0 22px 24px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(140,192,90,.3));animation:float3d 7s ease-in-out infinite;z-index:2}
+@media (max-width:960px){.hero .pic .badge{width:30%;left:2%;bottom:6%}}
 .hero.centered{background:radial-gradient(60% 60% at 50% 45%,rgba(140,192,90,.2),transparent 70%),var(--carvao)}.hero.centered .wrap>div{margin-inline:auto;text-align:center}.hero.centered .brand{margin-inline:auto}.hero.centered .caption{margin-inline:auto}.hero.centered .btns{justify-content:center}.hero.centered .ast{right:50%;transform:translate(50%,-50%);opacity:.6}
 @media (max-width:960px){.hero.has-pic{flex-direction:column;justify-content:flex-start;padding-top:80px}.hero .pic{position:relative;right:auto;bottom:auto;width:100%;height:min(54vh,460px);margin:0 auto 8px}.hero .pic.logo{top:auto;transform:none;width:min(280px,70vw);height:auto;margin:10px auto 26px}.hero.has-pic .wrap>div{max-width:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
-</style></head><body>
+
+.fly{position:relative;height:260vh;background:#0b1220;overflow:visible!important;padding:0!important}
+.fly-stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#5aa8e6 0%,#9fd0f2 45%,#f6d7a8 100%)}
+.cl{position:absolute;inset:0;pointer-events:none}
+.cl i{position:absolute;aspect-ratio:3/1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,var(--o)),rgba(255,255,255,0));filter:blur(6px);animation:drift var(--d) linear infinite}
+.cl i:before,.cl i:after{content:"";position:absolute;border-radius:50%;background:inherit}
+.cl i:before{width:55%;height:120%;left:12%;top:-45%}.cl i:after{width:45%;height:100%;left:45%;top:-30%}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(120vw)}}
+.cabin{position:absolute;inset:0;background:radial-gradient(70% 90% at 70% 50%,#2a3038,#151a20 70%),#151a20;transform-origin:var(--ox,72%) 50%;will-change:transform}
+.cabin:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 140px)}
+.win{position:absolute;left:var(--ox,72%);top:50%;width:min(360px,30vw);aspect-ratio:.68;transform:translate(-50%,-50%);border-radius:46%/34%;padding:clamp(14px,1.6vw,22px);background:linear-gradient(145deg,#e9edf1,#b9c0c8 55%,#8c949d);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 2px 6px rgba(255,255,255,.8),inset 0 -6px 14px rgba(0,0,0,.25)}
+.win-in{position:relative;width:100%;height:100%;border-radius:46%/34%;overflow:hidden;box-shadow:inset 0 0 0 6px #6d757e,inset 0 10px 30px rgba(0,0,0,.45);background:linear-gradient(180deg,#4f9fe0,#a9d6f4 55%,#fde2b5)}
+.win-in .cl i{filter:blur(4px)}
+.win-logo{position:absolute;left:50%;top:50%;width:64%;transform:translate(-50%,-50%) rotateY(-14deg);filter:drop-shadow(0 18px 20px rgba(0,30,70,.45));animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,-50%) rotateY(-14deg)}50%{transform:translate(-50%,-56%) rotateY(-4deg)}}
+.win-shade{position:absolute;left:0;right:0;top:0;height:16%;border-radius:46% 46% 0 0/34% 34% 0 0;background:linear-gradient(180deg,#cfd5db,#aab2ba);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.win-glare{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.35),transparent 40%);pointer-events:none}
+.fly-copy{position:absolute;left:max(5vw,calc(50% - 640px));top:50%;transform:translateY(-50%);max-width:min(600px,52vw);color:var(--porcelana);z-index:2}
+.fly-copy .brand{width:clamp(130px,16vw,190px)}
+.fly-copy .edition{margin-top:22px}
+.fly-copy h1{margin-top:clamp(18px,4vw,40px);line-height:.98;letter-spacing:-.035em}
+.fly-copy h1 .pre{display:block;font-size:clamp(1.1rem,2.2vw,1.7rem);color:#8fd0ff;font-weight:600;margin-bottom:8px}
+.fly-copy h1 .n1,.fly-copy h1 .n2{display:block;font-size:clamp(2.6rem,7.6vw,5.6rem)}
+.fly-copy .caption{background:rgba(20,28,38,.7);border-color:rgba(143,208,255,.25)}
+.fly-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#cfe7ff;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;z-index:3;animation:hint 2s ease-in-out infinite}
+@keyframes hint{50%{transform:translate(-50%,6px);opacity:.6}}
+.sky-out{position:relative;height:38vh;overflow:hidden;margin-top:-1px;background:linear-gradient(180deg,#f6d7a8,#f4f6f0 80%);overflow:hidden}
+.sky-out .cl i{animation-duration:calc(var(--d)*1.4)}
+.dsatur #investimento .price{position:relative;border-radius:22px;-webkit-mask:radial-gradient(circle 16px at 0 72%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 72%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 16px at 0 72%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 72%,#0000 98%,#000) right/51% 100% no-repeat}
+.dsatur #investimento .price .k:before{content:"✈  BRITTO* AIRLINES · ";opacity:.75}
+@media (max-width:960px){.fly{height:220vh}.win{left:50%;top:24%;width:min(170px,38vw)}.fly-copy .edition{display:none}.cabin{--ox:50%;transform-origin:50% 24%}.fly-copy{left:5vw;right:5vw;top:auto;bottom:6vh;transform:none;max-width:none}.fly-copy h1 .n1,.fly-copy h1 .n2{font-size:clamp(2.2rem,11vw,3.4rem)}.fly-copy .caption small{display:none}.fly-copy .brand{display:none}}
+@media (prefers-reduced-motion:reduce){.cl i,.win-logo{animation:none}}
+</style></head><body class="dsatur">
 <header class="top" id="top"><div class="wrap"><a href="#inicio" aria-label="BRITTO* GROUP"><img src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP"></a><span class="top-mid">Proposta / Site + apresentação comercial</span><a class="btn sm" href="#investimento">Investimento →</a></div></header>
 <div class="mbar" id="mbar"><div><small>Investimento do projeto</small><b>R$ 5.500</b></div><a class="btn" href="https://wa.me/5592991218255?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20proposta%20da%20DSATUR%20e%20quero%20come%C3%A7ar." target="_blank" rel="noopener">Quero começar</a></div>
 <main>
-<section class="hero has-pic" id="inicio"><svg class="ast" viewBox="-50 -50 100 100" fill="currentColor" aria-hidden="true"><rect x="-10" y="-50" width="20" height="100"/><rect x="-10" y="-50" width="20" height="100" transform="rotate(60)"/><rect x="-10" y="-50" width="20" height="100" transform="rotate(120)"/></svg><figure class="pic logo"><i class="glow"></i><img src="logo.png" alt="DSATUR Viagens" fetchpriority="high"></figure><div class="wrap"><div style="max-width:780px;position:relative">
-<img class="brand" src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP" data-reveal>
+<section class="fly" id="inicio"><div class="fly-stick">
+<div class="sky"></div><div class="cl"><i style="left:33%;top:41%;width:44%;--d:72s;--o:0.89;animation-delay:-32.0s"></i><i style="left:47%;top:61%;width:47%;--d:80s;--o:0.72;animation-delay:-18.0s"></i><i style="left:93%;top:76%;width:55%;--d:56s;--o:0.63;animation-delay:-26.5s"></i><i style="left:68%;top:10%;width:42%;--d:47s;--o:0.61;animation-delay:-34.6s"></i><i style="left:-3%;top:20%;width:34%;--d:84s;--o:0.69;animation-delay:-48.5s"></i><i style="left:26%;top:84%;width:40%;--d:80s;--o:0.64;animation-delay:-36.0s"></i><i style="left:-14%;top:24%;width:27%;--d:89s;--o:0.90;animation-delay:-22.3s"></i><i style="left:20%;top:39%;width:26%;--d:51s;--o:0.84;animation-delay:-3.7s"></i><i style="left:92%;top:75%;width:26%;--d:51s;--o:0.88;animation-delay:-8.3s"></i></div>
+<div class="cabin"><div class="win"><div class="win-in"><div class="cl"><i style="left:32%;top:71%;width:60%;--d:84s;--o:0.89;animation-delay:-14.8s"></i><i style="left:8%;top:42%;width:27%;--d:54s;--o:0.60;animation-delay:-0.5s"></i><i style="left:0%;top:70%;width:45%;--d:84s;--o:0.80;animation-delay:-49.6s"></i><i style="left:78%;top:46%;width:48%;--d:44s;--o:0.69;animation-delay:-12.4s"></i><i style="left:0%;top:19%;width:58%;--d:44s;--o:0.79;animation-delay:-11.9s"></i><i style="left:20%;top:18%;width:44%;--d:42s;--o:0.69;animation-delay:-4.0s"></i></div><img class="win-logo" src="logo.png" alt="DSATUR Viagens"><div class="win-shade"></div><div class="win-glare"></div></div></div></div>
+<div class="fly-copy"><img class="brand" src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP" data-reveal>
 <p class="edition" data-reveal style="--d:1">Proposta / Site + apresentação comercial / Dezembro 2026</p>
 <h1 data-reveal style="--d:2"><span class="pre">DSATUR Viagens</span><span class="n1">David</span><span class="n2 lime">Siqueira</span></h1>
 <div class="caption" data-reveal style="--d:3"><p>A DSATUR vendendo viagens com a mesma qualidade com que você as organiza.</p><small>Um site de alto nível com os seus roteiros e uma apresentação comercial para fechar grupos e empresas.</small></div>
 <div class="btns" data-reveal style="--d:4"><a class="btn" href="#virada">Ver a proposta ↓</a><a class="btn ghost" href="#investimento">Investimento</a></div>
-</div></div></section>
+</div>
+<p class="fly-hint">Role para decolar ↓</p>
+</div></section>
+<div class="sky-out" aria-hidden="true"><div class="cl"><i style="left:11%;top:69%;width:36%;--d:55s;--o:0.88;animation-delay:-12.7s"></i><i style="left:50%;top:37%;width:51%;--d:75s;--o:0.94;animation-delay:-54.9s"></i><i style="left:50%;top:72%;width:47%;--d:77s;--o:0.81;animation-delay:-29.8s"></i><i style="left:15%;top:56%;width:26%;--d:47s;--o:0.56;animation-delay:-12.1s"></i><i style="left:41%;top:27%;width:48%;--d:79s;--o:0.67;animation-delay:-35.5s"></i><i style="left:81%;top:29%;width:27%;--d:68s;--o:0.93;animation-delay:-11.4s"></i><i style="left:-19%;top:12%;width:32%;--d:90s;--o:0.88;animation-delay:-73.7s"></i></div></div>
 <section class="light" id="virada"><div class="wrap">
 <div class="head"><p class="kicker" data-reveal>Hoje × com a BRITTO*</p><h2 class="title" data-reveal style="--d:1">Site para atrair, apresentação para fechar.</h2><p class="lede" data-reveal style="--d:2">Hoje cada venda começa do zero, explicando a agência.</p></div>
 <div class="split" data-reveal><div class="col l"><p class="lado">Hoje</p><ul class="checks"><li><span class="ck x">–</span>Roteiros enviados por mensagem</li><li><span class="ck x">–</span>Sem site que passe confiança</li><li><span class="ck x">–</span>Apresentação refeita a cada cliente</li><li><span class="ck x">–</span>Venda depende da conversa</li></ul></div><div class="col d"><p class="lado">Com a BRITTO*</p><ul class="checks"><li><span class="ck">✓</span>Site com roteiros e diferenciais</li><li><span class="ck">✓</span>Pedido de orçamento direto</li><li><span class="ck">✓</span>Apresentação comercial de alto nível</li><li><span class="ck">✓</span>Roteiro de venda testado</li></ul></div></div>
@@ -198,4 +239,8 @@ function on(){top.classList.toggle("solid",scrollY>40);if(mbar)mbar.classList.to
 addEventListener("scroll",on,{passive:true});on();
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var t=a.getAttribute("href").length>1&&document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();scrollTo({top:t.getBoundingClientRect().top+scrollY-64,behavior:r?"auto":"smooth"});});});
 })();
+</script><script>
+(function(){var f=document.querySelector('.fly');if(!f)return;var cab=f.querySelector('.cabin'),cp=f.querySelector('.fly-copy'),h=f.querySelector('.fly-hint'),sky=f.querySelector('.sky');
+function u(){var r=f.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(f.offsetHeight-innerHeight)));var s=1+Math.pow(t,2.2)*14;cab.style.transform='scale('+s+')';cab.style.opacity=t>.82?String(1-(t-.82)/.18):'1';cp.style.opacity=String(Math.max(0,1-t*3));cp.style.pointerEvents=t>.2?'none':'';h.style.opacity=String(Math.max(0,1-t*5))}
+addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 </script></body></html>
