@@ -118,6 +118,16 @@ section{position:relative;padding-block:clamp(72px,11vw,136px);overflow:hidden}
 .mbar.show{transform:none}.mbar small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-d)}
 .mbar b{font-family:var(--f-title);font-size:1.1rem}.mbar .btn{min-height:46px;padding:10px 16px}
 .final{padding-bottom:120px}}
+
+.hero .pic{position:absolute;right:max(2vw,calc(50% - 620px));bottom:0;height:min(90vh,840px);margin:0;z-index:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.hero .pic img{position:relative;height:100%;width:auto;max-width:46vw;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 26px rgba(140,192,90,.5)) drop-shadow(0 0 2px rgba(215,228,75,.7));-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 82%,transparent),linear-gradient(to right,transparent,#000 9%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 82%,transparent),linear-gradient(to right,transparent,#000 9%,#000 94%,transparent);mask-composite:intersect}
+.hero .pic .glow{position:absolute;left:50%;top:52%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(140,192,90,.6),rgba(215,228,75,.2) 38%,transparent 66%);filter:blur(12px);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.75;transform:translate(-50%,-50%) scale(.94)}}
+.hero.has-pic .wrap>div{max-width:600px}
+.hero.has-pic .ast{opacity:.5}
+@media (max-width:960px){.hero.has-pic{flex-direction:column;justify-content:flex-start;padding-top:72px}
+.hero .pic{position:relative;right:auto;height:min(52vh,460px);margin:0 auto -36px;width:100%}
+.hero .pic img{max-width:88vw}.hero.has-pic .wrap>div{max-width:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
 </style></head><body>
 <header class="top" id="top"><div class="wrap"><a href="#inicio" aria-label="BRITTO* GROUP"><img src="../../img/brand/principal-limao.svg" alt="BRITTO* GROUP"></a><span class="top-mid">Proposta / Oficina de Comunicação</span><a class="btn sm" href="#investimento">Investimento →</a></div></header>
