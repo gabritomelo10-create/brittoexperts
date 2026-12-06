@@ -537,7 +537,7 @@ const vortex=(sx='')=>{const c=1450,y0=46,y1=550,Rf=y=>{const u=(y-y0)/84;return
  const helix=(ph,N=420,turns=3.5)=>{let d='';for(let k=0;k<=N;k++){const t=k/N,y=y1-(y1-y0)*t,a=ph+t*turns*2*Math.PI,R=Rf(y);d+=(k?'L':'M')+f1(c+R*Math.sin(a))+' '+f1(y+R*.2*Math.cos(a))}return d};
  const A=helix(0),B=helix(Math.PI);
  let o=`<defs><radialGradient id="gVx${sx}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".95"/><stop offset=".55" stop-color="#1a1106" stop-opacity=".7"/><stop offset="1" stop-color="#E9A632" stop-opacity=".2"/></radialGradient><path id="hxA${sx}" d="${A}"/><path id="hxB${sx}" d="${B}"/></defs>`;
- o+=`<ellipse cx="${c}" cy="298" rx="150" ry="300" fill="url(#gVx${sx})" opacity=".75"/>`;
+ 
  o+=`<g class="a-c" style="--i:0"><use href="#hxA${sx}" class="sg" stroke-width="16" opacity=".12"/><use href="#hxB${sx}" style="stroke:var(--tx)" fill="none" stroke-width="16" opacity=".07"/>`;
  o+=`<use href="#hxA${sx}" class="sg vflow dn" stroke-width="6" stroke-dasharray="30 18" stroke-linecap="round"/><use href="#hxB${sx}" class="vflow up" fill="none" style="stroke:var(--tx)" stroke-width="4" stroke-dasharray="30 18" stroke-linecap="round" opacity=".8"/>`;
  o+=`<circle r="12" class="ff" style="filter:drop-shadow(0 0 8px var(--glowc))"><animateMotion dur="26s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#hxA${sx}"/></animateMotion></circle><circle r="10" style="fill:var(--tx)"><animateMotion dur="26s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#hxB${sx}"/></animateMotion></circle>`;
