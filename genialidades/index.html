@@ -115,6 +115,11 @@ const bindSwipe=card=>{let x0=null,dx=0;
  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end)};
 $('again').addEventListener('click',()=>{idx=0;show('vote');draw()});
 renderList();if(me&&MEM.some(m=>m.id===me))start();
+/* quando o painel é zerado, este celular também esquece as respostas de teste */
+const stamp=()=>ls.set('ai_t',Date.now());if(!ls.get('ai_t'))stamp();
+const _set=ls.set;ls.set=(k,v)=>{_set(k,v);if(k==='ai_me'||k==='ai_votes')_set('ai_t',Date.now())};
+const wipe=t=>{if((ls.get('ai_t')||0)>=t)return;try{localStorage.removeItem('ai_me');localStorage.removeItem('ai_votes')}catch(e){}me=null;votes={};clearTimeout(sendT);_set('ai_t',Date.now());$('q').value='';renderList();show('who')};
+try{const es=new EventSource('https://ntfy.sh/'+TOPIC+'/sse?since=all');es.addEventListener('message',e=>{try{const d=JSON.parse(JSON.parse(e.data).message);if(d&&d.reset)wipe(d.t||0)}catch(x){}})}catch(e){}
 }
 </script>
 </body></html>
