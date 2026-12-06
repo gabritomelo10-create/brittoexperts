@@ -18,14 +18,14 @@ html,body{height:100%;background:#000;overflow:hidden}
 .live i{width:22px;height:22px;border-radius:50%;background:#ff4a3d;box-shadow:0 0 24px #ff4a3d;animation:bl 1.4s infinite}
 @keyframes bl{50%{opacity:.25}}
 .live b{color:var(--g)}
-.grid{flex:1;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(2,1fr);padding:40px 60px 40px 50px;gap:24px 20px}
+.grid{flex:1;display:grid;grid-template-columns:repeat(var(--cols,12),1fr);grid-template-rows:repeat(2,1fr);padding:40px 40px 40px 40px;gap:24px 12px}
 .f{display:flex;flex-direction:column;align-items:center;text-align:center;opacity:.38;filter:grayscale(.7);transition:opacity .8s,filter .8s}
 .f.v{opacity:1;filter:none}
-.f .ph{width:230px;height:230px;border-radius:50%;background:#000 center/cover;border:3px solid rgba(240,181,74,.35);flex:none;transition:transform .5s,box-shadow .5s}
+.f .ph{width:220px;height:220px;border-radius:50%;background:#000 center/cover;border:3px solid rgba(240,181,74,.35);flex:none;transition:transform .5s,box-shadow .5s}
 .f.v .ph{border-color:var(--g);box-shadow:0 0 26px rgba(240,181,74,.35)}
 .f.pulse .ph{transform:scale(1.12);box-shadow:0 0 60px rgba(255,210,120,.9)}
-.f .n{font:800 32px/1.1 Montserrat;margin-top:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.f .g{font:800 27px/1.15 Montserrat;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-top:3px;white-space:nowrap}
+.f .n{font:800 27px/1.1 Montserrat;margin-top:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.f .g{font:800 23px/1.15 Montserrat;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-top:3px;white-space:nowrap}
 .f .g small{font:600 22px Montserrat;color:var(--mu);margin-left:4px}
 .f .g2{color:#E8D4AE}
 .off{position:absolute;right:30px;bottom:18px;font:600 22px Montserrat;color:#ffb3a1;display:none}
@@ -46,7 +46,7 @@ if(/embed/.test(location.search))document.documentElement.classList.add('embed')
 const fit=()=>{const s=Math.min(innerWidth/7040,innerHeight/960);const w=$('wrap');w.style.transform=`translate(${(innerWidth-7040*s)/2}px,${(innerHeight-960*s)/2}px) scale(${s})`};
 addEventListener('resize',fit);fit();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('grid').innerHTML=MEM.map(m=>`<div class="f" id="f${m.id}"><div class="ph" style="background-image:url('${m.f}')"></div><div class="n">${esc(m.n.replace(/^(Dr\.|Dra\.|Chef) /,''))}</div><div class="g">&nbsp;</div><div class="g g2">&nbsp;</div></div>`).join('');
+$('grid').style.setProperty('--cols',Math.ceil(MEM.length/2));$('grid').innerHTML=MEM.map(m=>`<div class="f" id="f${m.id}"><div class="ph" style="background-image:url('${m.f}')"></div><div class="n">${esc(m.n.replace(/^(Dr\.|Dra\.|Chef) /,''))}</div><div class="g">&nbsp;</div><div class="g g2">&nbsp;</div></div>`).join('');
 const byVoter={};let last={};
 const ids=new Set(MEM.map(m=>m.id));
 const tally=()=>{const T={};let tv=0;
