@@ -373,6 +373,22 @@ svg .vflow.up{animation:vup 22s linear infinite}svg .vflow.dn{animation:vup 22s 
 .st .TW.acr .tv{width:100%}.st .TW.acr .tv svg{width:100%!important;height:auto!important}
 .st .TW.acr .tl{text-align:center!important;margin:0!important}
 .st .TW.acr .fecho{display:none}
+
+.st .TW.alw{align-items:flex-start!important;margin-top:-10px}
+.st .TW.alw>.tile{height:700px!important}
+.st .TW.alw .ti{justify-content:flex-start!important;padding:22px 20px!important;gap:2px!important}
+.st .TW.alw .tv{width:50%!important}
+.st .TW.alw .tl{font-size:44px!important;line-height:1.05}
+.st .TW.alw .tl b{display:block;font-size:26px;letter-spacing:.22em;color:var(--g);margin-bottom:8px}
+.st .TW.alw .tsub{margin:6px 0 0;font:500 33px/1.2 Montserrat,sans-serif;color:var(--tx);opacity:.85;text-align:center;max-width:94%}
+.st .TW.alw .tx{margin-top:14px;width:100%;display:flex;justify-content:center}
+.st .TW.alw .tq{display:flex;flex-direction:column;align-items:center}.st .TW.alw .tq svg{width:270px!important;height:auto!important}
+.st .TW.alw .tq p{margin:6px 0 0;font:900 50px/1 Montserrat,sans-serif;text-transform:uppercase;color:var(--tx)}
+.st .TW.alw .tq p em{font-style:normal;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st .TW.alw .tm{display:flex;gap:14px;width:100%}
+.st .TW.alw .mb{flex:1;display:flex;flex-direction:column;align-items:center;border:2px solid rgba(233,166,50,.35);border-radius:22px;padding:12px 8px 14px;background:rgba(0,0,0,.25)}
+.st .TW.alw .mb svg{width:100%!important;height:130px!important}
+.st .TW.alw .mb p{margin:10px 0 0;font:500 30px/1.12 Montserrat,sans-serif;color:var(--tx);text-align:center}.st .TW.alw .mb p b{font-weight:900;color:var(--g)}
 </style></head><body>
 <div class="viewer" id="viewer"><div class="st th-labirinto" id="st"></div></div>
 <div class="notes" id="notes" aria-live="polite"></div>
@@ -541,6 +557,11 @@ const cf4=`${ic('person',540,190,1.5,'w')}<g class="bob">${ic('shield',210,180,3
 
 /* ---------- os 38 slides ---------- */
 const ico3={heart:IC.heart,home:IC.home,work:IC.work};
+
+const brick=`<g transform="translate(60 40)"><path d="M40 120L200 60L520 60L360 120Z" class="sf" stroke-width="6" style="fill:var(--line2)"/><path d="M360 120L520 60L520 200L360 260Z" class="sf" stroke-width="6"/><rect x="40" y="120" width="320" height="140" class="sf" stroke-width="6"/><path d="M40 190H360M150 120V190M250 190V260" class="sg" stroke-width="4" opacity=".55"/><ellipse cx="200" cy="92" rx="34" ry="12" class="sg" stroke-width="5" fill="none"/><ellipse cx="290" cy="92" rx="34" ry="12" class="sg" stroke-width="5" fill="none"/><ellipse cx="380" cy="92" rx="34" ry="12" class="sg" stroke-width="5" fill="none"/></g>`;
+const tp1r=tp1.replace("'1 · Rápido'","").replace('1 · Rápido','Reversível').replace('2 · Lento','Irreversível');
+const tp5r=tp5.replace('Mão única','Irreversível').replace('Mão dupla','Reversível');
+const allin=list=>`<div class="TW tw5 alw">${list.map(([L,icn,lab,sub,ex],i)=>`<div class="tile a-c" style="--i:${i+1}"><div class="ti"><div class="tv">${svg(860,430,al(L,icn))}</div><p class="tl"><b>PASSO ${i+1}</b>${lab}</p>${sub?`<p class="tsub">${sub}</p>`:''}${ex?`<div class="tx">${ex}</div>`:''}</div></div>`).join('')}<div class="fecho"><p></p></div></div>`;
 const S=[
 /* ===== DIA 1 ===== */
 {d:1,sec:'Abertura',name:'Tela preta',blk:1,cover:1,h:'',nt:'Tela totalmente preta. Deixe no telão antes de começar; avance para soltar o vídeo de abertura.'},
@@ -548,6 +569,7 @@ const S=[
 {d:1,sec:'Abertura',name:'Entrada · Roberta Gaspar',vid:'ent_roberta',art:'assets/v/ent_roberta_lp.jpg',snd:1,nt:'Vídeo de entrada de Roberta Gaspar: roda uma vez e para no último quadro.'},
 {d:1,sec:'Abertura',name:'Entrada · Luis Cunha',vid:'ent_luis',art:'assets/v/ent_luis_lp.jpg',snd:1,nt:'Vídeo de entrada de Luis Cunha: roda uma vez e para no último quadro.'},
 {d:1,sec:'Abertura',name:'Entrada · Ícaro Gaspar',vid:'ent_icaro',art:'assets/v/ent_icaro_lp.jpg',snd:1,nt:'Vídeo de entrada de Ícaro Gaspar: roda uma vez e para no último quadro.'},
+{d:1,sec:'Abertura',name:'Capa · Abertura (retorno)',vid:'capa',snd:1,nt:'Vídeo de abertura com trilha: roda uma vez e emenda no loop. Deixe no telão enquanto o público se acomoda; avance quando for dar as boas-vindas.'},
 {d:1,sec:'O propósito',th:'labirinto',name:'O que você leva daqui',nt:'Três decisões para 2027: uma de saúde, uma de família, uma de trabalho. É isso que cada um leva da imersão.',
  h:L('O propósito','O que você <em>leva daqui</em>',138)+C(`<div style="display:flex;align-items:center;gap:70px">${[['SAÚDE','heart'],['FAMÍLIA','home'],['TRABALHO','work']].map(([t,k],i)=>`<div class="a-c" style="--i:${i};display:flex;flex-direction:column;align-items:center;gap:26px"><div class="spinY">${rchip(440,icM(k,1))}</div><p style="margin:0;font:900 60px Montserrat;letter-spacing:6px;color:var(--tx)">${t}</p></div>${i<2?`<span class="a-c" style="--i:${i+.5};font:300 130px Montserrat;color:var(--g)">+</span>`:''}`).join('')}</div>`)+R(rt('Três decisões para <b>2027</b>.'))},
 {d:1,sec:'O mapa',th:'champanhe',name:'Sete níveis, dois movimentos',nt:'O mapa dos dois dias. Hoje subimos do ambiente até o legado; amanhã decidimos no topo e confirmamos descendo.',
@@ -611,8 +633,8 @@ const S=[
  h:`<div class="cover"><div class="a-l"><p class="big">Se for<br>pra ir,</p></div><div class="pop" data-m="logo" style="--i:3"><img class="breathe" src="assets/logo.webp" alt="Selo ALL IN Imersão 2026"></div><div class="a-r" style="text-align:right"><p class="big">Vai de<br><span class="metal">ALL IN.</span></p><p class="plate" style="display:inline-block;margin:40px 0 0">Decisão e compromisso</p></div></div>`},
 {d:2,sec:'Recapitulando',th:'labirinto',name:'Ontem você subiu. Hoje você decide.',nt:'Retomada do mapa: os três níveis do topo (legado, afiliação, identidade) já estão claros. Hoje a decisão nasce lá em cima e é confirmada descendo.',
  h:L('Recapitulando','Ontem você subiu. <em>Hoje você decide.</em>',104)+C(svg(2900,600,vortex('2')))+R(rtt('<em>Gatilho, processo e validação.</em>',104))},
-{d:2,sec:'Técnica',th:'holofote',name:'A técnica A.L.L.I.N.',acr:1,fr:5,nt:'As cinco perguntas antes de colocar as fichas na mesa: Alternativas, Longo prazo, Limite, Irreversível, Na mesa. Um cartão por clique; o sexto traz o fechamento.',
- h:LV('Técnica','A técnica <em>A.L.L.I.N.</em>',118,'Cinco perguntas antes das fichas na mesa.','Chip e Dan Heath · Jeff Bezos · Michael Porter · Charlie Munger · Gary Klein · Annie Duke')+tiles([[860,al('A','branch'),'Alternativas'],[860,al('L','sunrise'),'Longo prazo'],[860,al('L','scissors'),'Limite'],[860,al('I','door'),'Irreversível'],[860,al('N','chips'),'Na mesa']],'Cinco respostas. Só então, as fichas na mesa.')},
+{d:2,sec:'Técnica',th:'holofote',name:'A técnica A.L.L.I.N.',acr:1,fr:5,nt:'Cinco passos antes do SE FOR PRA IR. 1 Alternativas (repertório e criticidade). 2 Longo prazo (alinhamento de legado: é um tijolo?). 3 Limite (valores, princípios e vieses). 4 Irreversibilidade (reversível vai rápido, irreversível vai devagar). 5 Números (toda decisão é aposta; saiba jogar o jogo).',
+ h:LV('Técnica','Técnica <em>A.L.L.I.N.</em>',118,'5 passos antes do <b>SE FOR PRA IR</b>.','Chip e Dan Heath · Jeff Bezos · Michael Porter · Charlie Munger · Gary Klein · Annie Duke')+allin([['A','branch','Alternativas','Repertório e criticidade'],['L','sunrise','Longo prazo','Alinhamento de legado',`<div class="tq">${svg(620,320,brick)}<p>É um <em>tijolo?</em></p></div>`],['L','scissors','Limite','Valores, princípios e vieses'],['I','door','Irreversibilidade','',`<div class="tm"><div class="mb">${svg(300,300,O(150,150,120)+ic('bolt',150,150,1.9,'fillG'))}<p><b>Reversível</b><br>rápido</p></div><div class="mb">${svg(300,300,O(150,150,120)+`<g class="slowspin" style="transform-origin:150px 150px;transform-box:view-box">${ic('gear',150,150,1.7)}</g>`)}<p><b>Irreversível</b><br>devagar</p></div></div>`],['N','chips','Números','',`<div class="tm"><div class="mb">${svg(860,430,tp3)}<p>Toda decisão<br>é <b>aposta</b></p></div><div class="mb">${svg(860,430,tp4)}<p>Saiba jogar<br>o <b>jogo</b></p></div></div>`]])},
 {d:2,sec:'A.L.L.I.N.',th:'labirinto',name:'Imagine que deu errado',nt:'Pré-mortem (Gary Klein): imaginem que é dezembro de 2027 e a decisão deu errado. Por quê? A pergunta libera os riscos que ninguém diria.',
  h:L('A.L.L.I.N.','Imagine que <em>deu errado</em>',118)+C(`<div style="display:flex;align-items:center;gap:130px"><div class="pop">${svg(680,560,`<rect x="60" y="80" width="560" height="450" rx="30" class="sf" stroke-width="8"/><path d="M60 200H620M190 40V120M490 40V120" class="sg" stroke-width="8" stroke-linecap="round" fill="none"/>${T(340,172,56,'DEZ 2027',{c:'tg',ls:6,w:800})}<path d="M220 270L460 480M460 270L220 480" class="sg draw" style="--len:330;stroke:var(--tx)" stroke-width="26" stroke-linecap="round"/>`)}</div><div class="a-c" style="--i:2;max-width:2000px"><p class="huge" style="font-size:104px">É dezembro de 2027 e deu errado. <span class="metal">Por quê?</span></p></div></div>`)+R(rt('A pergunta libera os riscos que <b>ninguém diria</b>.')+rsrc('Pré-mortem, segundo Gary Klein'))},
 {d:2,sec:'Ferramenta',th:'champanhe',name:'Canvas de Decisões',nt:'O canvas de cada decisão: a decisão, a meta, o filtro A.L.L.I.N. e, principalmente, do que você abre mão.',
@@ -637,13 +659,11 @@ const S=[
  h:L('Encerramento','Compromisso <em>público</em>',148)+C(`<div class="bigplate pop">Em 2027, meu ALL IN é…</div>`)+R(rt('Diga em voz alta, <b>para quem vai te cobrar</b>.'))},
 {d:2,sec:'Encerramento',th:'labirinto',name:'Ainda não acabou',nt:'Segure a plateia: ninguém sai do lugar. Prepare a surpresa.',
  h:L('Encerramento','Ainda <em>não acabou</em>',148)+C(`<div class="pop" data-m="logo"><div class="outline">?</div></div>`)+R(rt('Fique <b>onde está</b>.'))},
-{d:2,sec:'Decisão',th:'holofote',name:'Como decidir se é pra ir',acr:1,fr:5,nt:'Cinco passos para decidir se é pra ir: 1. Clareza: Sei o que quero e por quê.; 2. Alternativas: Comparei pelo menos três caminhos.; 3. Pré-mortem: Imaginei o que pode dar errado.; 4. Números: A conta fecha em faturamento e margem.; 5. Compromisso: Disse em voz alta, para quem vai cobrar.',
- h:LV('Decisão','Como decidir<br><em>se é pra ir</em>',112,'Cinco passos antes do ALL IN.')+tiles([[860,`${T(430,250,300,'1',{c:'tg',w:900})}`,'Clareza'],[860,`${T(430,250,300,'2',{c:'tg',w:900})}`,'Alternativas'],[860,`${T(430,250,300,'3',{c:'tg',w:900})}`,'Pré-mortem'],[860,`${T(430,250,300,'4',{c:'tg',w:900})}`,'Números'],[860,`${T(430,250,300,'5',{c:'tg',w:900})}`,'Compromisso']],'')},
 {d:2,sec:'Fim',th:'holofote',name:'Se for pra ir, vai de ALL IN.',cover:1,nt:'Encerramento da imersão.',
  h:`<div class="cover"><div class="a-l"><p class="big">Se for<br>pra ir,</p></div><div class="pop" data-m="logo" style="--i:3"><img class="breathe" src="assets/logo.webp" alt="Selo ALL IN Imersão 2026"></div><div class="a-r" style="text-align:right"><p class="big">Vai de<br><span class="metal">ALL IN.</span></p></div></div>`}
 ];
 const TOT=S.length;
-const TH=['','','','','','labirinto','noir','holofote','holofote','noir','holofote','labirinto','holofote','holofote','labirinto','holofote','noir','holofote','holofote','labirinto','holofote','noir','holofote','holofote','ouro','holofote','ouro','holofote','ouro','','','','','','','','','labirinto','holofote','noir','holofote','noir','labirinto','noir','holofote','noir','labirinto','noir','labirinto','noir','holofote','ouro','labirinto','holofote','holofote'];
+const TH=['','','','','','','labirinto','noir','holofote','holofote','noir','holofote','labirinto','holofote','holofote','labirinto','holofote','noir','holofote','holofote','labirinto','holofote','noir','holofote','holofote','ouro','holofote','ouro','holofote','ouro','','','','','','','','','labirinto','holofote','noir','holofote','noir','labirinto','noir','holofote','noir','labirinto','noir','labirinto','noir','holofote','ouro','labirinto','holofote'];
 S.forEach((s,k)=>{if(!s.art)s.th=TH[k]});
 
 /* ---------- monta o palco ---------- */
