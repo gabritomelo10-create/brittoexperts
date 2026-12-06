@@ -396,32 +396,33 @@ svg .vflow.up{animation:vup 22s linear infinite}svg .vflow.dn{animation:vup 22s 
 .st .TW.acr>.tile{transition:opacity .6s ease,scale .6s cubic-bezier(.3,0,.2,1),filter .6s!important}
 
 .st .TW.acr.alw{gap:0 30px!important;align-items:center!important;margin-top:0}
-.st .TW.acr.alw>.tile{width:560px!important;height:640px!important;transition:width .9s cubic-bezier(.3,0,.2,1),opacity .6s ease,scale .6s cubic-bezier(.3,0,.2,1),filter .6s!important}
-.st .TW.acr.alw>.tile.focus{width:1760px!important;scale:1!important}
+.st .TW.acr.alw>.tile{width:440px!important;height:600px!important;transition:width .9s cubic-bezier(.3,0,.2,1),opacity .6s ease,scale .6s cubic-bezier(.3,0,.2,1),filter .6s!important}
+.st .TW.acr.alw>.tile.focus{width:2300px!important;scale:1!important}
 .st .TW.acr.alw>.tile.shown.dim{opacity:.42!important;scale:.92}
-.st .TW.alw .ti{flex-direction:row!important;align-items:center!important;justify-content:center!important;padding:24px 26px!important;gap:40px!important;overflow:hidden}
-.st .TW.alw .th{flex:none;width:500px;display:flex;flex-direction:column;align-items:center;transition:width .9s}
-.st .TW.alw .tv{width:100%!important}
+.st .TW.acr .tile.dim .ti{opacity:1!important;filter:none!important;transform:none!important}
+.st .TW.alw .ti{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:30px!important;gap:10px!important;overflow:hidden;height:100%;box-sizing:border-box}
+.st .TW.alw .lt{flex:none;width:300px}.st .TW.alw .lt svg{width:100%!important;height:auto!important}
+.st .TW.alw .th{display:flex;flex-direction:column;align-items:center;text-align:center}
+.st .TW.alw .tl{font-size:40px!important;margin:0!important;text-align:inherit!important;white-space:nowrap}
+.st .TW.alw .tl b{display:block;font-size:24px;letter-spacing:.24em;color:var(--g);margin-bottom:8px}
+.st .TW.alw .tile:not(.seen) .th{visibility:hidden}
 .st .TW.alw .tile:not(.focus) .tx,.st .TW.alw .tile:not(.focus) .tsub{display:none}
-.st .TW.alw .tile.focus .th{width:640px}
-.st .TW.alw .tile.focus .tl{font-size:58px!important}
-.st .TW.alw .tile.focus .tsub{font-size:42px;margin-top:12px}
-.st .TW.alw .tile.focus .tx{flex:1;margin:0;animation:txIn .7s cubic-bezier(.2,.7,.2,1) .45s both}
-.st .TW.alw .tile.focus .tsub{animation:txIn .6s ease .3s both}
+.st .TW.alw .tile.focus .ti{flex-direction:row!important;gap:70px!important;padding:30px 70px!important}
+.st .TW.alw .tile.focus .lt{width:380px}
+.st .TW.alw .tile.focus .th{align-items:flex-start;text-align:left;flex:none;max-width:760px;animation:txIn .6s ease .3s both}
+.st .TW.alw .tile.focus .tl{font-size:76px!important;white-space:normal}
+.st .TW.alw .tile.focus .tl b{font-size:30px}
+.st .TW.alw .tsub{margin:18px 0 0;font:500 46px/1.2 Montserrat,sans-serif;color:var(--tx);opacity:.88}
+.st .TW.alw .tile.focus .tx{flex:1;display:flex;justify-content:center;animation:txIn .7s cubic-bezier(.2,.7,.2,1) .5s both}
 @keyframes txIn{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
-.st .TW.alw .tile.focus .tq{flex-direction:column;gap:10px}
-.st .TW.alw .tile.focus .tq svg{width:520px!important}
-.st .TW.alw .tile.focus .tq p{font-size:80px}
-.st .TW.alw .tile.focus .tm{flex-direction:column;gap:22px}
-.st .TW.alw .tile.focus .mb{flex-direction:row;gap:26px;padding:14px 26px;justify-content:flex-start}
-.st .TW.alw .tile.focus .mb svg{width:340px!important;height:200px!important;flex:none}
-.st .TW.alw .tile.focus .mb p{font-size:44px;text-align:left;margin:0}
-
-.st .slide .TW.alw{left:300px!important;right:300px!important;justify-content:center!important;-webkit-mask-image:none!important;mask-image:none!important}
+.st .TW.alw .tq{display:flex;flex-direction:column;align-items:center;gap:10px}.st .TW.alw .tq svg{width:520px!important;height:auto!important}
+.st .TW.alw .tq p{margin:0;font:900 82px/1 Montserrat,sans-serif;text-transform:uppercase;color:var(--tx)}
+.st .TW.alw .tq p em{font-style:normal;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st .TW.alw .tm{display:flex;flex-direction:column;gap:22px;width:100%;max-width:880px}
+.st .TW.alw .mb{display:flex;flex-direction:row;align-items:center;gap:26px;border:2px solid rgba(233,166,50,.35);border-radius:22px;padding:14px 26px;background:rgba(0,0,0,.25)}
+.st .TW.alw .mb svg{width:340px!important;height:200px!important;flex:none}
+.st .TW.alw .mb p{margin:0;font:500 46px/1.12 Montserrat,sans-serif;color:var(--tx);text-align:left}.st .TW.alw .mb p b{font-weight:900;color:var(--g)}
 .slide .tbW .tb{max-width:none}
-.st .TW.alw .tile.focus .ti:not(:has(.tx)) .th{width:100%}
-.st .TW.alw .tile.focus .ti:not(:has(.tx)) .tv{width:640px!important}
-.st .TW.alw .tile.focus .ti:not(:has(.tx)) .tsub{font-size:52px}
 </style></head><body>
 <div class="viewer" id="viewer"><div class="st th-labirinto" id="st"></div></div>
 <div class="notes" id="notes" aria-live="polite"></div>
@@ -594,7 +595,7 @@ const ico3={heart:IC.heart,home:IC.home,work:IC.work};
 const brick=`<g transform="translate(60 40)"><path d="M40 120L200 60L520 60L360 120Z" class="sf" stroke-width="6" style="fill:var(--line2)"/><path d="M360 120L520 60L520 200L360 260Z" class="sf" stroke-width="6"/><rect x="40" y="120" width="320" height="140" class="sf" stroke-width="6"/><path d="M40 190H360M150 120V190M250 190V260" class="sg" stroke-width="4" opacity=".55"/><ellipse cx="200" cy="92" rx="34" ry="12" class="sg" stroke-width="5" fill="none"/><ellipse cx="290" cy="92" rx="34" ry="12" class="sg" stroke-width="5" fill="none"/><ellipse cx="380" cy="92" rx="34" ry="12" class="sg" stroke-width="5" fill="none"/></g>`;
 const tp1r=tp1.replace("'1 · Rápido'","").replace('1 · Rápido','Reversível').replace('2 · Lento','Irreversível');
 const tp5r=tp5.replace('Mão única','Irreversível').replace('Mão dupla','Reversível');
-const allin=list=>`<div class="TW tw5 alw">${list.map(([L,icn,lab,sub,ex],i)=>`<div class="tile a-c" style="--i:${i+1}"><div class="ti"><div class="th"><div class="tv">${svg(860,430,al(L,icn))}</div><p class="tl"><b>PASSO ${i+1}</b>${lab}</p>${sub?`<p class="tsub">${sub}</p>`:''}</div>${ex?`<div class="tx">${ex}</div>`:''}</div></div>`).join('')}<div class="fecho"><p></p></div></div>`;
+const allin=list=>`<div class="TW tw5 alw">${list.map(([L,icn,lab,sub,ex],i)=>`<div class="tile a-c" style="--i:${i+1}"><div class="ti"><div class="lt">${svg(400,420,T(200,350,400,L,{c:'tg',w:900}))}</div><div class="th"><p class="tl"><b>PASSO ${i+1}</b>${lab}</p>${sub?`<p class="tsub">${sub}</p>`:''}</div>${ex?`<div class="tx">${ex}</div>`:''}</div></div>`).join('')}<div class="fecho"><p></p></div></div>`;
 const S=[
 /* ===== DIA 1 ===== */
 {d:1,sec:'Abertura',name:'Tela preta',blk:1,cover:1,h:'',nt:'Tela totalmente preta. Deixe no telão antes de começar; avance para soltar o vídeo de abertura.'},
@@ -698,7 +699,7 @@ const S=[
  h:`<div class="cover"><div class="a-l"><p class="big">Se for<br>pra ir,</p></div><div class="pop" data-m="logo" style="--i:3"><img class="breathe" src="assets/logo.webp" alt="Selo ALL IN Imersão 2026"></div><div class="a-r" style="text-align:right"><p class="big">Vai de<br><span class="metal">ALL IN.</span></p></div></div>`}
 ];
 const TOT=S.length;
-const TH=['','','','','','','labirinto','noir','holofote','holofote','noir','holofote','labirinto','holofote','holofote','labirinto','holofote','noir','holofote','holofote','labirinto','holofote','noir','holofote','holofote','ouro','holofote','ouro','holofote','ouro','','','','','','','','','labirinto','holofote','noir','holofote','holofote','noir','labirinto','noir','holofote','noir','labirinto','noir','labirinto','noir','holofote','ouro','labirinto','holofote'];
+const TH=['','','','','','','labirinto','noir','holofote','holofote','noir','holofote','labirinto','holofote','holofote','labirinto','holofote','noir','holofote','holofote','labirinto','holofote','noir','holofote','holofote','ouro','holofote','ouro','holofote','ouro','','','','','','','','','labirinto','holofote','noir','labirinto','labirinto','noir','labirinto','noir','holofote','noir','labirinto','noir','labirinto','noir','holofote','ouro','labirinto','holofote'];
 S.forEach((s,k)=>{if(!s.art)s.th=TH[k]});
 
 /* ---------- monta o palco ---------- */
@@ -729,7 +730,7 @@ let cur=-1,step=0,busy=null;
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const applyStep=()=>{const sl=slides[cur],s=S[cur];const ts=[...sl.querySelectorAll('.tile')],fe=sl.querySelector('.fecho');
- if(ts.length){const n=ts.length,acr=!!s.acr;if(acr)sl.querySelector('.TW').classList.add('acr');if(acr){ts.forEach((t,i)=>{t.classList.add('shown');t.style.transitionDelay='0s';t.classList.toggle('focus',step===i+1);t.classList.toggle('dim',step!==i+1)});if(fe)fe.classList.toggle('shown',step>n)}else ts.forEach((t,i)=>{t.classList.add('shown');t.style.transitionDelay=step===0?(0.5+i*.12)+'s':'0s';t.classList.toggle('focus',step===i+1);t.classList.toggle('dim',step!==i+1)});if(!acr){const tw=sl.querySelector('.TW'),f=Math.min(Math.max(step,1),n)-1,W=tw.clientWidth,cw=ts[0].offsetWidth,g=parseFloat(getComputedStyle(tw).columnGap)||70;tw.style.setProperty('--cx',(W/2-(f*(cw+g)+cw/2))+'px');tw.classList.toggle('fin',step>n);if(fe)fe.classList.toggle('shown',step>n)}}
+ if(ts.length){const n=ts.length,acr=!!s.acr;if(acr)sl.querySelector('.TW').classList.add('acr');if(acr){ts.forEach((t,i)=>{t.classList.add('shown');t.style.transitionDelay='0s';t.classList.toggle('focus',step===i+1);t.classList.toggle('dim',step!==i+1);t.classList.toggle('seen',i<step)});if(fe)fe.classList.toggle('shown',step>n)}else ts.forEach((t,i)=>{t.classList.add('shown');t.style.transitionDelay=step===0?(0.5+i*.12)+'s':'0s';t.classList.toggle('focus',step===i+1);t.classList.toggle('dim',step!==i+1)});if(!acr){const tw=sl.querySelector('.TW'),f=Math.min(Math.max(step,1),n)-1,W=tw.clientWidth,cw=ts[0].offsetWidth,g=parseFloat(getComputedStyle(tw).columnGap)||70;tw.style.setProperty('--cx',(W/2-(f*(cw+g)+cw/2))+'px');tw.classList.toggle('fin',step>n);if(fe)fe.classList.toggle('shown',step>n)}}
  $('steps').innerHTML=s.fr?Array.from({length:s.fr},(_,i)=>`<i class="${i<step?'on':''}"></i>`).join(''):'';};
 const setTheme=t=>T4.forEach(n=>st.classList.toggle('th-'+n,n===t));
 const CP=[[[6600,-70,0],[1760,790,0],[6690,610,0]],[[5650,-70,-14],[120,690,12],[6720,560,-8]],[[6560,640,10],[2150,-110,-10],[5250,790,6]],[[3950,-120,8],[1700,720,-6],[6640,170,14]]];
