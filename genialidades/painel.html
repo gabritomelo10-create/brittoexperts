@@ -29,12 +29,13 @@ html,body{height:100%;background:#000;overflow:hidden}
 .f .g small{font:600 22px Montserrat;color:var(--mu);margin-left:4px}
 .f .g2{color:#E8D4AE}
 .off{position:absolute;right:30px;bottom:18px;font:600 22px Montserrat;color:#ffb3a1;display:none}
+#rst{margin-top:34px;font:700 24px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#E9B95A;background:transparent;border:2px solid rgba(233,185,90,.5);border-radius:40px;padding:14px 30px;cursor:pointer}#rst:hover{background:rgba(233,185,90,.12)}#rst.arm{background:#c0392b;border-color:#c0392b;color:#fff}
 html.embed .side{display:none}html.embed .grid{padding:40px 80px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="wrap">
  <div class="side"><span class="k">AO VIVO</span><h1>Zonas de <em>talento</em></h1><p>As duas genialidades mais votadas de cada membro, pelos olhos do clube.</p>
-  <div class="live"><i></i><span><b id="nv">0</b> votantes · <b id="nt">0</b> votos</span></div></div>
+  <div class="live"><i></i><span><b id="nv">0</b> votantes · <b id="nt">0</b> votos</span></div><button id="rst" type="button">Zerar resultados</button></div>
  <div class="grid" id="grid"></div>
  <div class="off" id="off">Reconectando…</div>
 </div>
@@ -60,10 +61,14 @@ const tally=()=>{const T={};let tv=0;
   el.classList.toggle('v',top.length>0);
   if(had&&top.length){el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),900)}}};
 let pend=null;const later=()=>{if(!pend)pend=setTimeout(()=>{pend=null;tally()},250)};
-const take=raw=>{try{const d=JSON.parse(raw);if(typeof d.v!=='number'||!d.p)return;const o=byVoter[d.v];if(!o||(d.t||0)>=(o.t||0)){byVoter[d.v]=d;later()}}catch(e){}};
+let resetT=0;const take=raw=>{try{const d=JSON.parse(raw);if(d&&d.reset){resetT=Math.max(resetT,d.t||0);for(const k in byVoter)if((byVoter[k].t||0)<=resetT)delete byVoter[k];later();return}if(typeof d.v!=='number'||!d.p)return;if((d.t||0)<=resetT)return;const o=byVoter[d.v];if(!o||(d.t||0)>=(o.t||0)){byVoter[d.v]=d;later()}}catch(e){}};
 const connect=()=>{const es=new EventSource(`https://ntfy.sh/${TOPIC}/sse?since=all`);
  es.addEventListener('message',e=>{try{take(JSON.parse(e.data).message)}catch(x){}});
  es.onopen=()=>{$('off').style.display='none'};es.onerror=()=>{$('off').style.display='block'}};
+{let arm=null;$('rst').onclick=async()=>{const b=$('rst');if(!arm){b.classList.add('arm');b.textContent='Clique de novo para zerar';arm=setTimeout(()=>{arm=null;b.classList.remove('arm');b.textContent='Zerar resultados'},4000);return}
+ clearTimeout(arm);arm=null;b.classList.remove('arm');b.textContent='Zerando…';const msg=JSON.stringify({reset:1,t:Date.now()});
+ if(/demo/.test(location.search)){take(msg);b.textContent='Zerado ✓'}else{try{const r=await fetch(`https://ntfy.sh/${TOPIC}`,{method:'POST',body:msg});b.textContent=r.ok?'Zerado ✓':'Falhou, tente de novo'}catch(e){b.textContent='Falhou, tente de novo'}}
+ setTimeout(()=>{b.textContent='Zerar resultados'},2500)}}
 tally();
 if(/demo/.test(location.search)){let k=0;const tick=()=>{const v=1000+(k++%40),p={};MEM.forEach(m=>{if(Math.random()<.5)p[m.id]=[Math.floor(Math.random()*GEN.length),Math.floor(Math.random()*GEN.length)]});take(JSON.stringify({v,p,t:Date.now()}));if(k<400)setTimeout(tick,600)};tick()}else connect();
 }
