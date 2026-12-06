@@ -9,8 +9,8 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* ===== o telão (7040×960) ===== */
 .st{position:absolute;left:0;top:0;width:7040px;height:960px;transform-origin:0 0;overflow:hidden;font-family:Montserrat,sans-serif;color:var(--tx);
-  --tx:#FFF6E6;--ts:#F1E3CC;--ta:#B79A78;--g:#F5B93F;--gf:#F0A932;--ongf:#1A0E04;--hole:#120A04;--soft:rgba(245,185,63,.13);--line2:rgba(245,185,63,.28);--maze:rgba(240,160,60,.2);
-  --metal:linear-gradient(180deg,#FFF1C1 0%,#FFD36B 28%,#F0A529 56%,#B8650F 80%,#FFCF6E 100%);--edge:#4a2405;--glowc:rgba(255,160,40,.45)}
+  --tx:#FFF6E6;--ts:#F1E3CC;--ta:#B79A78;--g:#F8C95A;--gf:#F4BE48;--ongf:#1A0E04;--hole:#120A04;--soft:rgba(245,185,63,.13);--line2:rgba(245,185,63,.28);--maze:rgba(240,160,60,.2);
+  --metal:linear-gradient(180deg,#FFF8DE 0%,#FFE597 28%,#F9CB5C 56%,#DDA23A 80%,#FFE38E 100%);--edge:#5a3a0a;--glowc:rgba(255,205,100,.42)}
 .st .lay{position:absolute;inset:0;opacity:0;transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}
 .st .l-labirinto{background:radial-gradient(ellipse 2200px 900px at 50% 40%,#3a1f0a 0%,#160b05 55%,#0A0604 100%)}
 .st .l-holofote{background:conic-gradient(from 168deg at 9% -8%,transparent 0deg,rgba(255,190,90,.35) 8deg,transparent 14deg,rgba(255,170,60,.22) 20deg,transparent 28deg,rgba(255,190,90,.18) 36deg,transparent 46deg),radial-gradient(ellipse 1500px 900px at 10% 0%,rgba(255,150,40,.45),transparent 60%),radial-gradient(ellipse 1800px 900px at 90% 110%,rgba(200,110,30,.25),transparent 60%),#080402}
@@ -432,6 +432,9 @@ svg .vflow.up{animation:vup 22s linear infinite}svg .vflow.dn{animation:vup 22s 
 .fin3 .f3l{justify-self:end;text-align:right}.fin3 .f3r{justify-self:start;text-align:left}
 .fin3 .big{font:900 180px/.95 Montserrat,sans-serif!important;text-transform:uppercase;color:var(--tx);margin:0;letter-spacing:-.01em}
 .fin3 .f3c img{display:block;height:900px;width:auto;filter:drop-shadow(0 0 80px rgba(255,170,60,.35))}
+
+.st .TW>.tile .tv{flex:0 1 auto;min-width:0}.st .TW>.tile .tv svg{max-width:100%!important}
+.st .TW>.tile .tl{flex:1 1 0;min-width:0;overflow-wrap:normal}
 </style></head><body>
 <div class="viewer" id="viewer"><div class="st th-labirinto" id="st"></div></div>
 <div class="notes" id="notes" aria-live="polite"></div>
@@ -739,7 +742,8 @@ new ResizeObserver(fit).observe(viewer);fit();
 let cur=-1,step=0,busy=null;
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
-const applyStep=()=>{const sl=slides[cur],s=S[cur];const ts=[...sl.querySelectorAll('.tile')],fe=sl.querySelector('.fecho');
+const fitTl=root=>{(root||document).querySelectorAll('.TW:not(.alw) .tile .tl').forEach(e=>{if(!e.offsetWidth)return;if(!e.dataset.fs)e.dataset.fs=parseFloat(getComputedStyle(e).fontSize);let f=+e.dataset.fs;e.style.fontSize=f+'px';let n=0;while(e.scrollWidth>e.clientWidth+1&&f>24&&n<40){f-=2;e.style.fontSize=f+'px';n++}})};
+const applyStep=()=>{const sl=slides[cur],s=S[cur];setTimeout(()=>fitTl(sl),60);const ts=[...sl.querySelectorAll('.tile')],fe=sl.querySelector('.fecho');
  if(ts.length){const n=ts.length,acr=!!s.acr;if(acr)sl.querySelector('.TW').classList.add('acr');if(acr){ts.forEach((t,i)=>{t.classList.add('shown');t.style.transitionDelay='0s';t.classList.toggle('focus',step===i+1);t.classList.toggle('dim',step!==i+1);t.classList.toggle('seen',i<step)});if(fe)fe.classList.toggle('shown',step>n)}else ts.forEach((t,i)=>{t.classList.add('shown');t.style.transitionDelay=step===0?(0.5+i*.12)+'s':'0s';t.classList.toggle('focus',step===i+1);t.classList.toggle('dim',step!==i+1)});if(!acr){const tw=sl.querySelector('.TW'),f=Math.min(Math.max(step,1),n)-1,W=tw.clientWidth,cw=ts[0].offsetWidth,g=parseFloat(getComputedStyle(tw).columnGap)||70;tw.style.setProperty('--cx',(W/2-(f*(cw+g)+cw/2))+'px');tw.classList.toggle('fin',step>n);if(fe)fe.classList.toggle('shown',step>n)}}
  $('steps').innerHTML=s.fr?Array.from({length:s.fr},(_,i)=>`<i class="${i<step?'on':''}"></i>`).join(''):'';};
 const setTheme=t=>T4.forEach(n=>st.classList.toggle('th-'+n,n===t));
