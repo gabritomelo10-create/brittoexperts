@@ -435,6 +435,11 @@ svg .vflow.up{animation:vup 22s linear infinite}svg .vflow.dn{animation:vup 22s 
 
 .st .TW>.tile .tv{flex:0 1 auto;min-width:0}.st .TW>.tile .tv svg{max-width:100%!important}
 .st .TW>.tile .tl{flex:1 1 0;min-width:0;overflow-wrap:normal}
+
+/* ===== ritmo: entradas mais ágeis, troca de tema mais limpa ===== */
+.st .lay{transition:opacity .6s cubic-bezier(.4,0,.2,1)}
+.on .a-c{animation-delay:calc(.5s + var(--i,0)*.2s)}
+.st .TW.fin>.tile{opacity:0!important;transition:opacity .4s ease!important}
 </style></head><body>
 <div class="viewer" id="viewer"><div class="st th-labirinto" id="st"></div></div>
 <div class="notes" id="notes" aria-live="polite"></div>
@@ -728,7 +733,7 @@ st.innerHTML=CHIPDEFS+`<div class="lay l-labirinto"></div><div class="lay l-holo
 <div class="glow" style="left:-400px;top:-300px;width:1700px;height:900px"></div><div class="glow" style="left:2600px;top:500px;width:1900px;height:800px;animation-delay:-6s"></div><div class="glow" style="left:5800px;top:-400px;width:1700px;height:900px;animation-delay:-3s"></div>
 <div class="cw" id="cw0"><img class="chip" src="assets/chip0.png" alt="" style="width:430px"></div><div class="cw" id="cw1"><img class="chip" src="assets/chip1.png" alt="" style="width:260px;animation-delay:-3s"></div><div class="cw" id="cw2"><img class="chip" src="assets/chip2.png" alt="" style="width:540px;animation-delay:-5s"></div><div class="beam"></div><div class="smoke"></div><div class="sheen"></div>${embers(14)}
 <div class="foot"><b id="fn">01</b><span>${TOT}</span><i></i><span id="fs"></span></div><div class="prog" id="prog"></div>
-<div id="blkO" style="position:absolute;inset:0;background:#000;z-index:9000;opacity:0;pointer-events:none;transition:opacity .5s"></div><div class="slides" id="slides">${S.map((s,k)=>s.vid?`<section class="slide artS vidS" data-k="${k}"><div class="art" style="background-image:url(${s.art})"></div><video class="vv va"${s.snd?'':' muted'} playsinline preload="none" src="assets/v/${s.vid}_ab.mp4"></video><video class="vv vl" muted playsinline loop preload="none" src="assets/v/${s.vid}_lp.mp4"></video></section>`:s.art?`<section class="slide artS" data-k="${k}"><div class="art" style="background-image:url(${s.art})"></div>${embers(8)}<div class="sheen"></div></section>`:`<section class="slide" data-k="${k}">${s.h}</section>`).join('')}</div>
+<div id="blkO" style="position:absolute;inset:0;background:#000;z-index:9000;opacity:0;pointer-events:none;transition:opacity .5s"></div><div class="slides" id="slides">${S.map((s,k)=>s.vid?`<section class="slide artS vidS" data-k="${k}"><div class="art" style="background-image:url(${s.art||`assets/v/${s.vid}_lp.jpg`})"></div><video class="vv va"${s.snd?'':' muted'} playsinline preload="none" src="assets/v/${s.vid}_ab.mp4"></video><video class="vv vl" muted playsinline loop preload="none" src="assets/v/${s.vid}_lp.mp4"></video></section>`:s.art?`<section class="slide artS" data-k="${k}"><div class="art" style="background-image:url(${s.art})"></div>${embers(8)}<div class="sheen"></div></section>`:`<section class="slide" data-k="${k}">${s.h}</section>`).join('')}</div>
 <div class="grain"></div>`;
 const slides=[...document.querySelectorAll('#slides .slide')];
 const fitArt=()=>document.querySelectorAll('.tv svg').forEach(s=>{try{const b=s.getBBox(),p=14;if(!b.width)return;const x=b.x-p,y=b.y-p,w=b.width+2*p,h=b.height+2*p;s.setAttribute('viewBox',`${f1(x)} ${f1(y)} ${f1(w)} ${f1(h)}`);s.setAttribute('width',f1(w));s.setAttribute('height',f1(h))}catch(e){}});
