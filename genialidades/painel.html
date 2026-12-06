@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel ao vivo · Zonas de Talento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#F0B54A;--tx:#F7EBD6;--mu:#A8957A}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden}
+#wrap{position:absolute;left:0;top:0;width:7040px;height:960px;transform-origin:0 0;background:radial-gradient(ellipse 60% 120% at 6% 50%,#3d230a,transparent 60%),radial-gradient(ellipse 50% 90% at 70% 0%,#2a1707,#070403 70%);color:var(--tx);font-family:Montserrat,sans-serif;display:flex}
+.side{width:880px;flex:none;padding:120px 70px 0 110px;border-right:2px solid rgba(240,181,74,.25);position:relative}
+.side .k{display:inline-block;font:800 30px Montserrat;letter-spacing:4px;color:#1a0e04;background:linear-gradient(180deg,#FFD879,#E9A632);padding:8px 18px;border-radius:8px}
+.side h1{font:900 104px/0.98 Montserrat;margin:30px 0 26px;text-transform:uppercase}
+.side h1 em{font-style:normal;background:linear-gradient(180deg,#FFE9A6,#F0B54A 50%,#B8741A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.side p{font:500 34px/1.3 Montserrat;color:var(--mu)}
+.live{display:flex;align-items:center;gap:16px;margin-top:46px;font:800 38px Montserrat}
+.live i{width:22px;height:22px;border-radius:50%;background:#ff4a3d;box-shadow:0 0 24px #ff4a3d;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.25}}
+.live b{color:var(--g)}
+.grid{flex:1;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(2,1fr);padding:40px 60px 40px 50px;gap:24px 20px}
+.f{display:flex;flex-direction:column;align-items:center;text-align:center;opacity:.38;filter:grayscale(.7);transition:opacity .8s,filter .8s}
+.f.v{opacity:1;filter:none}
+.f .ph{width:230px;height:230px;border-radius:50%;background:#000 center/cover;border:3px solid rgba(240,181,74,.35);flex:none;transition:transform .5s,box-shadow .5s}
+.f.v .ph{border-color:var(--g);box-shadow:0 0 26px rgba(240,181,74,.35)}
+.f.pulse .ph{transform:scale(1.12);box-shadow:0 0 60px rgba(255,210,120,.9)}
+.f .n{font:800 32px/1.1 Montserrat;margin-top:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.f .g{font:800 27px/1.15 Montserrat;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-top:3px;white-space:nowrap}
+.f .g small{font:600 22px Montserrat;color:var(--mu);margin-left:4px}
+.f .g2{color:#E8D4AE}
+.off{position:absolute;right:30px;bottom:18px;font:600 22px Montserrat;color:#ffb3a1;display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="wrap">
+ <div class="side"><span class="k">AO VIVO</span><h1>Zonas de <em>talento</em></h1><p>As duas genialidades mais votadas de cada membro, pelos olhos do clube.</p>
+  <div class="live"><i></i><span><b id="nv">0</b> votantes · <b id="nt">0</b> votos</span></div></div>
+ <div class="grid" id="grid"></div>
+ <div class="off" id="off">Reconectando…</div>
+</div>
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fit=()=>{const s=Math.min(innerWidth/7040,innerHeight/960);const w=$('wrap');w.style.transform=`translate(${(innerWidth-7040*s)/2}px,${(innerHeight-960*s)/2}px) scale(${s})`};
+addEventListener('resize',fit);fit();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('grid').innerHTML=MEM.map(m=>`<div class="f" id="f${m.id}"><div class="ph" style="background-image:url('${m.f}')"></div><div class="n">${esc(m.n.replace(/^(Dr\.|Dra\.|Chef) /,''))}</div><div class="g">&nbsp;</div><div class="g g2">&nbsp;</div></div>`).join('');
+const byVoter={};let last={};
+const ids=new Set(MEM.map(m=>m.id));
+const tally=()=>{const T={};let tv=0;
+ for(const v of Object.values(byVoter))for(const[mid,gs]of Object.entries(v.p||{})){if(!ids.has(+mid)||!Array.isArray(gs))continue;for(const g of gs.slice(0,2)){if(!(g>=0&&g<GEN.length))continue;(T[mid]=T[mid]||{})[g]=(T[mid][g]||0)+1;tv++}}
+ $('nv').textContent=Object.keys(byVoter).length;$('nt').textContent=tv;
+ for(const m of MEM){const t=T[m.id]||{},top=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,2),key=JSON.stringify(top),el=$('f'+m.id);
+  if(last[m.id]===key)continue;const had=last[m.id]!==undefined;last[m.id]=key;
+  const g=el.querySelectorAll('.g');
+  g[0].innerHTML=top[0]?`${esc(GEN[top[0][0]])}<small>${top[0][1]}</small>`:'&nbsp;';
+  g[1].innerHTML=top[1]?`${esc(GEN[top[1][0]])}<small>${top[1][1]}</small>`:'&nbsp;';
+  el.classList.toggle('v',top.length>0);
+  if(had&&top.length){el.classList.add('pulse');setTimeout(()=>el.classList.remove('pulse'),900)}}};
+let pend=null;const later=()=>{if(!pend)pend=setTimeout(()=>{pend=null;tally()},250)};
+const take=raw=>{try{const d=JSON.parse(raw);if(typeof d.v!=='number'||!d.p)return;const o=byVoter[d.v];if(!o||(d.t||0)>=(o.t||0)){byVoter[d.v]=d;later()}}catch(e){}};
+const connect=()=>{const es=new EventSource(`https://ntfy.sh/${TOPIC}/sse?since=all`);
+ es.addEventListener('message',e=>{try{take(JSON.parse(e.data).message)}catch(x){}});
+ es.onopen=()=>{$('off').style.display='none'};es.onerror=()=>{$('off').style.display='block'}};
+tally();
+if(/demo/.test(location.search)){let k=0;const tick=()=>{const v=1000+(k++%40),p={};MEM.forEach(m=>{if(Math.random()<.5)p[m.id]=[Math.floor(Math.random()*GEN.length),Math.floor(Math.random()*GEN.length)]});take(JSON.stringify({v,p,t:Date.now()}));if(k<400)setTimeout(tick,600)};tick()}else connect();
+}
+</script>
+</body></html>

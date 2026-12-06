@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zonas de Talento · ALL IN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0705;--card:#15100B;--g:#F0B54A;--g2:#C98322;--tx:#F7EBD6;--mu:#B9A88E;--line:rgba(240,181,74,.28)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% -10%,#3a2209,var(--bg) 60%);color:var(--tx);font:16px/1.45 Montserrat,system-ui,sans-serif;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+.scr.on{display:flex}
+.brand{display:flex;align-items:center;gap:10px;font:italic 900 20px Montserrat;letter-spacing:.5px}
+.brand b{background:var(--g);color:#1a0e04;font-style:italic;padding:1px 7px;border-radius:3px;font-size:15px}
+h1{font:900 30px/1.08 Montserrat;margin:18px 0 8px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--g)}
+p.lead{color:var(--mu);font-size:15px}
+.btn{appearance:none;border:0;border-radius:14px;min-height:54px;padding:0 22px;font:800 16px Montserrat;cursor:pointer}
+.btn.pri{background:linear-gradient(180deg,#FFD879,#E9A632 55%,#B8741A);color:#1a0e04;box-shadow:0 8px 30px rgba(233,166,50,.35)}
+.btn.sec{background:transparent;color:var(--tx);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4}
+/* login */
+#who input{width:100%;margin:16px 0 10px;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:#120d08;color:var(--tx);font:600 16px Montserrat;padding:0 16px}
+#who input:focus{outline:2px solid var(--g);outline-offset:1px}
+#list{flex:1;overflow:auto;display:grid;gap:8px;align-content:start;padding-bottom:10px}
+.pick{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;background:var(--card);border:1px solid transparent;cursor:pointer;color:var(--tx);font:600 15px Montserrat;text-align:left;width:100%}
+.pick img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.pick:active,.pick:focus-visible{border-color:var(--g)}
+/* deck */
+.top{display:flex;justify-content:space-between;align-items:center}
+.prog{font:700 13px Montserrat;color:var(--mu)}
+.bar{height:4px;border-radius:4px;background:#2a1f14;margin:12px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .4s}
+.stage{position:relative;flex:1;min-height:0}
+.card{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.6);display:flex;flex-direction:column;touch-action:pan-y;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.card.back{transform:scale(.94) translateY(14px);opacity:.5;pointer-events:none}
+.ph{position:relative;flex:1;min-height:150px;background:#000 center 22%/cover no-repeat}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,7,5,.96))}
+.nm{position:absolute;left:18px;right:18px;bottom:12px;z-index:1;font:900 26px/1.05 Montserrat;text-wrap:balance}
+.stamp{position:absolute;top:22px;z-index:2;font:900 22px Montserrat;padding:6px 12px;border:3px solid;border-radius:10px;opacity:0;transform:rotate(-10deg)}
+.stamp.ok{left:18px;color:var(--g);border-color:var(--g)}.stamp.no{right:18px;color:#ddd;border-color:#ddd;transform:rotate(10deg)}
+.opts{padding:12px 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.opts p{grid-column:1/-1;font:600 13px Montserrat;color:var(--mu);margin-bottom:2px}
+.chip{min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:#100b07;color:var(--tx);font:700 13.5px Montserrat;cursor:pointer;padding:0 6px}
+.chip.on{background:linear-gradient(180deg,#FFD879,#E9A632);color:#1a0e04;border-color:transparent}
+.acts{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px}
+/* fim */
+#fim{align-items:center;justify-content:center;text-align:center}
+#fim .big{font:900 64px Montserrat;color:var(--g)}
+.err{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:#2a1410;border:1px solid #a5442c;color:#ffd9cc;border-radius:12px;padding:10px 14px;font:600 13px Montserrat;display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<section class="scr on" id="who">
+ <div class="brand">ALL iN <b>CLUB</b></div>
+ <h1>Quem é <em>você?</em></h1>
+ <p class="lead">Entre com o seu nome para votar. Cada membro vota uma vez, e você pode corrigir até o fim.</p>
+ <input id="q" type="search" placeholder="Busque o seu nome" autocomplete="off" aria-label="Buscar o seu nome">
+ <div id="list" role="list"></div>
+</section>
+<section class="scr" id="vote">
+ <div class="top"><div class="brand">ALL iN <b>CLUB</b></div><span class="prog" id="prog"></span></div>
+ <div class="bar"><i id="barI"></i></div>
+ <div class="stage" id="stage"></div>
+ <div class="acts"><button class="btn sec" id="skip">Não sei · pular</button><button class="btn pri" id="ok" disabled>Confirmar</button></div>
+</section>
+<section class="scr" id="fim">
+ <div class="brand">ALL iN <b>CLUB</b></div>
+ <p class="big">✓</p><h1>Votos <em>enviados</em></h1>
+ <p class="lead" id="fimTx">Olhe para o telão: os rostos mudam conforme a votação acontece.</p>
+ <button class="btn sec" id="again" style="margin-top:22px">Revisar meus votos</button>
+</section>
+<div class="err" id="err"></div>
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let me=ls.get('ai_me'),votes=ls.get('ai_votes')||{},queue=[],idx=0,sel=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))};
+/* login */
+const renderList=()=>{const q=norm($('q').value.trim());$('list').innerHTML=MEM.filter(m=>!q||norm(m.n).includes(q)).map(m=>`<button class="pick" role="listitem" data-id="${m.id}"><img src="${m.f}" alt="" loading="lazy">${esc(m.n)}</button>`).join('')};
+$('q').addEventListener('input',renderList);
+$('list').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;me=+b.dataset.id;ls.set('ai_me',me);start()});
+/* envio (ntfy) */
+let sendT=null,sending=false,dirty=false,fails=0;
+const payload=()=>JSON.stringify({v:me,p:votes,t:Date.now()});
+const flush=async()=>{if(sending){dirty=true;return}sending=true;dirty=false;
+ try{const r=await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:payload()});if(!r.ok)throw new Error(r.status);fails=0;$('err').style.display='none'}
+ catch(e){fails++;$('err').textContent='Sem conexão para enviar. Tentando de novo…';$('err').style.display='block';dirty=true}
+ sending=false;if(dirty){clearTimeout(sendT);sendT=setTimeout(flush,Math.min(30000,2000*2**fails))}};
+const queueSend=(d=1500)=>{clearTimeout(sendT);sendT=setTimeout(flush,d)};
+/* cartas */
+const start=()=>{queue=MEM.filter(m=>m.id!==me);idx=queue.findIndex(m=>!(m.id in votes));if(idx<0)idx=queue.length;show('vote');draw()};
+const cardHTML=(m,back)=>`<article class="card${back?' back':''}" data-id="${m.id}"><div class="ph" style="background-image:url('${m.f}')"><span class="stamp ok">VOTO</span><span class="stamp no">PULEI</span><div class="nm">${esc(m.n)}</div></div>${back?'':`<div class="opts"><p>Escolha até 2 genialidades desta pessoa</p>${GEN.map((g,i)=>`<button class="chip" data-g="${i}" aria-pressed="false">${g}</button>`).join('')}</div>`}</article>`;
+const draw=()=>{const n=queue.length;$('prog').textContent=`${Math.min(idx+1,n)} de ${n}`;$('barI').style.width=(idx/n*100)+'%';
+ if(idx>=n){flush();show('fim');return}
+ const m=queue[idx],nx=queue[idx+1];sel=(votes[m.id]||[]).slice();
+ $('stage').innerHTML=(nx?cardHTML(nx,1):'')+cardHTML(m,0);syncChips();bindSwipe($('stage').lastElementChild)};
+const syncChips=()=>{document.querySelectorAll('.card:not(.back) .chip').forEach(c=>{const on=sel.includes(+c.dataset.g);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});$('ok').disabled=!sel.length;$('ok').textContent=sel.length?`Confirmar (${sel.length}/2)`:'Confirmar'};
+$('stage').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const g=+c.dataset.g;
+ if(sel.includes(g))sel=sel.filter(x=>x!==g);else{if(sel.length>=2)sel.shift();sel.push(g)}syncChips()});
+const go=(ok)=>{const m=queue[idx],card=$('stage').lastElementChild;
+ if(ok){if(!sel.length)return;votes[m.id]=sel.slice()}else delete votes[m.id];
+ ls.set('ai_votes',votes);queueSend();
+ card.style.transform=`translateX(${ok?130:-130}%) rotate(${ok?18:-18}deg)`;card.style.opacity=0;
+ setTimeout(()=>{idx++;draw()},260)};
+$('ok').addEventListener('click',()=>go(true));$('skip').addEventListener('click',()=>go(false));
+const bindSwipe=card=>{let x0=null,dx=0;
+ card.addEventListener('pointerdown',e=>{if(e.target.closest('.chip'))return;x0=e.clientX;card.style.transition='none';card.setPointerCapture(e.pointerId)});
+ card.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+  card.querySelector('.stamp.ok').style.opacity=dx>40&&sel.length?1:0;card.querySelector('.stamp.no').style.opacity=dx<-40?1:0});
+ const end=()=>{if(x0===null)return;x0=null;card.style.transition='';if(dx>90&&sel.length)go(true);else if(dx<-90)go(false);else{card.style.transform='';card.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}dx=0};
+ card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end)};
+$('again').addEventListener('click',()=>{idx=0;show('vote');draw()});
+renderList();if(me&&MEM.some(m=>m.id===me))start();
+}
+</script>
+</body></html>
