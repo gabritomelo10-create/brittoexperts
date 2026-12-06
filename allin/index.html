@@ -465,6 +465,7 @@ const TB=(k,t,fs,sub='')=>`<div class="a-l tb" style="--i:0">${k?`<p class="plat
 const L=(k,t,fs,extra='')=>`<div class="L"><div class="lw"><i class="bar"></i>${k?`<p class="plate a-l">${k}</p>`:""}<h2 class="ttl a-l" style="font-size:${fs}px;--i:1">${t}</h2>${extra}</div></div>`;
 const LV=(k,t,fs,sub,src)=>L(k,t,fs,`${sub?`<p class="sub a-l" style="--i:2">${sub}</p>`:''}${src?`<p class="src a-l" style="--i:3">${src}</p>`:''}`);
 const R=h=>`<div class="R">${h}</div>`;
+const rtt=(t,fs=104,i=0)=>`<h2 class="ttl a-r" style="font-size:${fs}px;--i:${i}">${t}</h2>`;
 const rt=(t,i=0)=>`<p class="rt a-r" style="--i:${i}">${t}</p>`;
 const rq=(t,i=0,fs)=>`<p class="rq a-r" style="--i:${i}${fs?`;font-size:${fs}px`:''}">${t}</p>`;
 const rsrc=(t,i=2)=>`<p class="src a-r" style="--i:${i}">${t}</p>`;
@@ -601,12 +602,12 @@ const S=[
 {d:1,sec:'Reconhecimento',name:'Categoria · ALL IN FIT',vid:'ALL-IN-FIT',nt:'Anuncie a categoria ALL IN FIT. Avance para revelar o vencedor.'},
 {d:1,sec:'Reconhecimento',name:'Vencedor · Angela Rederene',vid:'win_angela',art:'assets/v/win_angela_lp.jpg',snd:1,nt:'Vencedora ALL IN FIT: chame a Angela ao palco.'},
 {d:1,sec:'Encerramento',th:'labirinto',name:'Hoje: clareza, motivo e visão',nt:'Fechamento do Dia 1. Hoje: clareza, motivo e visão. Amanhã: decisão com técnica e plano concreto.',
- h:L('Encerramento','Hoje:<br><em>clareza, motivo e visão</em>',112)+C(`<div class="pop" data-m="logo"><img class="breathe" src="assets/logo.webp" alt="Selo ALL IN Imersão 2026" style="height:820px;display:block"></div>`)+R(rt('<b>Amanhã:</b><br>decisão com <b>técnica</b> e <b>plano concreto</b>.'))},
+ h:L('Encerramento','Hoje:<br><em>clareza, motivo e visão</em>',112)+C(`<div class="pop" data-m="logo"><img class="breathe" src="assets/logo.webp" alt="Selo ALL IN Imersão 2026" style="height:820px;display:block"></div>`)+R(rtt('Amanhã:<br><em>decisão com técnica e plano concreto.</em>',100))},
 /* ===== DIA 2 ===== */
 {d:2,sec:'Dia 2',th:'holofote',name:'Capa do Dia 2 · Decisão e compromisso',cover:1,nt:'Abertura do Dia 2: decisão e compromisso. Se for pra ir, vai de ALL IN.',
  h:`<div class="cover"><div class="a-l"><p class="big">Se for<br>pra ir,</p></div><div class="pop" data-m="logo" style="--i:3"><img class="breathe" src="assets/logo.webp" alt="Selo ALL IN Imersão 2026"></div><div class="a-r" style="text-align:right"><p class="big">Vai de<br><span class="metal">ALL IN.</span></p><p class="plate" style="display:inline-block;margin:40px 0 0">Decisão e compromisso</p></div></div>`},
 {d:2,sec:'Recapitulando',th:'labirinto',name:'Ontem você subiu. Hoje você decide.',nt:'Retomada do mapa: os três níveis do topo (legado, afiliação, identidade) já estão claros. Hoje a decisão nasce lá em cima e é confirmada descendo.',
- h:L('Recapitulando','Ontem você subiu. <em>Hoje você decide.</em>',104)+C(svg(2900,600,vortex('2')))+R(rt('<b>Gatilho</b>, <b>processo</b> e <b>validação</b>.'))},
+ h:L('Recapitulando','Ontem você subiu. <em>Hoje você decide.</em>',104)+C(svg(2900,600,vortex('2')))+R(rtt('<em>Gatilho, processo e validação.</em>',104))},
 {d:2,sec:'Nível · O topo',th:'holofote',name:'Nível · O topo',ghost:'06',fr:6,nt:'Cinco cartões sobre decidir bem: as duas formas de decidir, 6 vieses que custam caro, toda decisão é aposta, saber jogar o jogo e a regra da porta (mão única ou mão dupla). Sexto clique: frase de fechamento.',
  h:LV('Nível','O <em>topo</em>',170,'Decidir bem se aprende.','Daniel Kahneman · Annie Duke · Nash · Axelrod · Carse · Jeff Bezos')+tiles([[860,tp1,'Duas formas de decidir'],[860,tp2,'6 vieses que custam caro'],[860,tp3,'Toda decisão é aposta'],[860,tp4,'Saiba jogar o jogo'],[860,tp5,'Rápido ou devagar?']],'Rápido no reversível. Devagar no irreversível.')},
 {d:2,sec:'Decisões',th:'labirinto',name:'O jogo em ação (vídeo)',nt:'Vídeo curto sobre teoria dos jogos. Antes de dar play, peça que observem quem são os jogadores e como cada um reage.',
