@@ -29,6 +29,7 @@ html,body{height:100%;background:#000;overflow:hidden}
 .f .g small{font:600 22px Montserrat;color:var(--mu);margin-left:4px}
 .f .g2{color:#E8D4AE}
 .off{position:absolute;right:30px;bottom:18px;font:600 22px Montserrat;color:#ffb3a1;display:none}
+html.embed .side{display:none}html.embed .grid{padding:40px 80px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="wrap">
@@ -41,6 +42,7 @@ html,body{height:100%;background:#000;overflow:hidden}
 <script>
 {
 const $=id=>document.getElementById(id);
+if(/embed/.test(location.search))document.documentElement.classList.add('embed');
 const fit=()=>{const s=Math.min(innerWidth/7040,innerHeight/960);const w=$('wrap');w.style.transform=`translate(${(innerWidth-7040*s)/2}px,${(innerHeight-960*s)/2}px) scale(${s})`};
 addEventListener('resize',fit);fit();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
