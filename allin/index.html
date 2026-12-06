@@ -427,6 +427,11 @@ svg .vflow.up{animation:vup 22s linear infinite}svg .vflow.dn{animation:vup 22s 
 .st .TW.alw .tile.focus .tq svg.fanS,.st .TW.alw .tq svg{}
 .st .TW.alw img.ill{display:block;height:520px;width:auto;}
 .st .TW.alw .tile.focus .tq.tqR{flex-direction:row;gap:40px}.st .TW.alw .tq.tqR img.ill{height:460px}
+
+.fin3{position:absolute;inset:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 260px;gap:120px}
+.fin3 .f3l{justify-self:end;text-align:right}.fin3 .f3r{justify-self:start;text-align:left}
+.fin3 .big{font:900 180px/.95 Montserrat,sans-serif!important;text-transform:uppercase;color:var(--tx);margin:0;letter-spacing:-.01em}
+.fin3 .f3c img{display:block;height:900px;width:auto;filter:drop-shadow(0 0 80px rgba(255,170,60,.35))}
 </style></head><body>
 <div class="viewer" id="viewer"><div class="st th-labirinto" id="st"></div></div>
 <div class="notes" id="notes" aria-live="polite"></div>
@@ -701,10 +706,10 @@ const S=[
 {d:2,sec:'Encerramento',th:'labirinto',name:'Ainda não acabou',nt:'Segure a plateia: ninguém sai do lugar. Prepare a surpresa.',
  h:L('Encerramento','Ainda <em>não acabou</em>',148)+C(`<div class="pop" data-m="logo"><div class="outline">?</div></div>`)+R(rt('Fique <b>onde está</b>.'))},
 {d:2,sec:'Fim',th:'holofote',name:'Se for pra ir, vai de ALL IN.',cover:1,nt:'Encerramento da imersão.',
- h:`<div class="cover"><div class="a-l"><p class="big">Se for<br>pra ir,</p></div><div class="pop" data-m="logo" style="--i:3"><img class="breathe" src="assets/logo.webp" alt="Selo ALL IN Imersão 2026"></div><div class="a-r" style="text-align:right"><p class="big">Vai de<br><span class="metal">ALL IN.</span></p></div></div>`},
+ h:`<div class="fin3"><div class="a-l f3l"><p class="big">Se for<br>pra ir,</p></div><div class="pop f3c" style="--i:3"><img class="breathe" src="assets/maos.webp" alt="Mãos empurrando as fichas: all in"></div><div class="a-r f3r"><p class="big">vai de<br><span class="metal">ALL IN.</span></p></div></div>`},
 ];
 const TOT=S.length;
-const TH=['','','','','','','labirinto','noir','holofote','holofote','noir','holofote','labirinto','holofote','holofote','labirinto','holofote','noir','holofote','holofote','labirinto','holofote','noir','holofote','holofote','ouro','holofote','ouro','holofote','ouro','noir','labirinto','holofote','noir','labirinto','labirinto','labirinto','noir','labirinto','labirinto','noir','labirinto','ouro','holofote','noir','','','','','','','','','labirinto','holofote'];
+const TH=['','','','','','','labirinto','noir','holofote','holofote','noir','holofote','labirinto','holofote','holofote','labirinto','holofote','noir','holofote','holofote','labirinto','holofote','noir','holofote','holofote','ouro','holofote','ouro','holofote','ouro','noir','labirinto','holofote','noir','labirinto','labirinto','labirinto','noir','labirinto','labirinto','noir','labirinto','ouro','holofote','noir','','','','','','','','','labirinto','noir'];
 S.forEach((s,k)=>{if(!s.art)s.th=TH[k]});
 
 /* ---------- monta o palco ---------- */
