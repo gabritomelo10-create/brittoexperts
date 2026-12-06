@@ -389,6 +389,39 @@ svg .vflow.up{animation:vup 22s linear infinite}svg .vflow.dn{animation:vup 22s 
 .st .TW.alw .mb{flex:1;display:flex;flex-direction:column;align-items:center;border:2px solid rgba(233,166,50,.35);border-radius:22px;padding:12px 8px 14px;background:rgba(0,0,0,.25)}
 .st .TW.alw .mb svg{width:100%!important;height:130px!important}
 .st .TW.alw .mb p{margin:10px 0 0;font:500 30px/1.12 Montserrat,sans-serif;color:var(--tx);text-align:center}.st .TW.alw .mb p b{font-weight:900;color:var(--g)}
+
+.st .TW.acr>.tile.shown.dim{opacity:.5!important;scale:.86;filter:saturate(.7)}
+.st .TW.acr .tile.dim .ti{opacity:1!important;filter:none!important;transform:none!important}
+.st .TW.acr>.tile.shown.focus{scale:1.04}
+.st .TW.acr>.tile{transition:opacity .6s ease,scale .6s cubic-bezier(.3,0,.2,1),filter .6s!important}
+
+.st .TW.acr.alw{gap:0 30px!important;align-items:center!important;margin-top:0}
+.st .TW.acr.alw>.tile{width:560px!important;height:640px!important;transition:width .9s cubic-bezier(.3,0,.2,1),opacity .6s ease,scale .6s cubic-bezier(.3,0,.2,1),filter .6s!important}
+.st .TW.acr.alw>.tile.focus{width:1760px!important;scale:1!important}
+.st .TW.acr.alw>.tile.shown.dim{opacity:.42!important;scale:.92}
+.st .TW.alw .ti{flex-direction:row!important;align-items:center!important;justify-content:center!important;padding:24px 26px!important;gap:40px!important;overflow:hidden}
+.st .TW.alw .th{flex:none;width:500px;display:flex;flex-direction:column;align-items:center;transition:width .9s}
+.st .TW.alw .tv{width:100%!important}
+.st .TW.alw .tile:not(.focus) .tx,.st .TW.alw .tile:not(.focus) .tsub{display:none}
+.st .TW.alw .tile.focus .th{width:640px}
+.st .TW.alw .tile.focus .tl{font-size:58px!important}
+.st .TW.alw .tile.focus .tsub{font-size:42px;margin-top:12px}
+.st .TW.alw .tile.focus .tx{flex:1;margin:0;animation:txIn .7s cubic-bezier(.2,.7,.2,1) .45s both}
+.st .TW.alw .tile.focus .tsub{animation:txIn .6s ease .3s both}
+@keyframes txIn{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.st .TW.alw .tile.focus .tq{flex-direction:column;gap:10px}
+.st .TW.alw .tile.focus .tq svg{width:520px!important}
+.st .TW.alw .tile.focus .tq p{font-size:80px}
+.st .TW.alw .tile.focus .tm{flex-direction:column;gap:22px}
+.st .TW.alw .tile.focus .mb{flex-direction:row;gap:26px;padding:14px 26px;justify-content:flex-start}
+.st .TW.alw .tile.focus .mb svg{width:340px!important;height:200px!important;flex:none}
+.st .TW.alw .tile.focus .mb p{font-size:44px;text-align:left;margin:0}
+
+.st .slide .TW.alw{left:300px!important;right:300px!important;justify-content:center!important;-webkit-mask-image:none!important;mask-image:none!important}
+.slide .tbW .tb{max-width:none}
+.st .TW.alw .tile.focus .ti:not(:has(.tx)) .th{width:100%}
+.st .TW.alw .tile.focus .ti:not(:has(.tx)) .tv{width:640px!important}
+.st .TW.alw .tile.focus .ti:not(:has(.tx)) .tsub{font-size:52px}
 </style></head><body>
 <div class="viewer" id="viewer"><div class="st th-labirinto" id="st"></div></div>
 <div class="notes" id="notes" aria-live="polite"></div>
@@ -561,7 +594,7 @@ const ico3={heart:IC.heart,home:IC.home,work:IC.work};
 const brick=`<g transform="translate(60 40)"><path d="M40 120L200 60L520 60L360 120Z" class="sf" stroke-width="6" style="fill:var(--line2)"/><path d="M360 120L520 60L520 200L360 260Z" class="sf" stroke-width="6"/><rect x="40" y="120" width="320" height="140" class="sf" stroke-width="6"/><path d="M40 190H360M150 120V190M250 190V260" class="sg" stroke-width="4" opacity=".55"/><ellipse cx="200" cy="92" rx="34" ry="12" class="sg" stroke-width="5" fill="none"/><ellipse cx="290" cy="92" rx="34" ry="12" class="sg" stroke-width="5" fill="none"/><ellipse cx="380" cy="92" rx="34" ry="12" class="sg" stroke-width="5" fill="none"/></g>`;
 const tp1r=tp1.replace("'1 · Rápido'","").replace('1 · Rápido','Reversível').replace('2 · Lento','Irreversível');
 const tp5r=tp5.replace('Mão única','Irreversível').replace('Mão dupla','Reversível');
-const allin=list=>`<div class="TW tw5 alw">${list.map(([L,icn,lab,sub,ex],i)=>`<div class="tile a-c" style="--i:${i+1}"><div class="ti"><div class="tv">${svg(860,430,al(L,icn))}</div><p class="tl"><b>PASSO ${i+1}</b>${lab}</p>${sub?`<p class="tsub">${sub}</p>`:''}${ex?`<div class="tx">${ex}</div>`:''}</div></div>`).join('')}<div class="fecho"><p></p></div></div>`;
+const allin=list=>`<div class="TW tw5 alw">${list.map(([L,icn,lab,sub,ex],i)=>`<div class="tile a-c" style="--i:${i+1}"><div class="ti"><div class="th"><div class="tv">${svg(860,430,al(L,icn))}</div><p class="tl"><b>PASSO ${i+1}</b>${lab}</p>${sub?`<p class="tsub">${sub}</p>`:''}</div>${ex?`<div class="tx">${ex}</div>`:''}</div></div>`).join('')}<div class="fecho"><p></p></div></div>`;
 const S=[
 /* ===== DIA 1 ===== */
 {d:1,sec:'Abertura',name:'Tela preta',blk:1,cover:1,h:'',nt:'Tela totalmente preta. Deixe no telão antes de começar; avance para soltar o vídeo de abertura.'},
@@ -633,8 +666,10 @@ const S=[
  h:`<div class="cover"><div class="a-l"><p class="big">Se for<br>pra ir,</p></div><div class="pop" data-m="logo" style="--i:3"><img class="breathe" src="assets/logo.webp" alt="Selo ALL IN Imersão 2026"></div><div class="a-r" style="text-align:right"><p class="big">Vai de<br><span class="metal">ALL IN.</span></p><p class="plate" style="display:inline-block;margin:40px 0 0">Decisão e compromisso</p></div></div>`},
 {d:2,sec:'Recapitulando',th:'labirinto',name:'Ontem você subiu. Hoje você decide.',nt:'Retomada do mapa: os três níveis do topo (legado, afiliação, identidade) já estão claros. Hoje a decisão nasce lá em cima e é confirmada descendo.',
  h:L('Recapitulando','Ontem você subiu. <em>Hoje você decide.</em>',104)+C(svg(2900,600,vortex('2')))+R(rtt('<em>Gatilho, processo e validação.</em>',104))},
+{d:2,sec:'Técnica',th:'holofote',name:'Técnica A.L.L.I.N. (título)',nt:'Abertura da técnica: cinco passos antes do SE FOR PRA IR.',
+ h:`<div class="C tbW" style="left:0;width:7040px;justify-content:center;text-align:center">${TB('Técnica','Técnica <em>A.L.L.I.N.</em>',190,'<p class="rt" style="margin:34px 0 0;font-size:64px">5 passos antes do <b>SE FOR PRA IR</b>.</p><p class="src" style="position:static;margin-top:26px">Chip e Dan Heath · Jeff Bezos · Michael Porter · Charlie Munger · Gary Klein · Annie Duke</p>')}</div>`},
 {d:2,sec:'Técnica',th:'holofote',name:'A técnica A.L.L.I.N.',acr:1,fr:5,nt:'Cinco passos antes do SE FOR PRA IR. 1 Alternativas (repertório e criticidade). 2 Longo prazo (alinhamento de legado: é um tijolo?). 3 Limite (valores, princípios e vieses). 4 Irreversibilidade (reversível vai rápido, irreversível vai devagar). 5 Números (toda decisão é aposta; saiba jogar o jogo).',
- h:LV('Técnica','Técnica <em>A.L.L.I.N.</em>',118,'5 passos antes do <b>SE FOR PRA IR</b>.','Chip e Dan Heath · Jeff Bezos · Michael Porter · Charlie Munger · Gary Klein · Annie Duke')+allin([['A','branch','Alternativas','Repertório e criticidade'],['L','sunrise','Longo prazo','Alinhamento de legado',`<div class="tq">${svg(620,320,brick)}<p>É um <em>tijolo?</em></p></div>`],['L','scissors','Limite','Valores, princípios e vieses'],['I','door','Irreversibilidade','',`<div class="tm"><div class="mb">${svg(300,300,O(150,150,120)+ic('bolt',150,150,1.9,'fillG'))}<p><b>Reversível</b><br>rápido</p></div><div class="mb">${svg(300,300,O(150,150,120)+`<g class="slowspin" style="transform-origin:150px 150px;transform-box:view-box">${ic('gear',150,150,1.7)}</g>`)}<p><b>Irreversível</b><br>devagar</p></div></div>`],['N','chips','Números','',`<div class="tm"><div class="mb">${svg(860,430,tp3)}<p>Toda decisão<br>é <b>aposta</b></p></div><div class="mb">${svg(860,430,tp4)}<p>Saiba jogar<br>o <b>jogo</b></p></div></div>`]])},
+ h:allin([['A','branch','Alternativas','Repertório e criticidade'],['L','sunrise','Longo prazo','Alinhamento de legado',`<div class="tq">${svg(620,320,brick)}<p>É um <em>tijolo?</em></p></div>`],['L','scissors','Limite','Valores, princípios e vieses'],['I','door','Irreversibilidade','',`<div class="tm"><div class="mb">${svg(300,300,O(150,150,120)+ic('bolt',150,150,1.9,'fillG'))}<p><b>Reversível</b><br>rápido</p></div><div class="mb">${svg(300,300,O(150,150,120)+`<g class="slowspin" style="transform-origin:150px 150px;transform-box:view-box">${ic('gear',150,150,1.7)}</g>`)}<p><b>Irreversível</b><br>devagar</p></div></div>`],['N','chips','Números','',`<div class="tm"><div class="mb">${svg(860,430,tp3)}<p>Toda decisão<br>é <b>aposta</b></p></div><div class="mb">${svg(860,430,tp4)}<p>Saiba jogar<br>o <b>jogo</b></p></div></div>`]])},
 {d:2,sec:'A.L.L.I.N.',th:'labirinto',name:'Imagine que deu errado',nt:'Pré-mortem (Gary Klein): imaginem que é dezembro de 2027 e a decisão deu errado. Por quê? A pergunta libera os riscos que ninguém diria.',
  h:L('A.L.L.I.N.','Imagine que <em>deu errado</em>',118)+C(`<div style="display:flex;align-items:center;gap:130px"><div class="pop">${svg(680,560,`<rect x="60" y="80" width="560" height="450" rx="30" class="sf" stroke-width="8"/><path d="M60 200H620M190 40V120M490 40V120" class="sg" stroke-width="8" stroke-linecap="round" fill="none"/>${T(340,172,56,'DEZ 2027',{c:'tg',ls:6,w:800})}<path d="M220 270L460 480M460 270L220 480" class="sg draw" style="--len:330;stroke:var(--tx)" stroke-width="26" stroke-linecap="round"/>`)}</div><div class="a-c" style="--i:2;max-width:2000px"><p class="huge" style="font-size:104px">É dezembro de 2027 e deu errado. <span class="metal">Por quê?</span></p></div></div>`)+R(rt('A pergunta libera os riscos que <b>ninguém diria</b>.')+rsrc('Pré-mortem, segundo Gary Klein'))},
 {d:2,sec:'Ferramenta',th:'champanhe',name:'Canvas de Decisões',nt:'O canvas de cada decisão: a decisão, a meta, o filtro A.L.L.I.N. e, principalmente, do que você abre mão.',
@@ -663,7 +698,7 @@ const S=[
  h:`<div class="cover"><div class="a-l"><p class="big">Se for<br>pra ir,</p></div><div class="pop" data-m="logo" style="--i:3"><img class="breathe" src="assets/logo.webp" alt="Selo ALL IN Imersão 2026"></div><div class="a-r" style="text-align:right"><p class="big">Vai de<br><span class="metal">ALL IN.</span></p></div></div>`}
 ];
 const TOT=S.length;
-const TH=['','','','','','','labirinto','noir','holofote','holofote','noir','holofote','labirinto','holofote','holofote','labirinto','holofote','noir','holofote','holofote','labirinto','holofote','noir','holofote','holofote','ouro','holofote','ouro','holofote','ouro','','','','','','','','','labirinto','holofote','noir','holofote','noir','labirinto','noir','holofote','noir','labirinto','noir','labirinto','noir','holofote','ouro','labirinto','holofote'];
+const TH=['','','','','','','labirinto','noir','holofote','holofote','noir','holofote','labirinto','holofote','holofote','labirinto','holofote','noir','holofote','holofote','labirinto','holofote','noir','holofote','holofote','ouro','holofote','ouro','holofote','ouro','','','','','','','','','labirinto','holofote','noir','holofote','holofote','noir','labirinto','noir','holofote','noir','labirinto','noir','labirinto','noir','holofote','ouro','labirinto','holofote'];
 S.forEach((s,k)=>{if(!s.art)s.th=TH[k]});
 
 /* ---------- monta o palco ---------- */
@@ -694,7 +729,7 @@ let cur=-1,step=0,busy=null;
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const applyStep=()=>{const sl=slides[cur],s=S[cur];const ts=[...sl.querySelectorAll('.tile')],fe=sl.querySelector('.fecho');
- if(ts.length){const n=ts.length,acr=!!s.acr;if(acr)sl.querySelector('.TW').classList.add('acr');if(acr){ts.forEach((t,i)=>{t.classList.toggle('shown',i<step);t.style.transitionDelay='0s';t.classList.toggle('focus',step===i+1);t.classList.remove('dim')});if(fe)fe.classList.toggle('shown',step>n)}else ts.forEach((t,i)=>{t.classList.add('shown');t.style.transitionDelay=step===0?(0.5+i*.12)+'s':'0s';t.classList.toggle('focus',step===i+1);t.classList.toggle('dim',step!==i+1)});if(!acr){const tw=sl.querySelector('.TW'),f=Math.min(Math.max(step,1),n)-1,W=tw.clientWidth,cw=ts[0].offsetWidth,g=parseFloat(getComputedStyle(tw).columnGap)||70;tw.style.setProperty('--cx',(W/2-(f*(cw+g)+cw/2))+'px');tw.classList.toggle('fin',step>n);if(fe)fe.classList.toggle('shown',step>n)}}
+ if(ts.length){const n=ts.length,acr=!!s.acr;if(acr)sl.querySelector('.TW').classList.add('acr');if(acr){ts.forEach((t,i)=>{t.classList.add('shown');t.style.transitionDelay='0s';t.classList.toggle('focus',step===i+1);t.classList.toggle('dim',step!==i+1)});if(fe)fe.classList.toggle('shown',step>n)}else ts.forEach((t,i)=>{t.classList.add('shown');t.style.transitionDelay=step===0?(0.5+i*.12)+'s':'0s';t.classList.toggle('focus',step===i+1);t.classList.toggle('dim',step!==i+1)});if(!acr){const tw=sl.querySelector('.TW'),f=Math.min(Math.max(step,1),n)-1,W=tw.clientWidth,cw=ts[0].offsetWidth,g=parseFloat(getComputedStyle(tw).columnGap)||70;tw.style.setProperty('--cx',(W/2-(f*(cw+g)+cw/2))+'px');tw.classList.toggle('fin',step>n);if(fe)fe.classList.toggle('shown',step>n)}}
  $('steps').innerHTML=s.fr?Array.from({length:s.fr},(_,i)=>`<i class="${i<step?'on':''}"></i>`).join(''):'';};
 const setTheme=t=>T4.forEach(n=>st.classList.toggle('th-'+n,n===t));
 const CP=[[[6600,-70,0],[1760,790,0],[6690,610,0]],[[5650,-70,-14],[120,690,12],[6720,560,-8]],[[6560,640,10],[2150,-110,-10],[5250,790,6]],[[3950,-120,8],[1700,720,-6],[6640,170,14]]];
