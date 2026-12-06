@@ -705,7 +705,7 @@ const S=[
 {d:2,sec:'Reconhecimento',name:'Vencedor · Angela Rederene',vid:'win_angela',art:'assets/v/win_angela_lp.jpg',snd:1,nt:'Vencedora ALL IN FIT: chame a Angela ao palco.'},
 {d:2,sec:'Encerramento',th:'labirinto',name:'Ainda não acabou',nt:'Segure a plateia: ninguém sai do lugar. Prepare a surpresa.',
  h:L('Encerramento','Ainda <em>não acabou</em>',148)+C(`<div class="pop" data-m="logo"><div class="outline">?</div></div>`)+R(rt('Fique <b>onde está</b>.'))},
-{d:2,sec:'Fim',th:'holofote',name:'Se for pra ir, vai de ALL IN.',cover:1,nt:'Encerramento da imersão.',
+{d:2,sec:'Fim',th:'holofote',name:'Se for pra ir, vai de ALL IN.',cp:[[40,-110,-6],[6700,730,8],[-40,560,10]],cover:1,nt:'Encerramento da imersão.',
  h:`<div class="fin3"><div class="a-l f3l"><p class="big">Se for<br>pra ir,</p></div><div class="pop f3c" style="--i:3"><img class="breathe" src="assets/maos.webp" alt="Mãos empurrando as fichas: all in"></div><div class="a-r f3r"><p class="big">vai de<br><span class="metal">ALL IN.</span></p></div></div>`},
 ];
 const TOT=S.length;
@@ -744,7 +744,7 @@ const applyStep=()=>{const sl=slides[cur],s=S[cur];const ts=[...sl.querySelector
  $('steps').innerHTML=s.fr?Array.from({length:s.fr},(_,i)=>`<i class="${i<step?'on':''}"></i>`).join(''):'';};
 const setTheme=t=>T4.forEach(n=>st.classList.toggle('th-'+n,n===t));
 const CP=[[[6600,-70,0],[1760,790,0],[6690,610,0]],[[5650,-70,-14],[120,690,12],[6720,560,-8]],[[6560,640,10],[2150,-110,-10],[5250,790,6]],[[3950,-120,8],[1700,720,-6],[6640,170,14]]];
-const moveChips=k=>{const p=CP[0];p.forEach(([x,y,r],i)=>{const e=$('cw'+i);if(e)e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`})};
+const moveChips=k=>{const p=(S[k]&&S[k].cp)||CP[0];p.forEach(([x,y,r],i)=>{const e=$('cw'+i);if(e)e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`})};
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const scale=()=>st.getBoundingClientRect().width/7040||1;
 let rolling=false;
