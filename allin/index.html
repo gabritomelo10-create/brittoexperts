@@ -707,21 +707,13 @@ const S=[
  h:L('Execução','A direção <em>de 2027</em>',148)+C(svg(2300,560,`<path d="M100 520C500 500 700 300 1100 280S1700 120 2100 60" class="sg dash" stroke-width="10" stroke-linecap="round" stroke-dasharray="40 26" fill="none"/>${[[140,515],[378,472],[615,425],[852,374],[1090,320],[1328,262],[1565,200],[1802,134],[2040,65]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="20" class="sh pop" style="--i:${i+1}" stroke-width="6"/>`).join('')}<g class="bob">${ic('flag',2160,20,2.4,'fillG')}</g><g class="wob" style="transform-origin:420px 200px;transform-box:view-box">${ic('compass',420,200,3)}</g>${T(140,440,44,'Semana 1',{a:'start'})}${T(2040,200,64,'2027',{a:'end',c:'tg',w:900})}`,'a-c'))+R(rq('O resultado se mede no fim; <b>a direção se cumpre toda semana.</b>',0,68))},
 {d:2,sec:'Experiência',th:'ouro',name:'Carta ao Futuro',nt:'Cada um escreve para si mesmo em dezembro de 2027, contando o que viveu ao cumprir as decisões. Música baixa, tempo para escrever.',
  h:L('Experiência','Carta <em>ao Futuro</em>',148)+C(`<img class="pop" src="assets/carta.webp" alt="Carta ao eu do futuro" style="height:880px;width:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,0,.75)) drop-shadow(0 0 60px rgba(233,166,50,.18))">`)+R(rt('Conte o que você viveu ao <b>cumprir suas decisões</b>.'))},
-{d:2,sec:'Reconhecimento',name:'Reconhecimento ALL IN',vid:'rec',nt:'Abertura do reconhecimento. O vídeo de abertura roda uma vez e emenda no loop; avance quando for anunciar a primeira categoria.'},
-{d:2,sec:'Reconhecimento',name:'Categoria · Maior Crescimento',vid:'Maior-Crescimento',nt:'Anuncie a categoria Maior Crescimento. Avance para revelar o vencedor.'},
-{d:2,sec:'Reconhecimento',name:'Vencedor · Rodrigo Souza',vid:'win_rodrigo',art:'assets/v/win_rodrigo_lp.jpg',snd:1,nt:'Vencedor Maior Crescimento: chame o Rodrigo ao palco.'},
-{d:2,sec:'Reconhecimento',name:'Vencedor · Letícia Pimentel',vid:'win_leticia',art:'assets/v/win_leticia_lp.jpg',snd:1,nt:'Vencedora Maior Crescimento: chame a Letícia ao palco.'},
-{d:2,sec:'Reconhecimento',name:'Categoria · Maior ROI',vid:'Maior-ROI',nt:'Anuncie a categoria Maior ROI. Avance para revelar o vencedor.'},
-{d:2,sec:'Reconhecimento',name:'Categoria · Maior Engajamento',vid:'Maior-Engajamento',nt:'Anuncie a categoria Maior Engajamento. Avance para revelar o vencedor.'},
-{d:2,sec:'Reconhecimento',name:'Categoria · ALL IN FIT',vid:'ALL-IN-FIT',nt:'Anuncie a categoria ALL IN FIT. Avance para revelar o vencedor.'},
-{d:2,sec:'Reconhecimento',name:'Vencedor · Angela Rederene',vid:'win_angela',art:'assets/v/win_angela_lp.jpg',snd:1,nt:'Vencedora ALL IN FIT: chame a Angela ao palco.'},
 {d:2,sec:'Encerramento',th:'labirinto',name:'Ainda não acabou',nt:'Segure a plateia: ninguém sai do lugar. Prepare a surpresa.',
  h:L('Encerramento','Ainda <em>não acabou</em>',148)+C(`<div class="pop" data-m="logo"><div class="outline">?</div></div>`)+R(rt('Fique <b>onde está</b>.'))},
 {d:2,sec:'Fim',th:'holofote',name:'Se for pra ir, vai de ALL IN.',cp:[[40,-110,-6],[6700,730,8],[-40,560,10]],cover:1,nt:'Encerramento da imersão.',
  h:`<div class="fin3"><div class="a-l f3l"><p class="big">Se for<br>pra ir,</p></div><div class="pop f3c" style="--i:3"><img class="breathe" src="assets/maos2.webp" alt="Mãos empurrando as fichas: all in"></div><div class="a-r f3r"><p class="big">vai de<br><span class="metal">ALL IN.</span></p></div></div>`},
 ];
 const TOT=S.length;
-const TH=['','','','','','','','labirinto','noir','holofote','holofote','noir','holofote','labirinto','holofote','holofote','labirinto','holofote','noir','holofote','holofote','labirinto','holofote','noir','holofote','holofote','ouro','holofote','ouro','holofote','ouro','noir','labirinto','noir','noir','','noir','labirinto','labirinto','labirinto','noir','labirinto','labirinto','noir','labirinto','ouro','holofote','noir','','','','','','','','','labirinto','noir'];
+const TH=['','','','','','','','labirinto','noir','holofote','holofote','noir','holofote','labirinto','holofote','holofote','labirinto','holofote','noir','holofote','holofote','labirinto','holofote','noir','holofote','holofote','ouro','holofote','ouro','holofote','ouro','noir','labirinto','noir','noir','','noir','labirinto','labirinto','labirinto','noir','labirinto','labirinto','noir','labirinto','ouro','holofote','noir','labirinto','noir'];
 S.forEach((s,k)=>{if(!s.art)s.th=TH[k]});
 
 /* ---------- monta o palco ---------- */
