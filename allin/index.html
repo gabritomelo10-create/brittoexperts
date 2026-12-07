@@ -680,7 +680,8 @@ const S=[
 /* ===== DIA 2 ===== */
 {d:2,sec:'Dia 2',th:'holofote',name:'Capa do Dia 2 · Decisão e compromisso',cp:[[40,-110,-6],[6700,730,8],[-40,560,10]],cover:1,nt:'Abertura do Dia 2: decisão e compromisso. Se for pra ir, vai de ALL IN.',
  h:`<div class="fin3"><div class="a-l f3l"><p class="big">Se for<br>pra ir,</p></div><div class="pop f3c" style="--i:3"><img class="breathe" src="assets/maos2.webp" alt="Mãos empurrando as fichas: all in"></div><div class="a-r f3r"><p class="big">vai de<br><span class="metal">ALL IN.</span></p></div></div>`},
-{d:2,sec:'Encerramento do Dia 1',name:'Nos vemos amanhã',vid:'amanha',art:'assets/v/amanha_lp.jpg',nt:'Fechamento do Dia 1: vídeo Nos vemos amanhã. Roda uma vez e segue em loop enquanto o público sai.'},
+{d:2,sec:'Encerramento do Dia 1',th:'noir',name:'Nos vemos amanhã',cover:1,cp:[[1980,-130,-8],[4700,720,10],[2120,690,12]],nt:'Fechamento do Dia 1. Deixe no telão enquanto o público sai.',
+ h:`<div class="cover" style="padding:0 300px 20px"><div class="pop" style="--i:2"><img class="breathe" src="assets/logo.webp" alt="Selo ALL IN Imersão 2026" style="height:820px"></div><div class="a-c" style="--i:0;text-align:center"><p class="big" style="font-size:170px;line-height:1;margin:0">Nos vemos</p><p class="big" style="font-size:290px;line-height:.95;margin:10px 0 0"><span class="metal">amanhã</span></p></div><div class="pop" style="--i:3"><img class="breathe" src="assets/logo.webp" alt="" style="height:820px"></div></div>`},
 {d:2,sec:'Dia 2',name:'Boas-vindas · Dia 2',vid:'sejam2',art:'assets/v/sejam2_lp.jpg',nt:'Vídeo de boas-vindas: roda uma vez e segue em loop. Deixe no telão enquanto o público entra; avance quando for começar.'},
 {d:2,sec:'Recapitulando',th:'labirinto',name:'Ontem você subiu. Hoje você decide.',nt:'Retomada do mapa: os três níveis do topo (legado, afiliação, identidade) já estão claros. Hoje a decisão nasce lá em cima e é confirmada descendo.',
  h:L('Recapitulando','Ontem você subiu. <em>Hoje você decide.</em>',104)+C(svg(2900,600,vortex('2')))+R(rtt('<em>Gatilho, processo e validação.</em>',104))},
@@ -720,7 +721,7 @@ const S=[
  h:`<div class="fin3"><div class="a-l f3l"><p class="big">Se for<br>pra ir,</p></div><div class="pop f3c" style="--i:3"><img class="breathe" src="assets/maos2.webp" alt="Mãos empurrando as fichas: all in"></div><div class="a-r f3r"><p class="big">vai de<br><span class="metal">ALL IN.</span></p></div></div>`},
 ];
 const TOT=S.length;
-const TH=['','','','','','','','labirinto','noir','holofote','holofote','noir','holofote','labirinto','holofote','holofote','labirinto','holofote','noir','holofote','holofote','labirinto','holofote','noir','holofote','holofote','ouro','holofote','ouro','holofote','ouro','noir','labirinto','noir','','','noir','labirinto','labirinto','labirinto','noir','labirinto','labirinto','noir','labirinto','ouro','holofote','noir','','','','','','','','','labirinto','noir'];
+const TH=['','','','','','','','labirinto','noir','holofote','holofote','noir','holofote','labirinto','holofote','holofote','labirinto','holofote','noir','holofote','holofote','labirinto','holofote','noir','holofote','holofote','ouro','holofote','ouro','holofote','ouro','noir','labirinto','noir','noir','','noir','labirinto','labirinto','labirinto','noir','labirinto','labirinto','noir','labirinto','ouro','holofote','noir','','','','','','','','','labirinto','noir'];
 S.forEach((s,k)=>{if(!s.art)s.th=TH[k]});
 
 /* ---------- monta o palco ---------- */
