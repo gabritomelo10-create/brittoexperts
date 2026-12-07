@@ -618,7 +618,7 @@ o+=`<g transform="rotate(${a} 350 640)"><rect x="235" y="70" width="230" height=
 const allin=list=>`<div class="TW tw5 alw">${list.map(([L,icn,lab,sub,ex],i)=>`<div class="tile a-c" style="--i:${i+1}"><div class="ti"><div class="lt">${svg(400,420,T(200,350,400,L,{c:'tg',w:900}))}</div><div class="th"><p class="tl"><b>PASSO ${i+1}</b>${lab}</p>${sub?`<p class="tsub">${sub}</p>`:''}</div>${ex?`<div class="tx">${ex}</div>`:''}</div></div>`).join('')}<div class="fecho"><p></p></div></div>`;
 const S=[
 /* ===== DIA 1 ===== */
-{d:1,sec:'Abertura',name:'Boas-vindas · Sejam bem-vindos',vid:'sejam',art:'assets/v/sejam_lp.jpg',nt:'Vídeo de boas-vindas: roda uma vez e segue em loop. Deixe no telão enquanto o público entra; avance quando for começar.'},
+{d:1,sec:'Abertura',name:'Boas-vindas · Sejam bem-vindos',vid:'sejam2',art:'assets/v/sejam2_lp.jpg',nt:'Vídeo de boas-vindas: roda uma vez e segue em loop. Deixe no telão enquanto o público entra; avance quando for começar.'},
 {d:1,sec:'Abertura',name:'Tela preta',blk:1,cover:1,h:'',nt:'Tela totalmente preta. Deixe no telão antes de começar; avance para soltar o vídeo de abertura.'},
 {d:1,sec:'Abertura',name:'Capa · Abertura',vid:'capa2',snd:1,nt:'Vídeo de abertura com trilha: roda uma vez e emenda no loop. Deixe no telão enquanto o público se acomoda; avance quando for dar as boas-vindas.'},
 {d:1,sec:'Abertura',name:'Entrada · Roberta Gaspar',vid:'fichac_roberta',art:'assets/v/fichac_roberta_lp.jpg',snd:1,nt:'Vídeo de entrada de Roberta Gaspar: a ficha com o rosto gira e entra; depois segue em loop.'},
@@ -681,7 +681,7 @@ const S=[
 {d:2,sec:'Dia 2',th:'holofote',name:'Capa do Dia 2 · Decisão e compromisso',cp:[[40,-110,-6],[6700,730,8],[-40,560,10]],cover:1,nt:'Abertura do Dia 2: decisão e compromisso. Se for pra ir, vai de ALL IN.',
  h:`<div class="fin3"><div class="a-l f3l"><p class="big">Se for<br>pra ir,</p></div><div class="pop f3c" style="--i:3"><img class="breathe" src="assets/maos2.webp" alt="Mãos empurrando as fichas: all in"></div><div class="a-r f3r"><p class="big">vai de<br><span class="metal">ALL IN.</span></p></div></div>`},
 {d:2,sec:'Encerramento do Dia 1',name:'Nos vemos amanhã',vid:'amanha',art:'assets/v/amanha_lp.jpg',nt:'Fechamento do Dia 1: vídeo Nos vemos amanhã. Roda uma vez e segue em loop enquanto o público sai.'},
-{d:2,sec:'Dia 2',name:'Boas-vindas · Dia 2',vid:'sejam',art:'assets/v/sejam_lp.jpg',nt:'Vídeo de boas-vindas: roda uma vez e segue em loop. Deixe no telão enquanto o público entra; avance quando for começar.'},
+{d:2,sec:'Dia 2',name:'Boas-vindas · Dia 2',vid:'sejam2',art:'assets/v/sejam2_lp.jpg',nt:'Vídeo de boas-vindas: roda uma vez e segue em loop. Deixe no telão enquanto o público entra; avance quando for começar.'},
 {d:2,sec:'Recapitulando',th:'labirinto',name:'Ontem você subiu. Hoje você decide.',nt:'Retomada do mapa: os três níveis do topo (legado, afiliação, identidade) já estão claros. Hoje a decisão nasce lá em cima e é confirmada descendo.',
  h:L('Recapitulando','Ontem você subiu. <em>Hoje você decide.</em>',104)+C(svg(2900,600,vortex('2')))+R(rtt('<em>Gatilho, processo e validação.</em>',104))},
 {d:2,sec:'Técnica',th:'holofote',name:'Técnica A.L.L.I.N. (título)',nt:'Abertura da técnica: cinco passos antes do SE FOR PRA IR.',
