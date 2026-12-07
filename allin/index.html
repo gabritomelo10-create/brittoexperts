@@ -450,7 +450,7 @@ svg .vflow.up{animation:vup 22s linear infinite}svg .vflow.dn{animation:vup 22s 
  <button type="button" class="nav" data-a="next" aria-label="Avançar">›</button>
  <div class="info" id="ci"></div>
  <div class="steps" id="steps"></div>
- <span class="keys">← → navegar · F tela cheia · N notas · G slides · B tela preta · P apresentador</span>
+ <span class="keys">← → navegar · F tela cheia · E preencher · N notas · G slides · B tela preta · P apresentador</span>
  <button type="button" data-a="ov">Slides</button>
  <button type="button" data-a="notes">Notas</button>
  <button type="button" data-a="pres">Apresentador</button>
@@ -742,7 +742,8 @@ S.forEach((s,k)=>{if(s.vid)s.art=`assets/v/${s.vid}_lp.jpg`;s.fr=s.fr||0;s.th=s.
 
 /* ---------- navegação ---------- */
 const viewer=document.getElementById('viewer');
-const fit=()=>{const w=viewer.clientWidth,h=viewer.clientHeight,s=Math.min(w/7040,h/960);st.style.transform=`translate(${(w-7040*s)/2}px,${(h-960*s)/2}px) scale(${s})`};
+let FILL=0;try{FILL=+localStorage.getItem('allinFill')||0}catch(e){}
+const fit=()=>{const w=viewer.clientWidth,h=viewer.clientHeight;if(FILL){st.style.transform=`scale(${w/7040},${h/960})`;return}const s=Math.min(w/7040,h/960);st.style.transform=`translate(${(w-7040*s)/2}px,0px) scale(${s})`};
 new ResizeObserver(fit).observe(viewer);fit();
 let cur=-1,step=0,busy=null;
 const $=id=>document.getElementById(id);
@@ -822,7 +823,7 @@ document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return
  if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)){e.preventDefault();next()}
  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
  else if(k==='Home')show(0);else if(k==='End')show(TOT-1);
- else if(k==='f'||k==='F')fs();else if(k==='n'||k==='N')toggleNotes();else if(k==='g'||k==='G')toggleOv();
+ else if(k==='f'||k==='F')fs();else if(k==='e'||k==='E'){FILL=FILL?0:1;try{localStorage.setItem('allinFill',FILL)}catch(e){}fit()}else if(k==='n'||k==='N')toggleNotes();else if(k==='g'||k==='G')toggleOv();
  else if(k==='b'||k==='B'||k==='.')$('black').classList.toggle('on');else if(k==='p'||k==='P')presenter();
  else if(k==='Escape'&&viewer.classList.contains('full')){viewer.classList.remove('full');$('ctl').classList.remove('hide');fit()}});
 viewer.addEventListener('click',e=>{if(e.target.closest('a'))return;next()});
