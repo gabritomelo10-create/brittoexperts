@@ -409,6 +409,7 @@ $("bSab").onclick=()=>location.hash=S.res.sab?"resultado-sabotadores":"teste-sab
 let Q=null;
 function startQuiz(kind){
   if(S.draft&&S.draft.kind===kind) Q=S.draft; else Q={kind,i:0,ans:[]};
+  Q.busy=false;
   S.draft=Q; save(); drawQ(); show("quiz");
 }
 function drawQ(){
@@ -429,11 +430,13 @@ function drawQ(){
   }
 }
 $("qOpts").addEventListener("click",e=>{
-  const b=e.target.closest(".opt"); if(!b||!Q) return;
+  const b=e.target.closest(".opt"); if(!b||!Q||Q.busy) return;
+  Q.busy=true; /* trava o toque duplo: sem isso, dois toques rápidos pulavam uma pergunta */
   const disc=Q.kind==="disc", N=disc?DQ.length:SITEMS.length;
   Q.ans[Q.i]=disc?b.dataset.v:+b.dataset.v;
   [...$("qOpts").children].forEach(x=>x.classList.toggle("sel",x===b));
   setTimeout(()=>{
+    Q.busy=false;
     if(Q.i<N-1){ Q.i++; S.draft=Q; save(); drawQ(); window.scrollTo(0,0); }
     else finish();
   },180);
