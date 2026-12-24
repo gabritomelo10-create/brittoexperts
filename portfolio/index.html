@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portfólio · BRITTO* GROUP</title>
+<meta name="description" content="Marcas, campanhas, palestras, sites e sistemas criados pela BRITTO* GROUP, de Manaus para o mundo.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="BRITTO* GROUP">
+<meta property="og:title" content="Portfólio · BRITTO* GROUP">
+<meta property="og:description" content="Marcas, campanhas, palestras, sites e sistemas criados pela BRITTO*.">
+<meta property="og:url" content="https://gabritomelo10-create.github.io/brittoexperts/portfolio/">
+<meta property="og:image" content="https://gabritomelo10-create.github.io/brittoexperts/img/brand/og-image.jpg">
+<link rel="icon" href="../img/brand/simbolo-limao.svg">
+<link rel="apple-touch-icon" href="../img/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#D7E44B;--lime2:#8EB85A;--coal:#11130F;--coal2:#181b15;--porc:#F4F6F0;--deep:#26392B;--mist:#E3EBCB;--mute:#a7ae9b;--line:rgba(244,246,240,.12);--grad:linear-gradient(120deg,#8EB85A,#D7E44B)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--coal);color:var(--porc);font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.eyebrow{font:600 12px/1 Sora,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.5em;border-radius:99px;background:var(--grad);color:var(--coal);font:700 15px/1 Sora,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(215,228,75,.6)}
+.btn.ghost{background:transparent;color:var(--porc);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--lime)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+/* topo */
+header.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(17,19,15,.72);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+header.top img{height:26px;width:auto}
+header.top nav{display:flex;gap:26px;font:500 14px Manrope}
+header.top nav a{text-decoration:none;color:var(--mute);transition:color .2s}
+header.top nav a:hover{color:var(--porc)}
+header.top .btn{padding:.7em 1.15em;font-size:13px}
+
+/* hero */
+.hero{position:relative;padding:clamp(70px,12vh,140px) 0 clamp(50px,8vh,90px);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,rgba(142,184,90,.28),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .ast{position:absolute;z-index:0;right:-6vw;top:14%;width:min(38vw,480px);opacity:.55;animation:spin 40s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{font-size:clamp(48px,9vw,128px);margin:18px 0 22px;max-width:11ch}
+.hero p.lede{font-size:clamp(17px,1.6vw,21px);color:#d4d9ca;max-width:46ch}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,70px);margin-top:46px}
+.stats div b{display:block;font:800 clamp(34px,4.4vw,56px)/1 Sora;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats div span{font-size:14px;color:var(--mute)}
+
+/* filtros */
+.filters{position:sticky;top:68px;z-index:20;background:linear-gradient(var(--coal) 70%,transparent);padding:18px 0 22px}
+.filters .wrap{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+.filters .wrap::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:.7em 1.2em;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--porc);font:600 14px Sora;cursor:pointer;transition:.2s}
+.chip small{opacity:.55;margin-left:.35em;font-weight:500}
+.chip:hover{border-color:var(--lime)}
+.chip.on{background:var(--lime);border-color:var(--lime);color:var(--coal)}
+
+/* seções */
+section.blk{padding:clamp(50px,8vh,90px) 0}
+.blk-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px;flex-wrap:wrap}
+.blk-head h2{font-size:clamp(32px,4.4vw,58px);margin-top:12px;max-width:16ch}
+.blk-head p{color:var(--mute);max-width:44ch}
+.hide{display:none!important}
+
+/* marcas: janelas de navegador com a página que rola no hover */
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.bc{position:relative;display:flex;flex-direction:column;border-radius:18px;background:var(--coal2);border:1px solid var(--line);overflow:hidden;text-decoration:none;transition:transform .35s,border-color .35s,box-shadow .35s;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.bc:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 70%,#fff 0%);box-shadow:0 30px 60px -30px var(--c)}
+.bc .bar{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#0c0e0a;border-bottom:1px solid var(--line);font:500 11px Manrope;color:var(--mute)}
+.bc .bar i{width:9px;height:9px;border-radius:50%;background:#2c3127}
+.bc .bar i:first-child{background:var(--c)}
+.bc .bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc .view{position:relative;aspect-ratio:4/3.4;overflow:hidden;background:var(--c)}
+.bc .view img{width:100%;height:auto;transition:transform 6s cubic-bezier(.4,0,.2,1)}
+.bc:hover .view img,.bc:focus-visible .view img{transform:translateY(calc(-100% + var(--vh,300px)))}
+.bc .meta{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bc .meta small{font:600 11px Sora;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.bc .meta h3{font-size:22px}
+.bc .meta p{font-size:14px;color:#c3c9b7;flex:1}
+.bc .meta em.go{font:600 13px Sora;margin-top:8px}
+.bc.cta{justify-content:center;align-items:flex-start;padding:30px;background:radial-gradient(circle at 80% 10%,rgba(215,228,75,.18),transparent 60%),var(--deep);min-height:340px}
+.bc.cta h3{font-size:30px;margin:14px 0 10px}
+.bc.cta p{color:var(--mist);margin-bottom:24px}
+
+/* campanhas */
+.camps{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.cp{position:relative;grid-column:span 4;border-radius:20px;overflow:hidden;min-height:420px;text-decoration:none;display:flex;align-items:flex-end;isolation:isolate}
+.cp:nth-child(1),.cp:nth-child(2){grid-column:span 6;min-height:480px}
+.cp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cp:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(10,12,9,.92))}
+.cp:hover img{transform:scale(1.06)}
+.cp .in{padding:26px}
+.cp small{font:600 11px Sora;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.cp h3{font-size:clamp(24px,2.4vw,32px);margin:8px 0}
+.cp p{color:#d4d9ca;font-size:15px;max-width:40ch}
+.cp .go{display:inline-block;margin-top:14px;font:600 13px Sora;color:var(--lime);transform:translateX(-6px);opacity:0;transition:.3s}
+.cp:hover .go{opacity:1;transform:none}
+
+/* palestras */
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.dk{display:block;width:100%;position:relative;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.dk .scr{display:block;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 0 0 1px var(--line),0 24px 50px -30px #000;transition:transform .35s,box-shadow .35s}
+.dk:hover .scr{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 0 0 2px var(--lime),0 30px 60px -30px rgba(215,228,75,.5)}
+.dk .scr img{width:100%;height:100%;object-fit:cover}
+.dk .scr b{position:absolute;right:10px;bottom:10px;background:rgba(17,19,15,.8);padding:.35em .7em;border-radius:99px;font:600 12px Sora;color:var(--lime)}
+.dk h3{font-size:19px;margin:16px 0 4px}
+.dk p{font-size:14px;color:var(--mute)}
+
+/* experts */
+.experts{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+.ex{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--deep)}
+.ex img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .4s,transform .6s}
+.ex:hover img{filter:none;transform:scale(1.05)}
+.ex span{position:absolute;inset:auto 0 0 0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(10,12,9,.92));font-size:12px;line-height:1.3;color:#d4d9ca}
+.ex span b{display:block;font:600 13px Sora;color:var(--porc)}
+.ex.more{display:flex;align-items:center;justify-content:center;text-align:center;font:700 15px Sora;background:var(--grad);color:var(--coal);padding:12px}
+
+/* sites e sistemas */
+.sys{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.sy{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--coal2);transition:border-color .3s,transform .3s}
+.sy:hover{border-color:var(--lime);transform:translateY(-4px)}
+.sy i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(215,228,75,.12);font-style:normal;font-size:22px;margin-bottom:16px}
+.sy h3{font-size:18px;margin-bottom:6px}
+.sy p{font-size:14px;color:var(--mute)}
+.sy.cta{background:var(--grad);color:var(--coal);text-decoration:none;display:flex;flex-direction:column;justify-content:center}.sy.cta p{color:#26392B}
+
+/* chamada final */
+.final{margin:40px auto 80px;border-radius:28px;padding:clamp(36px,6vw,80px);background:radial-gradient(circle at 85% 0,rgba(215,228,75,.25),transparent 55%),var(--deep);display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+.final h2{font-size:clamp(34px,4.6vw,62px)}
+.final p{color:var(--mist);margin:16px 0 28px;max-width:44ch}
+.final .btns{display:flex;gap:12px;flex-wrap:wrap}
+.final img{width:100%;max-width:360px;justify-self:center;border-radius:20px}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:22px;width:auto}
+footer a{color:var(--porc)}
+
+/* visualizador */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,9,7,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:4vh 4vw;gap:18px}
+.lb.on{display:flex}
+.lb .lbi{position:relative;width:min(1200px,100%);flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.lb .lbi img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 30px 80px -20px #000;object-fit:contain}
+.lb .cap{text-align:center}
+.lb .cap b{font:700 20px Sora;display:block}
+.lb .cap small{color:var(--mute)}
+.lb .nav{display:flex;gap:12px;align-items:center}
+.lb .nav span{font:600 14px Sora;min-width:70px;text-align:center}
+.rb{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--coal2);color:var(--porc);font:700 20px Sora;cursor:pointer}
+.rb:hover{border-color:var(--lime);color:var(--lime)}
+.lb .x{position:absolute;top:18px;right:18px}
+.lb .lnk{font:600 14px Sora;color:var(--lime)}
+
+/* revelação */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (hover:none){.h-m{display:none}}
+@media (max-width:860px){
+  .bc .view{aspect-ratio:16/10}
+  header.top nav{display:none}
+  .cp,.cp:nth-child(1),.cp:nth-child(2){grid-column:span 12;min-height:380px}
+  .final{grid-template-columns:1fr}
+  .final img{display:none}
+  .hero .ast{opacity:.35;width:70vw;right:-25vw}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="../" aria-label="BRITTO* GROUP, página inicial"><img src="../img/brand/principal-limao.svg" alt="BRITTO* GROUP"></a>
+    <nav aria-label="Seções do portfólio">
+      <a href="#marcas">Marcas</a><a href="#campanhas">Campanhas</a><a href="#palestras">Palestras</a><a href="#experts">Experts</a><a href="#sistemas">Sites e sistemas</a>
+    </nav>
+    <a class="btn" data-wa="Olá! Vi o portfólio da BRITTO* e quero conversar sobre um projeto." href="#">Quero um projeto</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <img class="ast" src="../img/brand/simbolo-limao.svg" alt="" aria-hidden="true">
+  <div class="wrap">
+    <p class="eyebrow">Portfólio BRITTO* GROUP</p>
+    <h1>O que a gente já <em>colocou no mundo.</em></h1>
+    <p class="lede">Marcas criadas do zero, campanhas que a cidade lembrou, palestras que subiram ao palco e sistemas que fazem o negócio rodar. Tudo feito em Manaus, para clientes no Brasil e fora dele.</p>
+    <div class="stats">
+      <div><b data-n="50" data-p="+">+50</b><span>experts levados ao palco</span></div>
+      <div><b id="nMarcas">8</b><span>marcas com página no ar</span></div>
+      <div><b>4</b><span>países: Brasil, Japão, EUA e Portugal</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="filters" role="toolbar" aria-label="Filtrar o portfólio">
+  <div class="wrap" id="chips"></div>
+</div>
+
+<section class="blk" id="marcas" data-cat="marcas">
+  <div class="wrap">
+    <div class="blk-head rv">
+      <div><p class="eyebrow">Branding e rebranding</p><h2>Marcas com <em>página no ar.</em></h2></div>
+      <p><span class="h-m">Passe o mouse para a página rolar.</span> Toque para abrir a marca e ver o guia, as aplicações e o site.</p>
+    </div>
+    <div class="brands" id="brands"></div>
+  </div>
+</section>
+
+<section class="blk" id="campanhas" data-cat="campanhas">
+  <div class="wrap">
+    <div class="blk-head rv">
+      <div><p class="eyebrow">Design e motion</p><h2>Campanhas que <em>contam história.</em></h2></div>
+      <p>Do conceito às peças: cada campanha tem uma página com o caso completo.</p>
+    </div>
+    <div class="camps" id="camps"></div>
+  </div>
+</section>
+
+<section class="blk" id="palestras" data-cat="palestras">
+  <div class="wrap">
+    <div class="blk-head rv">
+      <div><p class="eyebrow">Palestras, pitches e apresentações</p><h2>Capas que já <em>subiram ao palco.</em></h2></div>
+      <p>Toque numa apresentação para passar os slides.</p>
+    </div>
+    <div class="decks" id="decks"></div>
+  </div>
+</section>
+
+<section class="blk" id="experts" data-cat="palestras">
+  <div class="wrap">
+    <div class="blk-head rv">
+      <div><p class="eyebrow">Experts BRITTO*</p><h2>Gente que já <em>decolou com a gente.</em></h2></div>
+      <p>Empresários, médicos, chefs, advogados e mentores que a BRITTO* preparou para o palco e para o mercado.</p>
+    </div>
+    <div class="experts" id="experts-g"></div>
+  </div>
+</section>
+
+<section class="blk" id="sistemas" data-cat="sistemas">
+  <div class="wrap">
+    <div class="blk-head rv">
+      <div><p class="eyebrow">Sites e sistemas</p><h2>Tecnologia que faz o <em>negócio rodar.</em></h2></div>
+      <p>Sites, agendas, CRMs e plataformas feitos sob medida, prontos para o celular.</p>
+    </div>
+    <div class="sys" id="sys"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="final rv">
+    <div>
+      <p class="eyebrow">Próximo case</p>
+      <h2>A próxima marca deste portfólio <em>pode ser a sua.</em></h2>
+      <p>Marca, campanha, palestra ou sistema: a gente começa entendendo o seu negócio e entrega pronto para o mundo ver.</p>
+      <div class="btns">
+        <a class="btn" data-wa="Olá! Vi o portfólio da BRITTO* e quero que o próximo case seja o meu." href="#">Falar no WhatsApp →</a>
+        <a class="btn ghost" href="../">Conhecer a BRITTO*</a>
+      </div>
+    </div>
+    <img src="../img/brand/asterisco-pedestal.webp" alt="Asterisco da BRITTO* em 3D sobre um pedestal" loading="lazy">
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="../img/brand/principal-clara.svg" alt="BRITTO* GROUP">
+    <span>Manaus, Amazonas · <a href="https://instagram.com/britto.group" target="_blank" rel="noopener">@britto.group</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visualizador">
+  <button class="rb x" id="lbX" aria-label="Fechar">×</button>
+  <div class="lbi"><img id="lbImg" alt=""></div>
+  <div class="cap"><b id="lbT"></b><small id="lbS"></small></div>
+  <div class="nav"><button class="rb" id="lbP" aria-label="Anterior">←</button><span id="lbN"></span><button class="rb" id="lbN2" aria-label="Próximo">→</button></div>
+  <a class="lnk" id="lbL" target="_blank" rel="noopener" hidden>Abrir a página ↗</a>
+</div>
+
+<script>
+(function(){
+var IMG="../img/", WA="5592991218255";
+var MARCAS=[
+ {t:"Suysei",k:"Restaurante japonês",c:"#BC1621",pg:"page-suysei",u:"https://gabritomelo10-create.github.io/suysei/",d:"Do manifesto à lenda da carpa: uma travessia do Japão ao Brasil virou marca, com selo, paleta, pattern e aplicações.",gal:["suysei-1","suysei-2","suysei-3","suysei-4"],caps:["Fachada","Sacola take away","Cardápio","Dólmã"]},
+ {t:"AVRA",k:"Incorporadora · Boa Vista",c:"#263B32",pg:"page-avra",u:"https://gabritomelo10-create.github.io/avra/",d:"Nome, conceito e assinatura de uma incorporadora de alto padrão, com o pattern BR20 e um guia interativo.",gal:["avra-1","avra-2","avra-3","avra-4"],caps:["Pavilhão de vendas","Recepção","Portfólio","Placa de obra"]},
+ {t:"AnMar Lovers",k:"Love store",c:"#880D1B",pg:"page-anmarlovers",u:"https://gabritomelo10-create.github.io/anmarlovers/",d:"Do primeiro traço do coração à cereja que vira o “O” de LOVERS: brandbook, estúdio 3D e kit com 80 peças.",gal:["anmar-1","anmar-2","anmar-3","anmar-4"],caps:["Letreiro","Presente","Loja","Cartão"]},
+ {t:"Clínica AnMar",k:"Saúde da mulher · rebranding",c:"#8a6a52",pg:"page-clinicaanmar",u:"https://gabritomelo10-create.github.io/clinicaanmar/",d:"Monograma, tipografia e papelaria com a assinatura Plenitude."},
+ {t:"VÍDERA",k:"Publicidade · produtora",c:"#4a2370",pg:"page-videra",u:"https://gabritomelo10-create.github.io/clinicaanmar/videra/",d:"O degradê laranja-roxo que atravessa as letras e um sistema de papelaria, crachás e brindes."},
+ {t:"All In Hub",k:"Hub de negócios · rebranding",c:"#1f5a36",pg:"page-allinhub",u:"https://gabritomelo10-create.github.io/suysei/allinhub/",d:"Monograma AH, brandbook e sinalização do espaço."},
+ {t:"All In Consultoria",k:"Consultoria · rebranding",c:"#7a5c1e",pg:"page-allincons",u:"https://gabritomelo10-create.github.io/anmarlovers/allin-consultoria/",d:"Símbolo, logotipo, aplicações e templates para o time."},
+ {t:"All In Educação",k:"Educação · identidade",c:"#24406b",pg:"page-allin",u:"https://gabritomelo10-create.github.io/avra/allin/",d:"Brasão, tipografia e aplicações em apostilas, plataforma e materiais."}
+];
+var CAMPS=[
+ {t:"Denizard Rivail",k:"Escola · Matrículas 2027",img:"design/q-denizard.webp",u:"https://gabritomelo10-create.github.io/suysei/denizard/",d:"Uma escola que precisava ser lembrada pela cidade inteira na abertura das matrículas."},
+ {t:"Encontro da Fé Reformada",k:"Evento · 25 anos",img:"design/efr-25anos.webp",u:"https://gabritomelo10-create.github.io/avra/efr25/",d:"25 anos celebrados sem perder a história de cada edição."},
+ {t:"Noël Sucré",k:"TT Ateliê Sucré · Natal",img:"design/q-noel.webp",u:"https://gabritomelo10-create.github.io/clinicaanmar/noel/",d:"Um Natal com cara de presente desejado para o ateliê da Tetê."},
+ {t:"LIORA",k:"Chef João Batista · geleias",img:"design/q-liora.webp",u:"https://gabritomelo10-create.github.io/altavista/liora/",d:"As geleias artesanais do Chef João Batista viraram uma marca premium."},
+ {t:"Editora Waymaker",k:"Educação · coleção de livros",img:"design/waymaker-livros.webp",u:"https://editorawaymaker.com.br/",d:"Livros que levam educação para a vida e que as crianças querem abrir."}
+];
+function seq(n,k){var a=[];for(var i=1;i<=k;i++)a.push("slides/"+n+"-"+i+".webp");return a}
+var DECKS=[
+ {t:"Rodrigo Omena",k:"Palestra · A nova advocacia: quem não vende, desaparece",imgs:["capas/omena.webp"].concat(seq("omena",9).slice(1))},
+ {t:"Carol, já escovou os dentes?",k:"Pitch · Editora Waymaker para escolas e órgãos públicos",imgs:seq("carol",8)},
+ {t:"Olha o Trânsito!",k:"Pitch · Editora Waymaker, educação no trânsito",imgs:seq("transito",8)},
+ {t:"+Proteção",k:"Apresentação comercial · segurança contra incêndio",imgs:["capas/protecao.webp"]},
+ {t:"MLP Law",k:"Apresentação comercial · advocacia",imgs:["capas/mlplaw.webp"]}
+];
+var EXPERTS=[["Ícaro Gaspar","CEO All In Consultoria","icaro-gaspar"],["Djalma Neto","Sushi Ponta Negra","djalma-neto"],["Luiz Eduardo Leal","RUMO MKT · FCDL Amazonas","luiz-eduardo-leal"],["Rafael Amorim","CSO Pará Cabos","rafael-amorim"],["Ricardo Feitoza","Mr. Feitoza Barbearia","ricardo-feitoza"],["Marcus Evangelista","Exithus Consultoria","marcus-evangelista"],["Roberta Gaspar","Mentora All In Club","roberta-gaspar"],["Luis Cunha","CSO All In Consultoria","luis-cunha"],["Morgana Leal","Marca pessoal","morgana-leal"],["Alberto Martin","Linguagem de Influência","alberto-martin"],["Robin Rodriguez","La Vaca Negra","robin-rodriguez"],["Dr. Angelo Pagotto","Avaliação Metabólica 360°","angelo-pagotto"],["Tetê Gomes","TT Ateliê Sucré","tete-gomes"],["Tetsuo Takeno","Chef · Suysei","tetsuo-takeno"],["Dra. Marina Pagotto","AnMar Lovers","marina-pagotto"],["Deucilene Carvalho","Farmácia Artesã","deucilene-carvalho"],["Chef João Batista","Liora","joao-batista"],["Angel Davis","Método PDV","angel"],["Rodrigo Omena","A Nova Advocacia","rodrigo-omena"],["Jacqueline Guedes","ENPOWER","jacqueline-guedes"],["Raquel Cabral","Founder VÍDERA","raquel-cabral"],["Dra. Alana Oliveira","Harmonização facial","alana-oliveira"],["Fábio Castello","VX Consultoria","fabio-castello"]];
+var SYS=[["🌐","Sites de alto nível","Rápidos, bonitos e feitos primeiro para o celular."],["📅","Agendamentos","Agenda online ligada ao WhatsApp, sem troca de mensagens."],["🎯","CRM","Cada contato vira lead, com funil e lembretes."],["📊","Gestão","Os números do negócio ao vivo, num painel só."],["🎓","Plataforma de ensino","Cursos, aulas e área de membros."],["💳","Pagamentos","Pix, cartão e assinatura recorrente."],["🪄","Realidade aumentada","Livros, embalagens e eventos que ganham vida na câmera."]];
+
+function el(h){var d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function wa(m){return "https://wa.me/"+WA+"?text="+encodeURIComponent(m)}
+
+var B=document.getElementById("brands");
+MARCAS.forEach(function(m,i){
+  var a=el('<button type="button" class="bc rv" style="--c:'+m.c+'"><span class="bar"><i></i><i></i><i></i><span>'+esc(m.t.toLowerCase())+' · página da marca</span></span><span class="view"><img src="'+IMG+'marcas/'+m.pg+'.webp" alt="Página da marca '+esc(m.t)+'" loading="lazy"></span><span class="meta"><small>'+esc(m.k)+'</small><h3>'+esc(m.t)+'</h3><p>'+esc(m.d)+'</p><em class="go">'+(m.gal?'Ver aplicações e página ↗':'Abrir a página ↗')+'</em></span></button>');
+  a.onclick=function(){ if(m.gal)openLb(m.gal.map(function(g){return "marcas/"+g+".webp"}),m.t,m.caps,m.u); else window.open(m.u,"_blank","noopener") };
+  B.appendChild(a);
+});
+B.appendChild(el('<div class="bc cta rv"><p class="eyebrow">Próximo case</p><h3>A sua marca</h3><p>Imersão, moodboard, identidade, desdobramentos e guia de marca, como nos cases ao lado.</p><a class="btn" href="'+wa("Olá! Quero criar (ou renovar) a minha marca com a BRITTO*.")+'" target="_blank" rel="noopener">Quero a minha marca →</a></div>'));
+document.getElementById("nMarcas").textContent=MARCAS.length;
+function setVh(){document.querySelectorAll(".bc .view").forEach(function(v){v.parentNode.style.setProperty("--vh",v.clientHeight+"px")})}
+addEventListener("resize",setVh);addEventListener("load",setVh);
+
+var C=document.getElementById("camps");
+CAMPS.forEach(function(c){C.appendChild(el('<a class="cp rv" href="'+c.u+'" target="_blank" rel="noopener"><img src="'+IMG+c.img+'" alt="'+esc(c.t)+'" loading="lazy"><span class="in"><small>'+esc(c.k)+'</small><h3>'+esc(c.t)+'</h3><p>'+esc(c.d)+'</p><span class="go">Ver a campanha completa ↗</span></span></a>'))});
+
+var D=document.getElementById("decks");
+DECKS.forEach(function(d){var b=el('<button type="button" class="dk rv"><span class="scr"><img src="'+IMG+d.imgs[0]+'" alt="Capa: '+esc(d.t)+'" loading="lazy"><b>'+(d.imgs.length>1?'▶ '+d.imgs.length+' slides':'Capa')+'</b></span><h3>'+esc(d.t)+'</h3><p>'+esc(d.k)+'</p></button>');b.onclick=function(){openLb(d.imgs,d.t,null,null,d.k)};D.appendChild(b)});
+
+var E=document.getElementById("experts-g");
+EXPERTS.forEach(function(x){E.appendChild(el('<figure class="ex rv"><img src="'+IMG+'palestrantes/'+x[2]+'.jpg" alt="'+esc(x[0])+'" loading="lazy"><span><b>'+esc(x[0])+'</b>'+esc(x[1])+'</span></figure>'))});
+E.appendChild(el('<a class="ex more rv" href="'+wa("Olá! Quero ser o próximo expert BRITTO*.")+'" target="_blank" rel="noopener">+ de 50 experts.<br>O próximo é você →</a>'));
+
+var S=document.getElementById("sys");
+SYS.forEach(function(s){S.appendChild(el('<div class="sy rv"><i aria-hidden="true">'+s[0]+'</i><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p></div>'))});
+S.appendChild(el('<a class="sy cta rv" href="'+wa("Olá! Quero um site ou sistema feito pela BRITTO*.")+'" target="_blank" rel="noopener"><h3>O seu sistema →</h3><p>Conta o que o seu negócio precisa e a gente desenha a solução.</p></a>'));
+
+document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa(a.getAttribute("data-wa"));a.target="_blank";a.rel="noopener"});
+
+/* filtros */
+var CATS=[["todos","Todos",MARCAS.length+CAMPS.length+DECKS.length+SYS.length],["marcas","Marcas",MARCAS.length],["campanhas","Campanhas",CAMPS.length],["palestras","Palestras e experts",DECKS.length+EXPERTS.length],["sistemas","Sites e sistemas",SYS.length]];
+var CH=document.getElementById("chips");
+CATS.forEach(function(c,i){var b=el('<button type="button" class="chip'+(i?'':' on')+'" aria-pressed="'+(!i)+'">'+c[1]+'<small>'+c[2]+'</small></button>');b.onclick=function(){
+  CH.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");
+  document.querySelectorAll("section.blk").forEach(function(s){s.classList.toggle("hide",c[0]!=="todos"&&s.dataset.cat!==c[0])});
+  setVh();var t=document.querySelector("section.blk:not(.hide)");if(t)scrollTo({top:t.offsetTop-150,behavior:"smooth"});
+};CH.appendChild(b)});
+
+/* visualizador */
+var LB=document.getElementById("lb"),LI=document.getElementById("lbImg"),LT=document.getElementById("lbT"),LS=document.getElementById("lbS"),LN=document.getElementById("lbN"),LL=document.getElementById("lbL"),cur=[],ci=0,caps=null,sub="",last=null;
+function show(){LI.src=IMG+cur[ci];LI.alt=LT.textContent+(caps?" · "+caps[ci]:"");LS.textContent=caps?caps[ci]:sub;LN.textContent=(ci+1)+" / "+cur.length;document.getElementById("lbP").style.visibility=document.getElementById("lbN2").style.visibility=cur.length>1?"visible":"hidden"}
+function openLb(imgs,t,cp,url,s){last=document.activeElement;cur=imgs;ci=0;caps=cp;sub=s||"";LT.textContent=t;if(url){LL.href=url;LL.hidden=false}else LL.hidden=true;show();LB.classList.add("on");document.body.style.overflow="hidden";document.getElementById("lbX").focus()}
+function close(){LB.classList.remove("on");document.body.style.overflow="";if(last)last.focus()}
+function go(d){ci=(ci+d+cur.length)%cur.length;show()}
+document.getElementById("lbX").onclick=close;document.getElementById("lbP").onclick=function(){go(-1)};document.getElementById("lbN2").onclick=function(){go(1)};
+LB.addEventListener("click",function(e){if(e.target===LB||e.target.classList.contains("lbi"))close()});
+addEventListener("keydown",function(e){if(!LB.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+var sx=null;LB.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});LB.addEventListener("touchend",function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)go(dx<0?1:-1)});
+
+/* revelação no scroll */
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=e.target,k=[].indexOf.call(n.parentNode.children,n)%6;n.style.transitionDelay=(k*70)+"ms";n.classList.add("in");io.unobserve(n)}})},{rootMargin:"0px 0px -8% 0px"}):null;
+document.querySelectorAll(".rv").forEach(function(n){io?io.observe(n):n.classList.add("in")});
+})();
+</script>
+</body>
+</html>
