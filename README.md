@@ -64,7 +64,7 @@ Quatro painéis com cenas animadas em CSS (palestra, pitch, abertura/convenção
 
 ## Portfólio
 
-`portfolio/` é a página de portfólio da BRITTO* GROUP: marcas com página no ar (a captura rola no hover e, nas que têm, abre as aplicações), campanhas, palestras com os slides num visualizador, experts e sites e sistemas, com filtros por categoria. Os dados ficam no próprio `index.html` (listas `MARCAS`, `CAMPS`, `DECKS`, `EXPERTS`, `SYS`) e as imagens vêm de `img/`. O menu do site tem o link **Portfólio**.
+`portfolio/` é o portfólio de eventos da BRITTO* GROUP: abre com os vídeos dos eventos (ALL IN Hub, São Paulo e Arena da Amazônia, tocados pelo player do Google Drive; cada arquivo precisa estar como "qualquer pessoa com o link"), seguidos de marcas com página no ar (a captura rola no hover e, nas que têm, abre as aplicações), campanhas, palestras com os slides num visualizador, experts e sites e sistemas, com filtros por categoria. Os dados ficam no próprio `index.html` (listas `EVENTOS`, `MARCAS`, `CAMPS`, `DECKS`, `EXPERTS`, `SYS`) e as imagens vêm de `img/`. O menu do site tem o link **Portfólio**.
 
 ## Rodar localmente
 
