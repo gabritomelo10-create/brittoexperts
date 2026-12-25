@@ -62,6 +62,10 @@ Quatro painéis com cenas animadas em CSS (palestra, pitch, abertura/convenção
 
 `proposta/milevinte/` é a proposta de identidade corporativa da Mil & Vinte Logística, no mesmo padrão: 7 blocos sem abas, com a rede de pontos de contato na abertura, a logo atual deles, um caminhão da marca rodando pela cidade, as 4 semanas, as 6 frentes de entrega, a ancoragem R$ 28.000 → R$ 10.000 (10x R$ 1.000) e o Guardião da Marca. Abra em `/proposta/milevinte/`.
 
+## Portfólio
+
+`portfolio/` é o portfólio de eventos da BRITTO* GROUP: abre com os vídeos dos eventos (ALL IN Hub, São Paulo e Arena da Amazônia, tocados pelo player do Google Drive; cada arquivo precisa estar como "qualquer pessoa com o link"), seguidos de marcas com página no ar (a captura rola no hover e, nas que têm, abre as aplicações), campanhas, palestras com os slides num visualizador, experts e sites e sistemas, com filtros por categoria. Os dados ficam no próprio `index.html` (listas `EVENTOS`, `MARCAS`, `CAMPS`, `DECKS`, `EXPERTS`, `SYS`) e as imagens vêm de `img/`. O menu do site tem o link **Portfólio**.
+
 ## Rodar localmente
 
 ```bash
