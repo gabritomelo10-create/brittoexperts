@@ -56,7 +56,7 @@ Quatro painéis com cenas animadas em CSS (palestra, pitch, abertura/convenção
 
 `proposta/otorhinus/` é a proposta interativa do rebranding do ecossistema Otorhinus (Dr. Jandrio Campos, Dra. Mônica Pinheiro e Otorhinus Manaus). A página segue o Guia de Identidade Visual BRITTO* GROUP (vol. 02): paleta Limão, Carvão, Porcelana, Verde profundo e Névoa verde, Sora + Manrope, logo vetorial em `img/britto-group.svg` e fundos tirados dos renders do guia em `img/`. CSS e JS ficam no próprio `index.html`. Abra em `/proposta/otorhinus/`. Ela não aparece em buscadores (`noindex`).
 
-`proposta/cynthia/` é a proposta de design mensal da Dra. Cynthia Cardoso (R$ 4.500/mês): 8 posts, edição de 4 vídeos gravados por ela, 1 ensaio fotográfico e 1 reunião estratégica por mês, com o site como opcional. Foi pensada primeiro para o celular. Abra em `/proposta/cynthia/`.
+`proposta/cynthia/` é a proposta de design mensal da Dra. Cynthia Cardoso (R$ 4.500/mês): 8 posts, ideias, roteiros e edição de 4 vídeos gravados por ela (o formato dela que viraliza), 1 ensaio fotográfico e 1 reunião estratégica por mês, com o site como opcional. Foi pensada primeiro para o celular. Abra em `/proposta/cynthia/`.
 
 `proposta/waymaker/` é a proposta de realidade aumentada da Editora WayMaker, no mesmo padrão: 6 blocos, sem abas, com um livro em CSS que ganha vida (demonstração de abrir, apontar a câmera e ver o 3D saltar) e um seletor de pacotes (1 a 20 experiências) que mostra o total, o valor por experiência e a economia sobre o avulso. Abra em `/proposta/waymaker/`.
 
