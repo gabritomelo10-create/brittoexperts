@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portfólio de vídeos · BRITTO* GROUP</title>
+<meta name="description" content="Vídeos feitos pela BRITTO* GROUP: filmes de evento em 4K, do ALL IN Hub à Arena da Amazônia.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="BRITTO* GROUP">
+<meta property="og:title" content="Portfólio de vídeos · BRITTO* GROUP">
+<meta property="og:description" content="Filmes de evento em 4K feitos pela BRITTO*: ALL IN Hub, Imersão Alta Performance em São Paulo e Arena da Amazônia.">
+<meta property="og:url" content="https://gabritomelo10-create.github.io/brittoexperts/portfolio/">
+<meta property="og:image" content="https://gabritomelo10-create.github.io/brittoexperts/img/portfolio/video-03-arena-da-amazonia.webp">
+<link rel="icon" href="../img/brand/simbolo-limao.svg">
+<link rel="apple-touch-icon" href="../img/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#D7E44B;--lime2:#8EB85A;--coal:#11130F;--coal2:#181b15;--porc:#F4F6F0;--deep:#26392B;--mist:#E3EBCB;--mute:#a7ae9b;--line:rgba(244,246,240,.12);--grad:linear-gradient(120deg,#8EB85A,#D7E44B)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--coal);color:var(--porc);font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:Sora,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{width:min(1280px,92vw);margin:0 auto}
+.eyebrow{font:600 12px/1 Sora,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.5em;border-radius:99px;background:var(--grad);color:var(--coal);font:700 15px/1 Sora,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(215,228,75,.6)}
+.btn.ghost{background:rgba(17,19,15,.35);color:var(--porc);box-shadow:inset 0 0 0 1.5px rgba(244,246,240,.35);backdrop-filter:blur(6px)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--lime)}
+.btn .tri{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+/* topo */
+header.top{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.top.solid{background:rgba(17,19,15,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+header.top img{height:26px;width:auto}
+header.top nav{display:flex;gap:28px;font:500 14px Manrope}
+header.top nav a{text-decoration:none;color:#d4d9ca;transition:color .2s}
+header.top nav a:hover{color:var(--lime)}
+header.top .btn{padding:.7em 1.15em;font-size:13px}
+@media (max-width:760px){header.top nav{display:none}}
+
+/* hero: o filme em destaque ocupa a tela */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.18) translate(-2%,-1%)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(17,19,15,.55),rgba(17,19,15,.1) 30%,rgba(17,19,15,.55) 62%,var(--coal) 98%),radial-gradient(ellipse at 20% 90%,rgba(38,57,43,.7),transparent 60%)}
+.hero .bars{position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.hero .wrap{padding:0 0 clamp(48px,9vh,110px)}
+.hero h1{font-size:clamp(46px,8.6vw,132px);margin:18px 0 22px;max-width:12ch}
+.hero p.lede{font-size:clamp(17px,1.6vw,21px);color:#e3e7da;max-width:48ch}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.rec{display:inline-flex;align-items:center;gap:.6em;font:600 12px Sora;letter-spacing:.18em;text-transform:uppercase;color:var(--porc)}
+.rec i{width:9px;height:9px;border-radius:50%;background:#ff4b3a;box-shadow:0 0 12px #ff4b3a;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.scroll{position:absolute;right:4vw;bottom:clamp(48px,9vh,110px);writing-mode:vertical-rl;font:600 11px Sora;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+.scroll:after{content:"";display:inline-block;width:1px;height:60px;margin-top:14px;background:linear-gradient(var(--lime),transparent)}
+@media (max-width:760px){.scroll{display:none}}
+
+/* números */
+.stats{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,80px);padding:clamp(30px,5vh,60px) 0;border-bottom:1px solid var(--line)}
+.stats div b{display:block;font:800 clamp(34px,4.4vw,56px)/1 Sora;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats div span{font-size:14px;color:var(--mute)}
+
+/* filmes */
+section.blk{padding:clamp(60px,10vh,120px) 0}
+.blk-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.blk-head h2{font-size:clamp(34px,4.8vw,64px);margin-top:12px;max-width:15ch}
+.blk-head p{color:var(--mute);max-width:42ch}
+.films{display:flex;flex-direction:column;gap:clamp(60px,9vh,110px)}
+.film{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(26px,4vw,60px);align-items:center}
+.film:nth-child(even){grid-template-columns:1fr 1.55fr}
+.film:nth-child(even) .scr{order:2}
+.scr{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:22px;overflow:hidden;cursor:pointer;background:var(--deep);box-shadow:0 0 0 1px var(--line),0 50px 90px -45px #000;isolation:isolate;text-align:left}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .6s}
+.scr:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgba(10,12,9,.75))}
+.scr:hover img{transform:scale(1.05)}
+.scr .play{position:absolute;left:50%;top:50%;width:clamp(70px,7vw,104px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:var(--grad);display:grid;place-items:center;animation:pulse 2.4s infinite;transition:transform .3s}
+.scr:hover .play{transform:translate(-50%,-50%) scale(1.1)}
+.scr .play:before{content:"";margin-left:9%;border-left:clamp(20px,2vw,30px) solid var(--coal);border-top:clamp(12px,1.2vw,18px) solid transparent;border-bottom:clamp(12px,1.2vw,18px) solid transparent}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(215,228,75,.55)}70%{box-shadow:0 0 0 24px rgba(215,228,75,0)}100%{box-shadow:0 0 0 0 rgba(215,228,75,0)}}
+.scr .tags{position:absolute;top:16px;left:16px;display:flex;gap:8px}
+.scr .tags span{padding:.4em .8em;border-radius:99px;background:rgba(17,19,15,.72);font:600 12px Sora;color:var(--porc);backdrop-filter:blur(6px)}
+.scr .tags span.k{background:var(--lime);color:var(--coal)}
+.scr .tc{position:absolute;right:18px;bottom:14px;font:600 12px Sora;letter-spacing:.12em;color:rgba(244,246,240,.75)}
+.info .num{font:800 clamp(80px,10vw,150px)/.8 Sora;color:transparent;-webkit-text-stroke:1.5px rgba(215,228,75,.5);display:block;margin-bottom:18px}
+.info h3{font-size:clamp(28px,3.4vw,46px);margin:12px 0 14px}
+.info p{color:#c9cfbd;max-width:40ch}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:22px 0 26px;font-size:14px}
+.info dt{color:var(--mute)}.info dd{color:var(--porc);font-weight:600}
+.info .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.info .alt{font:600 13px Sora;color:var(--mute);text-decoration:none}
+.info .alt:hover{color:var(--lime)}
+@media (max-width:900px){.film,.film:nth-child(even){grid-template-columns:1fr}.film:nth-child(even) .scr{order:0}.info .num{font-size:72px}}
+
+/* faixa de rolo */
+.strip{display:flex;gap:14px;overflow:hidden;padding:30px 0;border-block:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.strip .rl{display:flex;gap:14px;flex:none;animation:roll 40s linear infinite}
+.strip img{width:clamp(220px,24vw,340px);aspect-ratio:16/9;object-fit:cover;border-radius:12px;filter:saturate(.8) brightness(.85)}
+@keyframes roll{to{transform:translateX(calc(-100% - 14px))}}
+@media (prefers-reduced-motion:reduce){.strip .rl,.hero .bg{animation:none}}
+
+/* o que filmamos */
+.what{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.wh{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--coal2);transition:border-color .3s,transform .3s}
+.wh:hover{border-color:var(--lime);transform:translateY(-4px)}
+.wh i{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(215,228,75,.12);font-style:normal;font-size:22px;margin-bottom:18px}
+.wh h3{font-size:19px;margin-bottom:8px}
+.wh p{font-size:14px;color:var(--mute)}
+
+/* chamada final */
+.final{margin:20px auto 90px;border-radius:28px;padding:clamp(36px,6vw,80px);background:radial-gradient(circle at 85% 0,rgba(215,228,75,.25),transparent 55%),var(--deep);display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+.final h2{font-size:clamp(34px,4.6vw,62px)}
+.final p{color:var(--mist);margin:16px 0 28px;max-width:44ch}
+.final .btns{display:flex;gap:12px;flex-wrap:wrap}
+.final img{width:100%;max-width:360px;justify-self:center;border-radius:20px}
+@media (max-width:860px){.final{grid-template-columns:1fr}.final img{max-width:240px}}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:22px;width:auto}
+footer a{color:var(--porc)}
+
+/* sala de cinema */
+.th{position:fixed;inset:0;z-index:100;background:rgba(6,7,5,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:3vh 4vw;gap:16px}
+.th.on{display:flex}
+.th .box{position:relative;width:min(1400px,100%,calc((100vh - 170px)*16/9));aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 40px 120px -30px rgba(215,228,75,.25)}
+.th iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.th .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font:600 14px Sora;pointer-events:none}
+.th .bar{width:min(1400px,100%);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.th .bar b{font:700 clamp(18px,2vw,24px) Sora}.th .bar small{display:block;color:var(--mute);font-size:13px}
+.th .ctr{display:flex;gap:10px;align-items:center}
+.rb{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:rgba(17,19,15,.6);color:var(--porc);font:600 18px Sora;cursor:pointer;display:grid;place-items:center;text-decoration:none}
+.rb:hover{border-color:var(--lime);color:var(--lime)}
+.th .x{position:absolute;top:18px;right:18px}
+
+/* revelação */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="../" aria-label="BRITTO* GROUP, página inicial"><img src="../img/brand/principal-limao.svg" alt="BRITTO* GROUP"></a>
+    <nav aria-label="Seções do portfólio"><a href="#filmes">Filmes</a><a href="#o-que">O que filmamos</a><a href="#contato">Contato</a></nav>
+    <a class="btn" data-wa="Olá! Vi o portfólio de vídeos da BRITTO* e quero um vídeo para o meu evento." href="#">Quero um vídeo</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <img class="bg" id="heroBg" src="../img/portfolio/video-03-arena-da-amazonia.webp" alt="">
+  <div class="bars" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="rec"><i aria-hidden="true"></i>Portfólio de vídeos · BRITTO* GROUP</p>
+    <h1>Vídeos feitos <em>pela BRITTO*.</em></h1>
+    <p class="lede">Filmes de evento em 4K, da Arena da Amazônia a São Paulo. Aperte o play e sinta o evento de novo.</p>
+    <div class="hbtns">
+      <button class="btn" type="button" id="heroPlay"><span class="tri" aria-hidden="true"></span>Assistir ao filme em destaque</button>
+      <a class="btn ghost" href="#filmes">Ver todos os filmes ↓</a>
+    </div>
+  </div>
+  <a class="scroll" href="#filmes">Role para ver</a>
+</section>
+
+<div class="wrap">
+  <div class="stats rv">
+    <div><b id="nFilms">3</b><span>filmes de evento</span></div>
+    <div><b>4K</b><span>em todos os filmes</span></div>
+    <div><b>Manaus → SP</b><span>onde a câmera da BRITTO* esteve</span></div>
+  </div>
+</div>
+
+<section class="blk" id="filmes">
+  <div class="wrap">
+    <div class="blk-head rv">
+      <div><p class="eyebrow">Filmes</p><h2>Cada evento vira <em>um filme.</em></h2></div>
+      <p>Toque num filme para assistir em tela cheia aqui mesmo. São arquivos em 4K: o primeiro carregamento pode levar alguns segundos.</p>
+    </div>
+    <div class="films" id="films"></div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div class="rl" id="rl1"></div><div class="rl" id="rl2"></div></div>
+
+<section class="blk" id="o-que">
+  <div class="wrap">
+    <div class="blk-head rv">
+      <div><p class="eyebrow">O que filmamos</p><h2>Do drone ao palco, <em>tudo em 4K.</em></h2></div>
+      <p>O mesmo olhar que cria marcas e campanhas na BRITTO* também filma, edita e entrega o vídeo do seu evento.</p>
+    </div>
+    <div class="what" id="what"></div>
+  </div>
+</section>
+
+<div class="wrap" id="contato">
+  <section class="final rv">
+    <div>
+      <p class="eyebrow">Próximo filme</p>
+      <h2>O próximo filme deste portfólio <em>pode ser o do seu evento.</em></h2>
+      <p>Conta para a gente a data, o lugar e o que o seu evento quer fazer o público sentir. A BRITTO* cuida do resto.</p>
+      <div class="btns">
+        <a class="btn" data-wa="Olá! Vi o portfólio de vídeos da BRITTO* e quero o próximo filme para o meu evento." href="#">Falar no WhatsApp →</a>
+        <a class="btn ghost" href="../">Conhecer a BRITTO*</a>
+      </div>
+    </div>
+    <img src="../img/brand/asterisco-pedestal.webp" alt="Asterisco da BRITTO* em 3D sobre um pedestal" loading="lazy">
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="../img/brand/principal-clara.svg" alt="BRITTO* GROUP">
+    <span>Manaus, Amazonas · <a href="https://instagram.com/britto.group" target="_blank" rel="noopener">@britto.group</a></span>
+  </div>
+</footer>
+
+<div class="th" id="th" role="dialog" aria-modal="true" aria-label="Assistir ao filme">
+  <button class="rb x" id="thX" aria-label="Fechar">×</button>
+  <div class="box"><div class="load">Carregando o filme em 4K…</div><iframe id="thF" title="Filme" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+  <div class="bar">
+    <div><b id="thT"></b><small id="thS"></small></div>
+    <div class="ctr"><button class="rb" id="thP" aria-label="Filme anterior">←</button><button class="rb" id="thN" aria-label="Próximo filme">→</button><a class="rb" id="thD" target="_blank" rel="noopener" aria-label="Abrir no Google Drive" title="Abrir no Google Drive">↗</a></div>
+  </div>
+</div>
+
+<script>
+(function(){
+var WA="5592991218255",IMG="../img/portfolio/";
+/* Para adicionar um filme: suba o vídeo no Google Drive, deixe "qualquer pessoa com o link" e copie o ID do link (/file/d/ID/view). */
+var FILMS=[
+ {id:"185w81EH1Sl_HQmtZIh_KriFPhmWZFmbJ",img:"video-03-arena-da-amazonia.webp",n:"03",t:"Arena da Amazônia",k:"Imersão ALL IN Club",lugar:"Arena da Amazônia, Manaus",tags:["4K","Com som"],tc:"4K · ÁUDIO",d:"Abertura grandiosa com imagens aéreas da Arena e do público chegando. O filme com som do portfólio: aumente o volume."},
+ {id:"1d_AiwfdtfDti43q4QKwxLITmfeC971HF",img:"video-02-sao-paulo.webp",n:"02",t:"São Paulo",k:"Imersão Alta Performance",lugar:"São Paulo, SP",tags:["4K","Sem som"],tc:"4K",d:"A cidade vista de cima abrindo a imersão. Feito para o telão: forte mesmo sem áudio."},
+ {id:"17-9LRiALkM6pwMOM7RQfbUKEH-YXLgnC",img:"video-01-all-in-hub.webp",n:"01",t:"ALL IN Hub",k:"Evento ALL IN",lugar:"ALL IN Hub",tags:["4K","Sem som"],tc:"4K",d:"Movimento, luz e palco em ritmo de vinheta. Feito para o telão: forte mesmo sem áudio."}
+];
+var WHAT=[["🎬","Filme do evento","O evento contado do começo ao fim, para guardar e para divulgar a próxima edição."],["🚁","Imagens aéreas","O tamanho do evento visto de cima, como na abertura na Arena da Amazônia."],["🖥️","Vídeos para o telão","Aberturas e vinhetas pensadas para LED e palco, que funcionam até sem som."],["✂️","Edição e entrega em 4K","Cor, ritmo e trilha finalizados, com arquivos prontos para cada tela."]];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstElementChild}
+function wa(t){return"https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+function view(id){return"https://drive.google.com/file/d/"+id+"/view"}
+
+var F=document.getElementById("films");
+FILMS.forEach(function(f,i){
+  var a=el('<article class="film rv"><button class="scr" type="button" aria-label="Assistir: '+esc(f.t)+'"><img src="'+IMG+esc(f.img)+'" alt="" loading="lazy"><span class="tags">'+f.tags.map(function(t,j){return'<span'+(j?'':' class="k"')+'>'+esc(t)+'</span>'}).join("")+'</span><span class="play" aria-hidden="true"></span><span class="tc">'+esc(f.tc)+'</span></button>'+
+   '<div class="info"><span class="num" aria-hidden="true">'+esc(f.n)+'</span><p class="eyebrow">'+esc(f.k)+'</p><h3>'+esc(f.t)+'</h3><p>'+esc(f.d)+'</p><dl><dt>Onde</dt><dd>'+esc(f.lugar)+'</dd><dt>Formato</dt><dd>'+esc(f.tags.join(" · "))+'</dd></dl>'+
+   '<div class="row"><button class="btn" type="button"><span class="tri" aria-hidden="true"></span>Assistir</button><a class="alt" href="'+view(f.id)+'" target="_blank" rel="noopener">Abrir no Drive ↗</a></div></div></article>');
+  a.querySelectorAll("button").forEach(function(b){b.onclick=function(){openTh(i)}});F.appendChild(a)});
+document.getElementById("nFilms").textContent=FILMS.length;
+["rl1","rl2"].forEach(function(id){var r=document.getElementById(id);FILMS.concat(FILMS).forEach(function(f){r.appendChild(el('<img src="'+IMG+esc(f.img)+'" alt="" loading="lazy">'))})});
+var W=document.getElementById("what");WHAT.forEach(function(w){W.appendChild(el('<div class="wh rv"><i aria-hidden="true">'+w[0]+'</i><h3>'+esc(w[1])+'</h3><p>'+esc(w[2])+'</p></div>'))});
+document.querySelectorAll("[data-wa]").forEach(function(a){a.href=wa(a.getAttribute("data-wa"));a.target="_blank";a.rel="noopener"});
+
+/* sala de cinema */
+var TH=document.getElementById("th"),TF=document.getElementById("thF"),ci=0,last=null;
+function show(){var f=FILMS[ci];TF.src="https://drive.google.com/file/d/"+f.id+"/preview";document.getElementById("thT").textContent=f.n+" · "+f.t;document.getElementById("thS").textContent=f.k+" · "+f.lugar+" · "+f.tags.join(" · ");document.getElementById("thD").href=view(f.id)}
+function openTh(i){last=document.activeElement;ci=i;show();TH.classList.add("on");document.body.style.overflow="hidden";document.getElementById("thX").focus()}
+function close(){TH.classList.remove("on");TF.src="about:blank";document.body.style.overflow="";if(last)last.focus()}
+function go(d){ci=(ci+d+FILMS.length)%FILMS.length;show()}
+document.getElementById("heroPlay").onclick=function(){openTh(0)};
+document.getElementById("thX").onclick=close;document.getElementById("thP").onclick=function(){go(-1)};document.getElementById("thN").onclick=function(){go(1)};
+TH.addEventListener("click",function(e){if(e.target===TH)close()});
+addEventListener("keydown",function(e){if(!TH.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+
+/* topo fica sólido ao rolar */
+var TOP=document.getElementById("top");function hs(){TOP.classList.toggle("solid",scrollY>40)}addEventListener("scroll",hs,{passive:true});hs();
+
+/* revelação no scroll */
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var n=e.target,k=[].indexOf.call(n.parentNode.children,n)%6;n.style.transitionDelay=(k*70)+"ms";n.classList.add("in");io.unobserve(n)}})},{rootMargin:"0px 0px -8% 0px"}):null;
+document.querySelectorAll(".rv").forEach(function(n){io?io.observe(n):n.classList.add("in")});
+})();
+</script>
+</body>
+</html>

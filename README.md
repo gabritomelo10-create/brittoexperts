@@ -62,6 +62,10 @@ Quatro painéis com cenas animadas em CSS (palestra, pitch, abertura/convenção
 
 `proposta/milevinte/` é a proposta de identidade corporativa da Mil & Vinte Logística, no mesmo padrão: 7 blocos sem abas, com a rede de pontos de contato na abertura, a logo atual deles, um caminhão da marca rodando pela cidade, as 4 semanas, as 6 frentes de entrega, a ancoragem R$ 28.000 → R$ 10.000 (10x R$ 1.000) e o Guardião da Marca. Abra em `/proposta/milevinte/`.
 
+## Portfólio
+
+`portfolio/` é o portfólio de vídeos da BRITTO* GROUP: os filmes de evento feitos pela BRITTO* (Arena da Amazônia, São Paulo e ALL IN Hub), em 4K, que abrem numa sala de cinema na própria página com o player do Google Drive. Cada arquivo precisa estar como "qualquer pessoa com o link". Para adicionar um filme, inclua um item na lista `FILMS` do `index.html` com o ID do arquivo no Drive (o trecho entre `/file/d/` e `/view` no link) e uma capa em `img/portfolio/` (1600×900, webp). O menu do site tem o link **Portfólio**.
+
 ## Rodar localmente
 
 ```bash
